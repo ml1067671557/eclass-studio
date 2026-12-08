@@ -38,7 +38,6 @@
       <div><strong>{{ today.attempts }}</strong><span>今天作答</span></div>
       <div><strong>{{ today.accuracy }}%</strong><span>今天正确率</span></div>
       <div><strong>{{ today.wrong }}</strong><span>待复习错题</span></div>
-      <div><strong>{{ today.questions.length }}</strong><span>推荐题目</span></div>
     </div>
 
     <section v-if="loadError && !practiceOnly" class="load-error">
@@ -100,9 +99,10 @@
       <h3>{{ summary.correct }} / {{ summary.total }} 题正确</h3>
       <p>正确率 {{ summary.accuracy }}%。错题已经进入待复习列表。</p>
       <div class="result-actions">
-        <el-button v-if="practiceOnly" @click="router.push({ name: 'student-review' })">看错题</el-button>
-        <el-button v-else @click="restart">回到今天</el-button>
+        <el-button @click="router.push({ name: 'student-review' })">看错题</el-button>
         <el-button @click="start()">再练一组</el-button>
+        <el-button v-if="practiceOnly" @click="router.push({ name: 'student-knowledge' })">返回知识点</el-button>
+        <el-button v-else @click="restart">回到今天</el-button>
       </div>
     </section>
   </section>
