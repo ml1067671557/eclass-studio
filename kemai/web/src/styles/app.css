@@ -1,0 +1,67 @@
+:root {
+  --bg: #f6f3ee;
+  --surface: #ffffff;
+  --surface-2: #fbf8f2;
+  --ink: #242733;
+  --ink-2: #3d404b;
+  --muted: #777a85;
+  --muted-2: #9699a2;
+  --line: #ece7de;
+  --coral: #f26b4d;
+  --coral-dark: #d9583b;
+  --coral-soft: #ffe7de;
+  --teal: #2f8f86;
+  --teal-soft: #e1f4ef;
+  --yellow: #f2c14e;
+  --yellow-soft: #fff3d2;
+  --shadow-soft: 0 8px 24px rgba(36, 39, 51, .06);
+  --fs-2xs: 11px;
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --sans: "MiSans", "HarmonyOS Sans", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --el-color-primary: #f26b4d;
+  --el-color-primary-light-3: #f58f77;
+  --el-color-primary-light-5: #f8ad9b;
+  --el-color-primary-light-7: #fbd0c5;
+  --el-color-primary-light-8: #fde0d9;
+  --el-color-primary-light-9: #fff0eb;
+  --el-color-primary-dark-2: #d9583b;
+  --el-border-radius-base: 10px;
+  --el-font-family: var(--sans);
+  --el-text-color-primary: var(--ink);
+  --el-text-color-regular: var(--ink-2);
+  --el-border-color: var(--line);
+}
+* { box-sizing: border-box; }
+html, body, #app { min-height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 14px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+button, input, textarea, select { font: inherit; }
+a { color: inherit; text-decoration: none; }
+.el-button--primary.is-link { color: var(--coral) !important; }
+.el-button--primary.is-link:hover { color: var(--coral-dark) !important; }
+.el-button--primary:not(.is-link) { background-color: var(--coral) !important; border-color: var(--coral) !important; }
+.el-button--primary:not(.is-link):hover, .el-button--primary:not(.is-link):focus { background-color: var(--coral-dark) !important; border-color: var(--coral-dark) !important; }
+.el-dialog { max-width: 94vw; border-radius: 16px; overflow: hidden; }
+.el-dialog__header { padding: 18px 22px 12px; margin-right: 0; border-bottom: 1px solid var(--line); }
+.el-dialog__title { font-size: 16px; font-weight: 700; letter-spacing: -.02em; }
+.el-dialog__body { padding: 16px 22px; }
+.el-dialog__footer { padding: 12px 22px 18px; border-top: 1px solid var(--line); }
+.el-form-item { margin-bottom: 16px; }
+.el-form-item__label { font-size: 12px; font-weight: 600; color: var(--ink-2); line-height: 1.5; margin-bottom: 6px !important; }
+.el-input__wrapper, .el-select__wrapper { min-height: 36px; border-radius: 10px; padding: 1px 12px; box-shadow: 0 0 0 1px var(--line) inset; }
+.el-input__wrapper.is-focus, .el-select__wrapper.is-focused { box-shadow: 0 0 0 1px var(--coral) inset; }
+.el-input__inner, .el-select__placeholder { font-size: 13px; }
+.el-textarea__inner { border-radius: 10px; padding: 10px 12px; font-size: 13px; line-height: 1.7; box-shadow: 0 0 0 1px var(--line) inset; }
+.el-textarea__inner:focus { box-shadow: 0 0 0 1px var(--coral) inset; }
+.el-input-number { border-radius: 10px; }
+.el-button { border-radius: 9px; font-weight: 600; }
+.el-table { font-size: 12px; }
+.el-table th.el-table__cell { background: var(--surface-2); color: var(--ink-2); font-weight: 600; }
+.el-table td.el-table__cell, .el-table th.el-table__cell { padding: 9px 0; }
+@media (max-width: 760px) {
+  .kicker { font-size: 11px !important; }
+  .route-station small, .wrong-meta, .answer-preview, .paper-option span, .paper-option em, .goal-copy p { font-size: 11px !important; }
+}
+::selection { background: var(--coral); color: #fff; }
+:focus-visible { outline: 2px solid var(--coral); outline-offset: 3px; }

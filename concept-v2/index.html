@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#14221D">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23bf4632'/%3E%3Cpath d='M17 21h30M32 21v26M22 47h20' stroke='%23fffdf6' stroke-width='5'/%3E%3C/svg%3E">
+  <meta name="description" content="时野：在时间里，找到自己的坐标。初中历史时空素养学习原型。">
+  <title>时野 · 在时间里，找到自己的坐标</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="page-grain" aria-hidden="true"></div>
+
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-practice" viewBox="0 0 24 24"><path d="M5 4.5h11.5A2.5 2.5 0 0 1 19 7v12.5H7.5A2.5 2.5 0 0 1 5 17z"/><path d="M5 17a2.5 2.5 0 0 1 2.5-2.5H19M8.5 8h7"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.25"/><path d="m14.8 9.2-2 5.6-5.6 2 2-5.6z"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M6 21V4"/><path d="M6 5h11l-2 3.5L17 12H6"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V5M4 20h16"/><path d="m7 15 4-4 3 2 5-6"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16M8 7h8M8 11h6"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="m9 18-5 2V6l5-2 6 2 5-2v14l-5 2z"/><path d="M9 4v14M15 6v14"/></symbol>
+    <symbol id="i-quote" viewBox="0 0 24 24"><path d="M9.5 11H5.5A1.5 1.5 0 0 1 4 9.5v-3A1.5 1.5 0 0 1 5.5 5h2A1.5 1.5 0 0 1 9 6.5v7A3.5 3.5 0 0 1 5.5 17M19.5 11h-4A1.5 1.5 0 0 1 14 9.5v-3A1.5 1.5 0 0 1 15.5 5h2A1.5 1.5 0 0 1 19 6.5v7a3.5 3.5 0 0 1-3.5 3.5"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m9 6 9 6-9 6z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V4h10v5M7 17H4V9h16v8h-3"/><path d="M7 14h10v6H7z"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.6M8.2 13.2l7.6 4.6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7z"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 8a8 8 0 1 0 1 8"/><path d="M20 4v4h-4"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <a class="brand" href="#today" aria-label="时野首页">
+      <span class="brand-seal" aria-hidden="true">时</span>
+      <span class="brand-word">
+        <strong>时野</strong>
+        <small>TIME FIELD</small>
+      </span>
+    </a>
+
+    <nav class="main-nav" aria-label="主导航">
+      <a href="#today" data-nav="today"><svg class="icon"><use href="#i-home"/></svg><span>今日</span></a>
+      <a href="#practice" data-nav="practice"><svg class="icon"><use href="#i-practice"/></svg><span>练习</span></a>
+      <a href="#atlas" data-nav="atlas"><svg class="icon"><use href="#i-compass"/></svg><span>时空</span></a>
+      <a href="#review" data-nav="review"><svg class="icon"><use href="#i-flag"/></svg><span>错题</span></a>
+      <a href="#report" data-nav="report"><svg class="icon"><use href="#i-chart"/></svg><span>报告</span></a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="streak-chip" type="button" data-action="streak">
+        <svg class="icon"><use href="#i-sun"/></svg>
+        <span>连续 6 天</span>
+      </button>
+      <button class="brief-link" type="button" data-action="parent-brief">
+        <span>家长简报</span>
+        <svg class="icon"><use href="#i-arrow"/></svg>
+      </button>
+      <button class="avatar" type="button" aria-label="打开林见夏的个人菜单" data-action="profile">林</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ================= TODAY ================= -->
+    <section class="screen screen-today" id="screen-today" data-screen="today">
+      <div class="today-intro reveal">
+        <div>
+          <p class="date-line">12 月 3 日 · 星期三 · 七年级上</p>
+          <h1>林见夏，<br>今天去汴京走一圈。</h1>
+        </div>
+        <div class="intro-side">
+          <span class="intro-mark">北宋 · 东京</span>
+          <p>一条路线，三处现场，八道题。<br>不是刷题，是去现场找证据。</p>
+        </div>
+      </div>
+
+      <section class="field-hero reveal" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <div class="hero-meta">
+            <span>今日路线</span>
+            <span>8 道题</span>
+            <span>约 12 分钟</span>
+          </div>
+          <h2 id="hero-title">从虹桥的清晨，<br>走到州桥的夜市。</h2>
+          <p class="hero-lede">读一张城图，看两段《东京梦华录》，弄懂宋代的城与市。你会经过三处现场，每处都有一道需要证据的题。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#practice" data-start-practice="0">
+              <span>开始今日路线</span>
+              <svg class="icon"><use href="#i-arrow"/></svg>
+            </a>
+            <a class="btn btn-ghost-light" href="#atlas">
+              <svg class="icon"><use href="#i-map"/></svg>
+              <span>先看这张图</span>
+            </a>
+          </div>
+          <p class="why-line">
+            <svg class="icon"><use href="#i-spark"/></svg>
+            <span>因为你在「宋代经济」错了 2 题。这条路线从城市与商业补起。</span>
+          </p>
+        </div>
+
+        <div class="hero-map-wrap" aria-label="北宋汴京城示意图">
+          <svg class="city-map" viewBox="0 0 760 660" role="img" aria-labelledby="city-map-title">
+            <title id="city-map-title">北宋汴京城示意地图，标注虹桥、汴河与州桥</title>
+            <defs>
+              <pattern id="city-grid" width="38" height="38" patternUnits="userSpaceOnUse">
+                <path d="M38 0H0V38" fill="none" stroke="rgba(233,221,194,.075)" stroke-width="1"/>
+              </pattern>
+              <linearGradient id="river-grad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#2F5C60"/>
+                <stop offset=".55" stop-color="#3E7377"/>
+                <stop offset="1" stop-color="#2B5054"/>
+              </linearGradient>
+            </defs>
+            <rect width="760" height="660" fill="#14221D"/>
+            <rect width="760" height="660" fill="url(#city-grid)"/>
+            <g fill="none" stroke="rgba(194,177,143,.12)" stroke-width="1.2">
+              <path d="M-20 95C120 40 210 130 310 70s190-10 250 40 140 30 230 5"/>
+              <path d="M-20 190c160 40 220-35 330 10s180 55 275 15 150-20 215 0"/>
+              <path d="M-20 560c150-40 230 25 330-10s190-50 270 0 120 20 200 0"/>
+              <path d="M60 640c40-120 80-190 60-300S95 160 150 20"/>
+              <path d="M700 640c-50-120-55-200-20-290s50-160 10-300"/>
+            </g>
+
+            <path d="M-30 432C95 392 165 345 260 356S390 426 468 362 566 245 790 208" fill="none" stroke="url(#river-grad)" stroke-width="43" stroke-linecap="round"/>
+            <path d="M-30 432C95 392 165 345 260 356S390 426 468 362 566 245 790 208" fill="none" stroke="rgba(224,240,232,.14)" stroke-width="1.5"/>
+
+            <path d="M112 132 600 98 660 430 548 562 150 536 76 336Z" fill="rgba(216,198,160,.035)" stroke="#C7B48D" stroke-width="2.2"/>
+            <path d="M112 132 600 98 660 430 548 562 150 536 76 336Z" fill="none" stroke="rgba(199,180,141,.28)" stroke-width="7" stroke-dasharray="2 9"/>
+
+            <g stroke="rgba(233,221,194,.18)" stroke-width="1.4" fill="none">
+              <path d="M186 150 220 520M302 132 328 530M425 118 440 548M548 105 560 532"/>
+              <path d="M120 245 632 230M103 342 648 326M145 458 590 446"/>
+            </g>
+            <g fill="rgba(233,221,194,.28)" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11" letter-spacing="2">
+              <text x="250" y="285" transform="rotate(82 250 285)">御 街</text>
+              <text x="465" y="270" transform="rotate(82 465 270)">马 行 街</text>
+              <text x="300" y="405">汴 河</text>
+            </g>
+
+            <g id="bridge" transform="translate(344 350)">
+              <path d="M-46 16Q0-35 46 16" fill="none" stroke="#D6BE8E" stroke-width="5" stroke-linecap="round"/>
+              <path d="M-40 15Q0-22 40 15" fill="none" stroke="#8E764D" stroke-width="1.4"/>
+              <path d="M-34 6 34 6M-25-8 25-8" stroke="#B99D6B" stroke-width="3"/>
+              <circle cx="0" cy="0" r="4" fill="#C24A34"/>
+            </g>
+
+            <g class="route-path">
+              <path d="M344 350C400 330 450 340 505 300" fill="none" stroke="#C24A34" stroke-width="2.2" stroke-dasharray="7 8" stroke-linecap="round"/>
+            </g>
+
+            <g class="map-pin" transform="translate(344 350)">
+              <circle r="17" fill="none" stroke="rgba(194,74,52,.55)" stroke-width="1"/>
+              <circle r="9" fill="#C24A34"/>
+              <circle r="3.5" fill="#F6F0E2"/>
+              <text x="20" y="5" fill="#F4EBD8" font-size="14" font-family="Songti SC, SimSun, serif">虹桥</text>
+            </g>
+            <g class="map-pin" transform="translate(505 300)">
+              <circle r="12" fill="none" stroke="rgba(200,180,141,.55)" stroke-width="1"/>
+              <circle r="5" fill="#D4BC8B"/>
+              <text x="15" y="5" fill="#E8DCC3" font-size="13" font-family="Songti SC, SimSun, serif">州桥</text>
+            </g>
+            <g class="map-pin" transform="translate(570 242)">
+              <circle r="10" fill="none" stroke="rgba(200,180,141,.45)" stroke-width="1"/>
+              <circle r="4" fill="#D4BC8B"/>
+              <text x="13" y="4" fill="#E8DCC3" font-size="13" font-family="Songti SC, SimSun, serif">相国寺</text>
+            </g>
+
+            <g transform="translate(642 92)" fill="none" stroke="#CDBA93" stroke-width="1.3">
+              <circle r="27"/>
+              <path d="M0-38V38M-38 0H38"/>
+              <path d="M0-38 7-12 0-4-7-12Z" fill="#C24A34" stroke="none"/>
+              <text x="-4" y="-44" fill="#D8C7A5" font-family="Songti SC, SimSun, serif" font-size="11">北</text>
+            </g>
+            <g transform="translate(46 610)" font-family="Microsoft YaHei, PingFang SC, sans-serif" fill="#BFAE8D" font-size="11">
+              <path d="M0 0h116M0-4v8M58-4v8M116-4v8" stroke="#BFAE8D" stroke-width="1"/>
+              <text x="0" y="20">0</text><text x="50" y="20">1</text><text x="108" y="20">2 km</text>
+            </g>
+            <g transform="translate(600 585)">
+              <rect width="104" height="36" fill="rgba(20,34,29,.78)" stroke="rgba(199,180,141,.35)"/>
+              <text x="12" y="16" fill="#D8C7A5" font-size="10" font-family="Microsoft YaHei, PingFang SC, sans-serif" letter-spacing="2">东京 · 汴京</text>
+              <text x="12" y="29" fill="#A99673" font-size="9" font-family="Microsoft YaHei, PingFang SC, sans-serif">约 1100 年 · 示意图</text>
+            </g>
+          </svg>
+
+          <div class="route-dock">
+            <div class="route-dock-head">
+              <span>今日三站</span>
+              <span id="route-progress">0 / 3</span>
+            </div>
+            <ol class="route-stops">
+              <li class="is-current"><span>01</span><strong>虹桥</strong><small>桥市</small></li>
+              <li><span>02</span><strong>汴河</strong><small>漕运</small></li>
+              <li><span>03</span><strong>州桥</strong><small>夜市</small></li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section class="time-band reveal" aria-labelledby="time-band-title">
+        <div class="band-head">
+          <div>
+            <h2 id="time-band-title">你的时间地图</h2>
+            <p>把练过的知识点，放回它发生的年代。</p>
+          </div>
+          <a href="#atlas">打开完整时空图谱 <svg class="icon"><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="band-track" role="list">
+          <button class="band-period" type="button" data-period="先秦" role="listitem"><span class="bp-name">先秦</span><span class="bp-years">前 221 以前</span><span class="bp-count">已练 5 / 15</span><i style="--w:33%"></i></button>
+          <button class="band-period" type="button" data-period="秦汉" role="listitem"><span class="bp-name">秦汉</span><span class="bp-years">前 221–220</span><span class="bp-count">已练 8 / 19</span><i style="--w:42%"></i></button>
+          <button class="band-period" type="button" data-period="魏晋" role="listitem"><span class="bp-name">魏晋</span><span class="bp-years">220–589</span><span class="bp-count">已练 2 / 9</span><i style="--w:22%"></i></button>
+          <button class="band-period" type="button" data-period="隋唐" role="listitem"><span class="bp-name">隋唐</span><span class="bp-years">581–907</span><span class="bp-count">已练 6 / 17</span><i style="--w:35%"></i></button>
+          <button class="band-period is-active" type="button" data-period="宋" role="listitem"><span class="bp-name">宋</span><span class="bp-years">960–1279</span><span class="bp-count">今天 · 城市与商业</span><i style="--w:12%"></i></button>
+          <button class="band-period" type="button" data-period="明清" role="listitem"><span class="bp-name">明清</span><span class="bp-years">1368–1912</span><span class="bp-count">未开始</span><i style="--w:0%"></i></button>
+        </div>
+        <div class="band-note"><span class="dot"></span> 宋这一格被点亮，因为今天的路线会用到它。练完会回到这里。</div>
+      </section>
+
+      <div class="home-columns reveal">
+        <section class="continue-panel" aria-labelledby="continue-title">
+          <div class="panel-topline"><span>继续上次</span><span>3 天前</span></div>
+          <h2 id="continue-title">你停在「城市与商业」第 2 题。</h2>
+          <p>上次读到一半的史料还在。先把它读完，再决定要不要重来。</p>
+          <div class="mini-progress"><span style="width:38%"></span></div>
+          <div class="panel-foot">
+            <span>第 2 / 8 题 · 还剩约 8 分钟</span>
+            <a class="text-link" href="#practice">继续 <svg class="icon"><use href="#i-arrow"/></svg></a>
+          </div>
+        </section>
+
+        <aside class="week-ledger" aria-labelledby="week-title">
+          <div class="panel-topline"><span id="week-title">本周轨迹</span><span>11.27–12.03</span></div>
+          <div class="week-number"><strong>12</strong><span>次作答<br>比上周多 3 次</span></div>
+          <div class="week-bars" aria-label="本周每日作答次数">
+            <div style="--h:35%"><i></i><span>五</span></div>
+            <div style="--h:60%"><i></i><span>六</span></div>
+            <div style="--h:20%"><i></i><span>日</span></div>
+            <div style="--h:78%"><i></i><span>一</span></div>
+            <div style="--h:45%"><i></i><span>二</span></div>
+            <div style="--h:92%"><i></i><span>三</span></div>
+            <div style="--h:0%"><i></i><span>四</span></div>
+          </div>
+          <div class="week-foot"><span>正确率 67%</span><span>新题首答 5 / 7</span></div>
+        </aside>
+      </div>
+
+      <section class="parent-strip reveal" aria-labelledby="parent-strip-title">
+        <div class="parent-seal" aria-hidden="true">家</div>
+        <div>
+          <h2 id="parent-strip-title">给家长的一分钟</h2>
+          <p>这周他练了 12 次，订正了 8 道错题；最值得看的是「城市与商业」从 40% 到了 75%。</p>
+        </div>
+        <button class="btn btn-ink" type="button" data-action="parent-brief">打开本周简报 <svg class="icon"><use href="#i-arrow"/></svg></button>
+      </section>
+
+      <footer class="page-footer">
+        <span>时野 · 家庭版概念原型</span>
+        <span>演示内容，非正式题库 · 2026.12</span>
+      </footer>
+    </section>
+
+    <!-- ================= PRACTICE ================= -->
+    <section class="screen screen-practice" id="screen-practice" data-screen="practice" hidden>
+      <div class="practice-top">
+        <a class="back-link" href="#today"><svg class="icon"><use href="#i-arrow-left"/></svg> 返回今日</a>
+        <div class="practice-progress">
+          <span id="practice-count">第 1 / 8 题</span>
+          <div class="progress-track"><span id="practice-progress-fill" style="width:12.5%"></span></div>
+        </div>
+        <div class="practice-timer"><svg class="icon"><use href="#i-clock"/></svg><span id="practice-timer">00:00</span></div>
+      </div>
+
+      <div id="practice-question-wrap">
+        <div class="practice-layout">
+          <article class="question-panel" id="question-panel" aria-live="polite"></article>
+          <aside class="evidence-panel" id="evidence-panel" aria-label="史料与地图证据"></aside>
+        </div>
+      </div>
+
+      <div id="practice-summary" class="practice-summary" hidden></div>
+    </section>
+
+    <!-- ================= ATLAS ================= -->
+    <section class="screen screen-atlas" id="screen-atlas" data-screen="atlas" hidden>
+      <div class="atlas-intro">
+        <div>
+          <p class="date-line">时空图谱 · 同一时间，不同地点</p>
+          <h1>历史不是一条线，<br>是一张可以走的地图。</h1>
+        </div>
+        <p class="atlas-lede">拖动时间，看看中国和世界在同时发生什么；点开一个城市，找到它和题目的关系。</p>
+      </div>
+
+      <section class="atlas-timeline-panel" aria-label="时间轴">
+        <div class="lane-row">
+          <span class="lane-label">中国</span>
+          <div class="lane-track" id="china-lane"></div>
+        </div>
+        <div class="lane-row world-row">
+          <span class="lane-label">世界</span>
+          <div class="lane-track" id="world-lane"></div>
+        </div>
+        <div class="timeline-legend"><span><i class="lg-dot active"></i>当前时期</span><span><i class="lg-dot learned"></i>已练过</span><span><i class="lg-dot"></i>未开始</span></div>
+      </section>
+
+      <div class="atlas-body">
+        <aside class="period-panel" id="period-panel" aria-live="polite"></aside>
+        <section class="atlas-map-panel" aria-label="历史地图">
+          <div class="map-panel-head"><div><span class="map-label">地图 · 示意</span><h2 id="atlas-map-title">北宋 · 城市与港口网络</h2></div><span class="map-caption">点一个城市，看它和题目的关系</span></div>
+          <div class="atlas-map-stage" id="atlas-map-stage">
+            <svg class="atlas-map-svg" viewBox="0 0 920 520" role="img" aria-labelledby="atlas-map-svg-title">
+              <title id="atlas-map-svg-title">中国历史城市与交通网络示意图</title>
+              <defs>
+                <pattern id="atlas-grid" width="46" height="46" patternUnits="userSpaceOnUse"><path d="M46 0H0V46" fill="none" stroke="rgba(228,218,193,.08)" stroke-width="1"/></pattern>
+              </defs>
+              <rect width="920" height="520" fill="#14231F"/>
+              <rect width="920" height="520" fill="url(#atlas-grid)"/>
+              <path d="M188 34C214 98 190 148 224 194s16 82 56 118 18 90 66 122 64 26 100 60l26 26H920V0H250Z" fill="#1C312A" stroke="#49645A" stroke-width="2"/>
+              <path d="M188 34C214 98 190 148 224 194s16 82 56 118 18 90 66 122 64 26 100 60" fill="none" stroke="#6D8374" stroke-width="2" stroke-dasharray="4 5"/>
+              <g fill="none" stroke="#335A56" stroke-width="7" stroke-linecap="round">
+                <path d="M250 214C350 198 424 220 500 210S650 190 760 206"/>
+                <path d="M300 300C400 280 470 300 540 292S660 270 760 282"/>
+              </g>
+              <g fill="none" stroke="rgba(201,182,143,.35)" stroke-width="1.2" stroke-dasharray="5 7">
+                <path d="M290 228C360 246 430 270 505 300S600 360 640 402"/>
+                <path d="M510 206C560 240 590 292 610 360S610 420 650 470"/>
+                <path d="M520 282C580 290 630 320 680 340"/>
+              </g>
+              <text x="690" y="470" fill="#9FB1A6" font-size="11" font-family="Microsoft YaHei, PingFang SC, sans-serif" letter-spacing="3">南 海</text>
+              <text x="230" y="90" fill="#9FB1A6" font-size="11" font-family="Microsoft YaHei, PingFang SC, sans-serif" letter-spacing="3">草 原</text>
+              <text x="80" y="470" fill="#6F8377" font-size="10" font-family="Microsoft YaHei, PingFang SC, sans-serif">示意地图 · 非精确比例</text>
+            </svg>
+            <div class="map-nodes" id="atlas-map-nodes"></div>
+          </div>
+          <div class="node-note" id="node-note" aria-live="polite"></div>
+        </section>
+      </div>
+      <div class="atlas-footnote">地图为关系示意图，不作为地理边界或历史疆域依据。所有节点都对应可练习的史料与题目。</div>
+    </section>
+
+    <!-- ================= REVIEW ================= -->
+    <section class="screen screen-review" id="screen-review" data-screen="review" hidden>
+      <div class="review-intro">
+        <div>
+          <p class="date-line">错题本 · 把暗点重新点亮</p>
+          <h1>错题不是收藏，<br>是下一次的入口。</h1>
+        </div>
+        <div class="review-summary"><strong id="review-due-count">4</strong><span>道待订正<br>约 18 分钟</span></div>
+      </div>
+
+      <div class="review-layout">
+        <section class="review-main">
+          <div class="filter-bar" role="group" aria-label="筛选错题">
+            <button class="filter-chip is-active" type="button" data-filter="todo">待订正 <span id="filter-todo-count">4</span></button>
+            <button class="filter-chip" type="button" data-filter="mastered">已掌握 <span id="filter-mastered-count">1</span></button>
+            <button class="filter-chip" type="button" data-filter="all">全部 <span>5</span></button>
+            <span class="filter-hint">按“最近错过”排序</span>
+          </div>
+          <div id="review-list" class="review-list"></div>
+        </section>
+
+        <aside class="review-rail">
+          <div class="rail-heading"><span>复习节奏</span><span>未来 7 天</span></div>
+          <div class="due-chart" aria-label="未来七天到期错题数量">
+            <div style="--h:48%"><i></i><span>今天</span><b>4</b></div>
+            <div style="--h:72%"><i></i><span>明天</span><b>8</b></div>
+            <div style="--h:34%"><i></i><span>周五</span><b>4</b></div>
+            <div style="--h:58%"><i></i><span>周六</span><b>6</b></div>
+            <div style="--h:22%"><i></i><span>周日</span><b>2</b></div>
+            <div style="--h:82%"><i></i><span>下周一</span><b>9</b></div>
+          </div>
+          <button class="btn btn-primary full" type="button" data-action="start-review"><span id="review-start-label">开始今天 4 题</span><svg class="icon"><use href="#i-arrow"/></svg></button>
+          <p class="rail-note">连续答对 2 次，才会进入「已掌握」。错题不会消失，只会换个时间回来。</p>
+          <div class="rail-quote">
+            <svg class="icon"><use href="#i-quote"/></svg>
+            <p>「你不是不会，你只是还没把材料读完。」</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= REPORT ================= -->
+    <section class="screen screen-report" id="screen-report" data-screen="report" hidden>
+      <div class="report-intro">
+        <div>
+          <p class="date-line">学情报告 · 11.27–12.03</p>
+          <h1>这周，你开始<br>读懂城市的语言。</h1>
+        </div>
+        <div class="report-controls">
+          <div class="segmented" role="group" aria-label="报告视图">
+            <button class="is-active" type="button" data-report-view="student">学生视图</button>
+            <button type="button" data-report-view="parent">家长视图</button>
+          </div>
+          <button class="icon-btn" type="button" data-action="print" aria-label="打印报告"><svg class="icon"><use href="#i-print"/></svg></button>
+          <button class="icon-btn" type="button" data-action="share" aria-label="分享报告"><svg class="icon"><use href="#i-share"/></svg></button>
+        </div>
+      </div>
+
+      <div id="report-student">
+        <section class="insight-panel reveal">
+          <div class="insight-copy">
+            <span class="insight-mark">本周诊断</span>
+            <h2>你能从材料里找到“现象”，<br>但还不太能解释“为什么”。</h2>
+            <p>「城市与商业」的正确率从 40% 到了 75%，这是真进步。但一到“坊市制为什么会被打破”，你容易把<strong>原因</strong>和<strong>表现</strong>混在一起。</p>
+            <div class="insight-actions">
+              <button class="action-row" type="button" data-action="practice-weak"><span>01</span><div><strong>先做 6 道「坊市制」辨析题</strong><small>把原因 / 表现分开说清楚</small></div><svg class="icon"><use href="#i-arrow"/></svg></button>
+              <button class="action-row" type="button" data-action="open-atlas-song"><span>02</span><div><strong>看 2 分钟时间轴：唐 vs 宋</strong><small>同一座城，空间发生了什么变化</small></div><svg class="icon"><use href="#i-arrow"/></svg></button>
+              <button class="action-row" type="button" data-action="review"><span>03</span><div><strong>周五前重练 5 道错题</strong><small>其中 2 道已经错过两次</small></div><svg class="icon"><use href="#i-arrow"/></svg></button>
+            </div>
+          </div>
+          <div class="insight-aside">
+            <div class="seal-stamp">本周<br>进步</div>
+            <p>「城市与商业」<br><strong>40% → 75%</strong></p>
+            <span>7 次评分 · 5 次正确</span>
+          </div>
+        </section>
+
+        <div class="report-grid">
+          <section class="river-panel" aria-labelledby="river-title">
+            <div class="panel-topline"><span id="river-title">学习河流</span><span>按日 · 11.27–12.03</span></div>
+            <div class="river-chart" role="img" aria-label="本周每日学习量与正确率：周五 3 次、周六 4 次、周日 1 次、周一 6 次、周二 2 次、周三 7 次">
+              <svg viewBox="0 0 760 250" preserveAspectRatio="none" aria-hidden="true">
+                <defs><linearGradient id="riverFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E5D62" stop-opacity=".34"/><stop offset="1" stop-color="#2E5D62" stop-opacity=".02"/></linearGradient></defs>
+                <path d="M0 168C90 150 120 112 190 126S300 174 380 150 480 82 560 102 650 132 760 88V250H0Z" fill="url(#riverFill)"/>
+                <path d="M0 168C90 150 120 112 190 126S300 174 380 150 480 82 560 102 650 132 760 88" fill="none" stroke="#2E5D62" stroke-width="2"/>
+                <g fill="#C24A34"><circle cx="190" cy="126" r="4"/><circle cx="380" cy="150" r="4"/><circle cx="560" cy="102" r="4"/><circle cx="760" cy="88" r="4"/></g>
+              </svg>
+              <div class="river-labels"><span>五</span><span>六</span><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span></div>
+            </div>
+            <div class="river-ledger">
+              <div><span>练习</span><strong>8 次</strong><small>其中 3 次是错题重练</small></div>
+              <div><span>考试</span><strong>4 次</strong><small>最近一次 68 / 100</small></div>
+              <div><span>新题首答</span><strong>5 / 7</strong><small>比上周多对 2 道</small></div>
+            </div>
+          </section>
+
+          <section class="knowledge-panel" aria-labelledby="knowledge-title">
+            <div class="panel-topline"><span id="knowledge-title">知识点星图</span><span>8 个考点</span></div>
+            <div class="constellation" id="constellation">
+              <svg viewBox="0 0 560 360" aria-hidden="true">
+                <g stroke="rgba(20,33,29,.22)" stroke-width="1"><path d="M88 92 204 60 305 126 410 88 474 190 388 268 246 292 146 222Z"/><path d="M204 60 246 292M305 126 388 268M88 92 146 222M410 88 388 268"/></g>
+              </svg>
+              <button class="star star-strong" style="--x:15%;--y:22%" type="button" data-star="先秦"><span>先秦</span><small>82%</small></button>
+              <button class="star star-strong" style="--x:35%;--y:14%" type="button" data-star="秦汉"><span>秦汉</span><small>76%</small></button>
+              <button class="star star-mid" style="--x:54%;--y:32%" type="button" data-star="隋唐"><span>隋唐</span><small>68%</small></button>
+              <button class="star star-strong" style="--x:75%;--y:22%" type="button" data-star="宋元"><span>宋元</span><small>75%</small></button>
+              <button class="star star-weak" style="--x:84%;--y:56%" type="button" data-star="明清"><span>明清</span><small>41%</small></button>
+              <button class="star star-weak" style="--x:64%;--y:76%" type="button" data-star="世界近代"><span>世界近代</span><small>38%</small></button>
+              <button class="star star-mid" style="--x:38%;--y:82%" type="button" data-star="中国近代"><span>中国近代</span><small>62%</small></button>
+              <button class="star star-mid" style="--x:20%;--y:62%" type="button" data-star="魏晋"><span>魏晋</span><small>58%</small></button>
+            </div>
+            <p class="star-note" id="star-note">把鼠标停在星点上，看看这个考点最近发生了什么。</p>
+          </section>
+        </div>
+
+        <section class="evidence-section">
+          <div class="panel-topline"><span>证据与口径</span><span>每一格都能点开</span></div>
+          <div class="evidence-table">
+            <div class="evidence-row"><span>作答次数</span><strong>12</strong><span>练习 8 · 考试 4</span><button type="button" data-action="show-denominator">口径</button></div>
+            <div class="evidence-row"><span>评分正确率</span><strong>67%</strong><span>8 / 12 次已评分作答</span><button type="button" data-action="show-denominator">口径</button></div>
+            <div class="evidence-row"><span>覆盖知识点</span><strong>8</strong><span>本周有作答的不同考点</span><button type="button" data-action="show-denominator">口径</button></div>
+          </div>
+        </section>
+      </div>
+
+      <div id="report-parent" hidden>
+        <article class="parent-brief">
+          <header class="brief-head">
+            <div class="brief-seal">家</div>
+            <div><span>时野 · 家庭周报</span><h2>林见夏的本周学习简报</h2><p>11.27–12.03 · 七年级上</p></div>
+            <span class="brief-no">第 06 期</span>
+          </header>
+          <div class="brief-body">
+            <section class="brief-lead">
+              <h3>这周，他有一个真实的进步。</h3>
+              <p>「城市与商业」从 40% 到 75%。他不是记住了更多名词，而是开始能从《东京梦华录》的句子里找证据。下一步要补的是“制度变化的原因”，不是再刷更多题。</p>
+            </section>
+            <section class="brief-actions">
+              <h4>您可以这样陪他 10 分钟</h4>
+              <label><input type="checkbox"> 让他讲讲：为什么宋代夜市能开起来？</label>
+              <label><input type="checkbox"> 一起看 2 分钟时间轴，比较唐长安和宋汴京。</label>
+              <label><input type="checkbox"> 周五前提醒他重练 5 道错题，不用代答。</label>
+            </section>
+            <aside class="brief-stats"><div><strong>12</strong><span>次作答</span></div><div><strong>8</strong><span>道订正</span></div><div><strong>6</strong><span>天连续</span></div></aside>
+          </div>
+          <footer class="brief-foot"><span>时野 · 把历史学成一张可以走的地图</span><button class="btn btn-ink" type="button" data-action="assign-week">布置下周任务 <svg class="icon"><use href="#i-arrow"/></svg></button></footer>
+        </article>
+        <p class="parent-note">家长视图只显示学习事实与建议，不显示答案、排名或与学习无关的个人信息。</p>
+      </div>
+    </section>
+
+    <!-- ================= DETAIL OVERLAY ================= -->
+    <div class="detail-overlay" id="detail-overlay" hidden>
+      <div class="detail-sheet" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+        <button class="detail-close" type="button" data-action="close-detail" aria-label="关闭"><svg class="icon"><use href="#i-close"/></svg></button>
+        <div id="detail-content"></div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </main>
+
+  <nav class="mobile-nav" aria-label="移动端主导航">
+    <a href="#today" data-nav="today"><svg class="icon"><use href="#i-home"/></svg><span>今日</span></a>
+    <a href="#practice" data-nav="practice"><svg class="icon"><use href="#i-practice"/></svg><span>练习</span></a>
+    <a href="#atlas" data-nav="atlas"><svg class="icon"><use href="#i-compass"/></svg><span>时空</span></a>
+    <a href="#review" data-nav="review"><svg class="icon"><use href="#i-flag"/></svg><span>错题</span></a>
+    <a href="#report" data-nav="report"><svg class="icon"><use href="#i-chart"/></svg><span>报告</span></a>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>

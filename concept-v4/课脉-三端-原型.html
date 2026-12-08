@@ -1,0 +1,2435 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F6F3EE">
+  <meta name="description" content="课脉：学生、家长、管理员三种视角的历史学习平台。">
+  <title>课脉 KEMAI · 让每一次学习，都有迹可循</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23F26B4D'/%3E%3Cpath d='M14 36h8l5-13 7 24 5-11h11' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <style>
+/* ============================================================
+   课脉 KEMAI — student / parent / admin learning platform
+   Warm internet product UI. Sans only. Soft surfaces.
+   ============================================================ */
+
+:root{
+  --bg:#f6f3ee;
+  --surface:#ffffff;
+  --surface-2:#fbf8f2;
+  --surface-3:#f2ede4;
+  --ink:#242733;
+  --ink-2:#3d404b;
+  --muted:#777a85;
+  --muted-2:#9699a2;
+  --line:#ece7de;
+  --line-strong:#ddd5c9;
+  --coral:#f26b4d;
+  --coral-dark:#d9583b;
+  --coral-soft:#ffe7de;
+  --teal:#2f8f86;
+  --teal-soft:#e1f4ef;
+  --yellow:#f2c14e;
+  --yellow-soft:#fff3d2;
+  --lilac:#8c7bf2;
+  --lilac-soft:#efebff;
+  --rose:#e98a9b;
+  --rose-soft:#fde8ed;
+  --green:#4c9a72;
+  --green-soft:#e4f3e9;
+  --blue:#5b8def;
+  --blue-soft:#e8efff;
+  --shadow:0 18px 44px rgba(36,39,51,.09);
+  --shadow-soft:0 8px 24px rgba(36,39,51,.06);
+  --r:22px;
+  --r-sm:14px;
+  --r-btn:12px;
+  --sans:"MiSans","HarmonyOS Sans","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --sidebar:236px;
+  --topbar:74px;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{
+  margin:0;color:var(--ink);background:
+    radial-gradient(900px 520px at 8% -10%, rgba(242,107,77,.08), transparent 60%),
+    radial-gradient(900px 600px at 100% 0%, rgba(47,143,134,.07), transparent 55%),
+    var(--bg);
+  font-family:var(--sans);font-size:14px;line-height:1.65;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+body.is-locked{overflow:hidden}
+::selection{background:var(--coral);color:#fff}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+img,svg{display:block;max-width:100%}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--coral);outline-offset:3px}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:#d8d1c5;border:2px solid var(--bg);border-radius:99px}
+::-webkit-scrollbar-thumb:hover{background:#bcb3a4}
+
+.skip-link{position:fixed;left:16px;top:-60px;z-index:1000;background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;transition:top .2s}
+.skip-link:focus{top:12px}
+.svg-sprite{position:absolute;width:0;height:0;overflow:hidden}
+.icon{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+
+/* ---------- shell ---------- */
+.app{min-height:100vh}
+.sidebar{
+  position:fixed;left:0;top:0;bottom:0;width:var(--sidebar);z-index:60;
+  display:flex;flex-direction:column;padding:22px 16px 16px;
+  background:rgba(251,248,243,.96);border-right:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:11px;padding:0 8px;margin-bottom:20px}
+.brand-mark{display:grid;place-items:center;width:40px;height:40px;border-radius:13px;background:var(--coral);color:#fff;box-shadow:0 8px 18px rgba(242,107,77,.28)}
+.brand-mark svg{width:26px;height:26px}
+.brand-copy{display:flex;flex-direction:column;line-height:1}
+.brand-copy strong{font-size:21px;font-weight:800;letter-spacing:-.04em}
+.brand-copy small{font-family:var(--mono);font-size:8px;letter-spacing:.24em;color:var(--muted);margin-top:5px}
+.org-switch{display:flex;align-items:center;gap:9px;padding:9px;border:1px solid var(--line);border-radius:14px;background:var(--surface);margin-bottom:22px}
+.org-avatar{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--teal-soft);color:var(--teal);font-weight:800;font-size:13px}
+.org-switch>span:nth-child(2){display:flex;flex-direction:column;line-height:1.35;min-width:0}
+.org-switch strong{font-size:12px;white-space:nowrap}
+.org-switch small{font-size:10px;color:var(--muted)}
+.org-switch .icon{width:15px;height:15px;margin-left:auto;color:var(--muted)}
+.side-nav{display:flex;flex-direction:column;gap:4px}
+.nav-item{display:flex;align-items:center;gap:11px;width:100%;padding:10px 12px;border-radius:12px;color:#5d606b;font-size:13px;text-align:left;transition:background .18s,color .18s}
+.nav-item .icon{width:18px;height:18px;color:#8b8e98}
+.nav-item em{margin-left:auto;font-style:normal;font-size:10px;background:var(--surface-3);border-radius:99px;padding:1px 7px;color:var(--muted)}
+.nav-item:hover{background:var(--surface);color:var(--ink)}
+.nav-item.is-active{background:var(--coral-soft);color:var(--coral-dark);font-weight:700}
+.nav-item.is-active .icon{color:var(--coral)}
+.nav-item.is-active em{background:#fff;color:var(--coral)}
+.nav-item.muted{color:var(--muted);font-size:12px}
+.side-bottom{margin-top:auto;display:flex;flex-direction:column;gap:4px}
+.side-tip{display:flex;gap:0;flex-direction:column;padding:14px;border-radius:16px;background:linear-gradient(135deg,var(--yellow-soft),#fffaf0);border:1px solid #f5e5b8;margin-bottom:10px;position:relative}
+.side-tip .tip-icon{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--yellow);color:#6b4b0b;margin-bottom:8px}
+.side-tip .tip-icon .icon{width:15px;height:15px}
+.side-tip strong{font-size:11px}
+.side-tip p{font-size:10px;color:#7b6a4b;margin:2px 0 9px;line-height:1.5}
+.side-tip button{align-self:flex-start;font-size:10px;font-weight:700;color:var(--coral-dark);border-bottom:1px solid rgba(217,88,59,.35);padding-bottom:1px}
+.side-user{display:flex;align-items:center;gap:9px;padding:11px 8px 0;margin-top:6px;border-top:1px solid var(--line)}
+.side-user>span:nth-child(2){display:flex;flex-direction:column;line-height:1.3;min-width:0}
+.side-user strong{font-size:12px}
+.side-user small{font-size:9px;color:var(--muted)}
+.side-user button{margin-left:auto;color:var(--muted);width:28px;height:28px;display:grid;place-items:center;border-radius:8px}
+.side-user button:hover{background:var(--surface-3)}
+.avatar{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;font-weight:800;font-size:13px;background:var(--surface-3);color:var(--ink);flex:0 0 auto}
+.avatar-coral{background:linear-gradient(135deg,#ffd2c3,#ffb49f);color:#7b2a18}
+.avatar-teal{background:var(--teal-soft);color:var(--teal)}
+.avatar-yellow{background:var(--yellow-soft);color:#8a610b}
+.avatar-lilac{background:var(--lilac-soft);color:#5f4bc4}
+.avatar-rose{background:var(--rose-soft);color:#a63d55}
+.avatar-green{background:var(--green-soft);color:var(--green)}
+
+.main-shell{margin-left:var(--sidebar);min-height:100vh}
+.topbar{height:var(--topbar);display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 clamp(20px,3vw,36px);position:sticky;top:0;z-index:50;background:rgba(246,243,238,.9);border-bottom:1px solid transparent;backdrop-filter:blur(10px)}
+.topbar-left{display:flex;align-items:center;gap:14px;min-width:0}
+.topbar-left h1{font-size:17px;font-weight:800;letter-spacing:-.02em;margin:0;white-space:nowrap}
+.topbar-date{font-size:11px;color:var(--muted);padding-left:13px;border-left:1px solid var(--line-strong);white-space:nowrap}
+.topbar-right{display:flex;align-items:center;gap:9px}
+.search-trigger{display:flex;align-items:center;gap:8px;height:38px;padding:0 12px;border:1px solid var(--line);border-radius:99px;background:rgba(255,255,255,.7);color:var(--muted);font-size:11px;min-width:240px}
+.search-trigger .icon{width:16px;height:16px}
+.search-trigger kbd{margin-left:auto;font-family:var(--mono);font-size:9px;border:1px solid var(--line);border-radius:5px;padding:1px 4px;background:var(--surface-2)}
+.icon-button{position:relative;display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--line);border-radius:50%;background:rgba(255,255,255,.6);color:#656872;transition:background .18s}
+.icon-button:hover{background:var(--surface)}
+.icon-button.small{width:32px;height:32px}
+.icon-button.small .icon{width:16px;height:16px}
+.notify-dot{position:absolute;right:8px;top:7px;width:6px;height:6px;border-radius:50%;background:var(--coral);border:1.5px solid var(--bg)}
+.top-avatar{width:38px;height:38px;border:2px solid #fff;box-shadow:0 2px 8px rgba(36,39,51,.12)}
+.mobile-brand{display:none;align-items:center;gap:8px;color:var(--ink)}
+.mobile-brand strong{font-size:19px;letter-spacing:-.04em}
+.brand-mark.small{width:34px;height:34px;border-radius:10px}
+.brand-mark.small svg{width:22px;height:22px}
+
+#main{max-width:1440px;margin:0 auto;padding:8px clamp(20px,3vw,36px) 70px}
+.screen{display:none;animation:screen-in .35s cubic-bezier(.2,.8,.2,1) both}
+.screen.is-visible{display:block}
+@keyframes screen-in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-soft);min-width:0}
+.dash-top>*,.dash-mid>*,.dash-bottom>*,.class-grid>*,.team-layout>*,.bank-layout>*{min-width:0}
+.panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:20px 22px 0}
+.panel-head h3{font-size:15px;margin:0;font-weight:800;letter-spacing:-.015em}
+.panel-head p{font-size:11px;color:var(--muted);margin:4px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:0 16px;border-radius:var(--r-btn);font-size:13px;font-weight:700;line-height:1;transition:transform .18s ease,background .18s ease,box-shadow .18s ease;white-space:nowrap}
+.btn .icon{width:17px;height:17px}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--coral);color:#fff;box-shadow:0 8px 18px rgba(242,107,77,.22)}
+.btn-primary:hover{background:var(--coral-dark)}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:hover{background:#353846}
+.btn-soft{background:var(--surface);border:1px solid var(--line);color:var(--ink)}
+.btn-soft:hover{background:var(--surface-2)}
+.btn-ghost{background:transparent;border:1px solid var(--line-strong);color:var(--ink)}
+.btn-ghost:hover{background:rgba(255,255,255,.55)}
+.btn-ghost-dark{background:rgba(255,255,255,.6);border:1px solid rgba(36,39,51,.12);color:var(--ink)}
+.btn-ghost-dark:hover{background:#fff}
+.btn.small{min-height:36px;padding:0 12px;font-size:11px}
+.btn.full{width:100%;margin-top:auto}
+.text-button{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--ink-2);padding:4px 0}
+.text-button .icon{width:14px;height:14px;transition:transform .18s}
+.text-button:hover .icon{transform:translateX(3px)}
+.soft-tag{display:inline-flex;align-items:center;padding:4px 9px;border-radius:99px;background:var(--surface-2);border:1px solid var(--line);font-size:10px;color:var(--muted);white-space:nowrap}
+.legend-dot{width:6px;height:6px;border-radius:50%;display:inline-block}
+.legend-dot.coral{background:var(--coral)}
+.coral-text{color:var(--coral)!important}
+
+/* ---------- workbench ---------- */
+.welcome-row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:12px 0 22px}
+.date-badge{display:inline-flex;align-items:center;gap:7px;font-size:10px;color:var(--muted);letter-spacing:.02em;margin-bottom:9px}
+.date-badge i{width:6px;height:6px;border-radius:50%;background:var(--coral)}
+.welcome-copy h2{font-size:clamp(30px,3.2vw,42px);line-height:1.1;letter-spacing:-.045em;margin:0 0 7px;font-weight:800}
+.welcome-copy p{margin:0;font-size:13px;color:var(--muted)}
+.welcome-actions{display:flex;gap:9px;flex-wrap:wrap}
+.dash-top{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,.75fr);gap:18px;align-items:stretch}
+.class-hero{position:relative;overflow:hidden;border:1px solid #f2ded1;border-radius:26px;background:linear-gradient(125deg,#ffe9db 0%,#fff8ef 52%,#e9f7f1 100%);box-shadow:var(--shadow);min-height:318px;display:grid;grid-template-columns:1.08fr .92fr}
+.hero-copy{position:relative;z-index:2;padding:28px 30px 26px;display:flex;flex-direction:column;justify-content:center}
+.hero-kicker{display:inline-flex;align-items:center;gap:7px;font-size:10px;font-weight:700;color:#9a5b48;letter-spacing:.03em;margin-bottom:16px}
+.live-dot{width:6px;height:6px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 4px rgba(242,107,77,.14)}
+.hero-copy h2{font-size:clamp(30px,3.5vw,45px);line-height:1.18;letter-spacing:-.05em;margin:0 0 12px;font-weight:800}
+.hero-copy h2 span{color:#9d5c45;font-weight:700}
+.hero-copy>p{font-size:12px;line-height:1.8;color:#6d5f57;max-width:42ch;margin:0 0 18px}
+.hero-meta{display:flex;gap:14px;flex-wrap:wrap;font-size:10px;color:#806d61;margin-bottom:21px}
+.hero-meta span{display:inline-flex;align-items:center;gap:5px}
+.hero-meta .icon{width:14px;height:14px}
+.hero-actions{display:flex;gap:8px;flex-wrap:wrap}
+.hero-visual{position:relative;min-height:318px;display:grid;place-items:center;padding:26px 24px 26px 0}
+.pulse-panel{position:relative;z-index:2;width:min(100%,264px);background:#fffdf8;border:1px solid rgba(255,255,255,.9);border-radius:20px;padding:16px;box-shadow:0 18px 36px rgba(132,84,57,.12)}
+.pulse-panel-head{display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#77695f;padding-bottom:11px;border-bottom:1px solid rgba(128,109,97,.14)}
+.pulse-panel-head span:first-child{font-weight:800;color:var(--ink)}
+.pulse-live{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:9px}
+.pulse-live i{width:5px;height:5px;border-radius:50%;background:var(--teal)}
+.pulse-dots{display:grid;grid-template-columns:repeat(8,1fr);gap:7px;padding:15px 2px}
+.pulse-dots span{width:100%;aspect-ratio:1;border-radius:50%;background:#e6ddd3;transition:transform .2s}
+.pulse-dots span.online{background:#bcded6}
+.pulse-dots span.risk{background:var(--coral);box-shadow:0 0 0 3px rgba(242,107,77,.12)}
+.pulse-dots span:hover{transform:scale(1.25)}
+.pulse-panel-foot{display:flex;justify-content:space-between;font-size:9px;color:#7e7066;border-top:1px solid rgba(128,109,97,.14);padding-top:10px}
+.pulse-panel-foot span:first-child{display:inline-flex;align-items:center;gap:5px}
+.hero-orbit{position:absolute;border-radius:50%;border:1px solid rgba(242,107,77,.22);pointer-events:none}
+.orbit-a{width:250px;height:250px;right:-70px;top:-80px}
+.orbit-b{width:170px;height:170px;right:20px;bottom:-95px;border-color:rgba(47,143,134,.24)}
+.hero-caption{position:absolute;right:26px;bottom:18px;font-family:var(--mono);font-size:8px;letter-spacing:.08em;color:#9b8272}
+.todo-panel{display:flex;flex-direction:column;padding-bottom:14px}
+.todo-list{display:flex;flex-direction:column;padding:8px 10px 0}
+.todo-item{display:flex;align-items:flex-start;gap:10px;padding:12px 10px;border-radius:12px;cursor:pointer}
+.todo-item:hover{background:var(--surface-2)}
+.todo-item input{position:absolute;opacity:0;pointer-events:none}
+.custom-check{width:17px;height:17px;border:1.5px solid #cfc7ba;border-radius:5px;flex:0 0 auto;margin-top:1px;position:relative;background:#fff}
+.todo-item input:checked + .custom-check{background:var(--teal);border-color:var(--teal)}
+.todo-item input:checked + .custom-check::after{content:"";position:absolute;left:5px;top:2px;width:4px;height:8px;border:solid #fff;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.todo-item input:checked ~ .todo-copy strong{color:var(--muted);text-decoration:line-through}
+.todo-copy{display:flex;flex-direction:column;gap:2px;min-width:0}
+.todo-copy strong{font-size:11px;line-height:1.45;font-weight:700}
+.todo-copy small{font-size:9px;color:var(--muted);line-height:1.45}
+.todo-count{font-size:10px;background:var(--surface-3);color:var(--muted);border-radius:99px;padding:2px 7px;margin-left:auto;flex:0 0 auto}
+.todo-panel .text-button{margin:8px 20px 0;align-self:flex-start}
+.dash-mid{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,.92fr);gap:18px;margin-top:18px}
+.class-pulse-panel{padding-bottom:8px}
+.pulse-table{padding:8px 10px 2px}
+.pulse-row{display:grid;grid-template-columns:1.45fr .9fr .9fr .65fr .9fr 20px;gap:8px;align-items:center;padding:11px 12px;border-radius:11px;font-size:10px;color:var(--muted)}
+.pulse-row:not(.pulse-head):hover{background:var(--surface-2)}
+.pulse-row.pulse-head{font-size:9px;color:var(--muted-2);padding:7px 12px;border-bottom:1px solid var(--line);border-radius:0}
+.pulse-class{display:flex;align-items:center;gap:8px;min-width:0}
+.pulse-class strong{font-size:11px;color:var(--ink);white-space:nowrap}
+.pulse-class small{display:block;font-size:9px;color:var(--muted);margin-top:1px}
+.class-dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto}
+.class-dot.coral{background:var(--coral)}
+.class-dot.teal{background:var(--teal)}
+.class-dot.yellow{background:var(--yellow)}
+.mastery-cell{display:flex;align-items:center;gap:7px}
+.mini-bar{height:5px;border-radius:99px;background:var(--surface-3);overflow:hidden;flex:1;min-width:44px}
+.mini-bar i{display:block;height:100%;border-radius:99px;background:var(--teal)}
+.mastery-cell b{font-size:10px;font-weight:700;color:var(--ink);min-width:28px}
+.risk-num{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:var(--coral-soft);color:var(--coral-dark);font-weight:800;font-size:9px}
+.risk-num.zero{background:var(--green-soft);color:var(--green)}
+.sparkline{width:70px;height:26px}
+.sparkline path{fill:none;stroke:var(--teal);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sparkline path.area{fill:rgba(47,143,134,.09);stroke:none}
+.schedule-panel{padding-bottom:18px}
+.schedule-grid{display:grid;grid-template-columns:38px repeat(5,minmax(0,1fr));gap:4px;padding:14px 14px 0;min-width:0}
+.schedule-time{font-family:var(--mono);font-size:8px;color:var(--muted-2);display:flex;align-items:flex-start;padding-top:5px}
+.schedule-day{font-size:9px;color:var(--muted);text-align:center;padding:0 0 4px;font-weight:700}
+.schedule-cell{min-height:49px;border-radius:9px;padding:7px 8px;font-size:9px;line-height:1.35;display:flex;flex-direction:column;gap:2px;justify-content:center;transition:transform .18s,box-shadow .18s}
+.schedule-cell strong{font-size:9px;font-weight:700}
+.schedule-cell small{font-size:8px;opacity:.75}
+.schedule-cell.coral{background:var(--coral-soft);color:#8f3d29}
+.schedule-cell.teal{background:var(--teal-soft);color:#236c65}
+.schedule-cell.yellow{background:var(--yellow-soft);color:#7a570d}
+.schedule-cell.lilac{background:var(--lilac-soft);color:#5c49b5}
+.schedule-cell.empty{background:var(--surface-2);border:1px dashed var(--line-strong)}
+.schedule-cell:not(.empty):hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(36,39,51,.09)}
+.dash-bottom{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr);gap:18px;margin-top:18px}
+.attention-panel{padding-bottom:10px}
+.attention-row{display:flex;align-items:center;gap:10px;padding:11px 20px;border-top:1px solid var(--line);font-size:10px}
+.attention-row:first-child{border-top:0}
+.attention-copy{min-width:0;flex:1}
+.attention-copy strong{display:block;font-size:11px}
+.attention-copy small{display:block;font-size:9px;color:var(--muted);margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.attention-reason{font-size:9px;color:var(--coral-dark);background:var(--coral-soft);padding:3px 7px;border-radius:99px;white-space:nowrap}
+.attention-reason.warn{color:#7a570d;background:var(--yellow-soft)}
+.attention-action{font-size:9px;color:var(--teal);font-weight:700;white-space:nowrap}
+.quick-link{display:flex;align-items:center;gap:10px;width:calc(100% - 32px);margin:8px 16px;padding:10px;border-radius:13px;text-align:left;transition:background .18s}
+.quick-link:hover{background:var(--surface-2)}
+.quick-ico{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;flex:0 0 auto}
+.quick-ico.coral{background:var(--coral-soft);color:var(--coral-dark)}
+.quick-ico.teal{background:var(--teal-soft);color:var(--teal)}
+.quick-ico.yellow{background:var(--yellow-soft);color:#8a610b}
+.quick-ico .icon{width:17px;height:17px}
+.quick-link>span:nth-child(2){display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}
+.quick-link strong{font-size:10px}
+.quick-link small{font-size:9px;color:var(--muted)}
+.quick-link>svg{width:14px;height:14px;color:var(--muted-2)}
+
+/* ---------- shared page head ---------- */
+.page-head{display:flex;justify-content:space-between;gap:24px;align-items:flex-end;padding:14px 0 22px}
+.page-head h2{font-size:clamp(24px,2.7vw,34px);letter-spacing:-.04em;line-height:1.14;margin:0 0 6px;font-weight:800}
+.page-head p{font-size:12px;color:var(--muted);margin:0;max-width:62ch}
+.class-switcher{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}
+.class-pill{display:flex;align-items:center;gap:7px;padding:7px 11px;border:1px solid var(--line);border-radius:99px;background:rgba(255,255,255,.65);font-size:11px;color:var(--muted);transition:all .18s}
+.class-pill:hover{background:#fff;color:var(--ink)}
+.class-pill.is-active{background:var(--ink);border-color:var(--ink);color:#fff}
+.class-pill .class-dot{width:6px;height:6px}
+.class-summary{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:22px;padding:22px 24px;margin-bottom:16px}
+.class-summary-main{display:flex;flex-direction:column;justify-content:center}
+.class-title-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:4px}
+.class-title-row h3{font-size:24px;letter-spacing:-.035em;margin:0;font-weight:800}
+.class-summary-main p{font-size:10px;color:var(--muted);margin:0 0 14px}
+.summary-actions{display:flex;gap:7px;flex-wrap:wrap}
+.summary-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;align-items:center}
+.summary-stat{display:flex;flex-direction:column;gap:2px;padding:2px 15px;border-left:1px solid var(--line)}
+.summary-stat:first-child{border-left:0;padding-left:0}
+.summary-stat strong{font-size:25px;line-height:1.05;letter-spacing:-.04em;font-weight:800;font-variant-numeric:tabular-nums}
+.summary-stat span{font-size:9px;color:var(--muted)}
+.summary-stat small{font-size:8px;color:var(--muted-2)}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:16px;overflow-x:auto}
+.tab{padding:9px 13px 10px;font-size:11px;color:var(--muted);border-bottom:2px solid transparent;white-space:nowrap}
+.tab.is-active{color:var(--ink);border-bottom-color:var(--coral);font-weight:800}
+.class-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,.85fr);gap:18px;align-items:start}
+.heatmap-panel{padding-bottom:15px;min-width:0}
+.heatmap-wrap{overflow-x:auto;padding:13px 18px 0}
+.heatmap{min-width:560px}
+.heatmap table{width:100%;min-width:560px;table-layout:fixed;border-collapse:separate;border-spacing:4px 5px;font-size:9px}
+.heatmap th{font-weight:500;color:var(--muted);text-align:center;font-size:8px;line-height:1.35;padding:0 1px 4px;vertical-align:bottom}
+.heatmap th:first-child{text-align:left;padding-left:2px;width:108px}
+.heatmap td:first-child{font-size:10px;font-weight:600;white-space:nowrap;padding-right:6px}
+.heatmap td{padding:0}
+.heat-cell{display:block;width:100%;height:29px;border:0;border-radius:7px;cursor:pointer;transition:transform .15s,box-shadow .15s;position:relative}
+.heat-cell:hover{transform:scale(1.08);box-shadow:0 4px 10px rgba(36,39,51,.12);z-index:2}
+.heat-1{background:#fde3da}
+.heat-2{background:#ffe9bf}
+.heat-3{background:#ccebe2}
+.heat-4{background:#8ed0bd}
+.legend{display:flex;gap:7px;align-items:center;font-size:8px;color:var(--muted);white-space:nowrap;flex-wrap:wrap}
+.legend span{display:inline-flex;align-items:center;gap:4px}
+.legend i{width:9px;height:9px;border-radius:3px;display:inline-block}
+.heatmap-legend{display:flex;gap:9px;align-items:center;font-size:8px;color:var(--muted);white-space:nowrap}
+.heatmap-legend span{display:inline-flex;align-items:center;gap:4px}
+.heatmap-legend i{width:8px;height:8px;border-radius:2px;display:inline-block}
+.class-side{display:flex;flex-direction:column;gap:18px}
+.weak-panel{padding-bottom:12px}
+.weak-row{padding:10px 20px 0}
+.weak-row-head{display:flex;justify-content:space-between;font-size:9px;color:var(--muted);margin-bottom:5px}
+.weak-row-head strong{font-size:10px;color:var(--ink);font-weight:700}
+.weak-bar{height:7px;border-radius:99px;background:var(--surface-3);overflow:hidden}
+.weak-bar i{display:block;height:100%;border-radius:99px;background:var(--coral)}
+.trend-panel{padding-bottom:12px}
+.trend-up{font-size:10px;font-weight:800;color:var(--green);background:var(--green-soft);padding:3px 7px;border-radius:99px}
+.trend-chart{padding:8px 18px 0;height:88px;display:flex;align-items:flex-end;gap:5px}
+.trend-chart i{flex:1;background:var(--teal);opacity:.75;border-radius:4px 4px 2px 2px}
+.trend-labels{display:flex;justify-content:space-between;padding:6px 20px 0;font-size:8px;color:var(--muted-2)}
+.student-panel{padding-bottom:8px;overflow:hidden}
+.table-tools{display:flex;gap:5px;align-items:center}
+.chip{padding:5px 9px;border-radius:99px;border:1px solid var(--line);background:transparent;font-size:9px;color:var(--muted)}
+.chip.is-active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.student-table-wrap,.teacher-table-wrap{overflow-x:auto;padding:12px 8px 0}
+.data-table{width:100%;border-collapse:collapse;min-width:650px}
+.data-table th{font-size:8px;letter-spacing:.04em;color:var(--muted-2);text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);font-weight:500;white-space:nowrap}
+.data-table td{padding:10px 12px;border-bottom:1px solid var(--line);font-size:10px;vertical-align:middle}
+.data-table tbody tr:hover{background:var(--surface-2)}
+.student-cell{display:flex;align-items:center;gap:8px;min-width:120px}
+.student-cell strong{font-size:10px;display:block}
+.student-cell small{font-size:8px;color:var(--muted)}
+.student-cell .avatar{width:28px;height:28px;font-size:10px}
+.status-tag{display:inline-flex;align-items:center;padding:3px 7px;border-radius:99px;font-size:8px;white-space:nowrap}
+.status-tag.risk{background:var(--coral-soft);color:var(--coral-dark)}
+.status-tag.steady{background:var(--green-soft);color:var(--green)}
+.status-tag.watch{background:var(--yellow-soft);color:#7a570d}
+.status-tag.pending{background:var(--lilac-soft);color:#5c49b5}
+.class-assignment-panel{padding-bottom:12px}
+.class-assignment-row{display:flex;align-items:center;gap:12px;padding:12px 22px;border-top:1px solid var(--line);font-size:10px}
+.class-assignment-row strong{font-size:10px}
+.class-assignment-row small{font-size:8px;color:var(--muted)}
+.class-assignment-progress{width:100px;height:5px;background:var(--surface-3);border-radius:99px;overflow:hidden;margin-left:auto}
+.class-assignment-progress i{display:block;height:100%;background:var(--teal);border-radius:99px}
+
+/* ---------- assignments ---------- */
+.toolbar-row{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.segmented{display:inline-flex;gap:3px;background:rgba(255,255,255,.7);border:1px solid var(--line);border-radius:99px;padding:3px}
+.segmented button{padding:6px 11px;border-radius:99px;font-size:10px;color:var(--muted)}
+.segmented button.is-active{background:var(--ink);color:#fff;font-weight:700}
+.toolbar-meta{font-size:10px;color:var(--muted)}
+.assignment-list{display:flex;flex-direction:column;gap:10px}
+.assignment-row{display:grid;grid-template-columns:minmax(0,1.5fr) .8fr .7fr .8fr auto;gap:16px;align-items:center;padding:15px 18px;background:#fff;border:1px solid var(--line);border-radius:16px;transition:box-shadow .18s,transform .18s}
+.assignment-row:hover{box-shadow:var(--shadow-soft);transform:translateY(-1px)}
+.assignment-main{display:flex;align-items:center;gap:11px;min-width:0}
+.assignment-ico{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:var(--coral-soft);color:var(--coral-dark);flex:0 0 auto}
+.assignment-ico.teal{background:var(--teal-soft);color:var(--teal)}
+.assignment-ico.yellow{background:var(--yellow-soft);color:#7a570d}
+.assignment-ico.lilac{background:var(--lilac-soft);color:#5c49b5}
+.assignment-main strong{display:block;font-size:12px;line-height:1.4}
+.assignment-main small{display:block;font-size:9px;color:var(--muted);margin-top:1px}
+.assignment-cell{font-size:10px;color:var(--muted)}
+.assignment-cell b{display:block;font-size:12px;color:var(--ink);font-weight:800}
+.assignment-progress{display:flex;flex-direction:column;gap:4px}
+.assignment-progress .mini-bar{min-width:70px}
+.assignment-actions{display:flex;gap:6px;align-items:center}
+.mini-action{padding:6px 9px;font-size:9px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:#fff;white-space:nowrap}
+.mini-action:hover{background:var(--surface-2)}
+.mini-action.primary{border-color:var(--coral);color:var(--coral-dark)}
+.mini-action.primary:hover{background:var(--coral-soft)}
+
+/* ---------- bank ---------- */
+.bank-toolbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.bank-search{display:flex;align-items:center;gap:7px;height:38px;padding:0 11px;border:1px solid var(--line);border-radius:11px;background:#fff;min-width:300px;flex:1;max-width:420px;color:var(--muted)}
+.bank-search .icon{width:16px;height:16px}
+.bank-search input{border:0;outline:0;background:transparent;font-size:11px;flex:1;min-width:0}
+.bank-search kbd{font-family:var(--mono);font-size:8px;border:1px solid var(--line);border-radius:4px;padding:1px 3px}
+.bank-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+.question-list{display:flex;flex-direction:column;gap:9px}
+.question-card{display:flex;gap:13px;padding:15px 17px;background:#fff;border:1px solid var(--line);border-radius:15px;transition:box-shadow .18s}
+.question-card:hover{box-shadow:var(--shadow-soft)}
+.q-select{width:18px;height:18px;border:1.5px solid #cfc7ba;border-radius:5px;background:#fff;flex:0 0 auto;margin-top:2px;position:relative;cursor:pointer}
+.q-select.checked{background:var(--teal);border-color:var(--teal)}
+.q-select.checked::after{content:"";position:absolute;left:5px;top:2px;width:4px;height:8px;border:solid #fff;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.q-body{min-width:0;flex:1}
+.q-tags{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px}
+.q-tag{font-size:8px;padding:2px 6px;border-radius:99px;background:var(--surface-2);color:var(--muted);border:1px solid var(--line)}
+.q-tag.hot{background:var(--coral-soft);color:var(--coral-dark);border-color:transparent}
+.q-stem{font-size:11px;line-height:1.7;color:var(--ink);margin:0 0 7px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.q-meta{display:flex;gap:9px;font-size:8px;color:var(--muted-2);flex-wrap:wrap}
+.q-add{font-size:9px;font-weight:700;color:var(--teal);white-space:nowrap;align-self:center;padding:5px 7px;border-radius:7px}
+.q-add:hover{background:var(--teal-soft)}
+.basket-panel{position:sticky;top:calc(var(--topbar) + 14px);padding:17px;display:flex;flex-direction:column;min-height:340px}
+.basket-head{display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:11px;border-bottom:1px solid var(--line)}
+.basket-head h3{font-size:13px;margin:0}
+.basket-head p{font-size:9px;color:var(--muted);margin:3px 0 0}
+.basket-list{display:flex;flex-direction:column;gap:6px;padding:10px 0;min-height:130px}
+.empty-basket{font-size:10px;line-height:1.7;color:var(--muted);padding:22px 8px;text-align:center;border:1px dashed var(--line-strong);border-radius:11px}
+.basket-item{display:flex;align-items:flex-start;gap:7px;padding:7px 8px;border-radius:9px;background:var(--surface-2);font-size:9px;line-height:1.5}
+.basket-item button{margin-left:auto;color:var(--muted);font-size:12px;line-height:1}
+.basket-focus{display:flex;gap:6px;align-items:flex-start;font-size:8px;color:var(--muted);padding:9px 0;border-top:1px solid var(--line);line-height:1.5}
+.focus-dot{width:6px;height:6px;border-radius:50%;background:var(--yellow);margin-top:3px;flex:0 0 auto}
+.basket-note{font-size:8px;color:var(--muted-2);line-height:1.6;margin:8px 0 0;text-align:center}
+
+/* ---------- team ---------- */
+.team-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.team-stat{padding:14px 17px;background:#fff;border:1px solid var(--line);border-radius:15px}
+.team-stat span{font-size:9px;color:var(--muted)}
+.team-stat strong{display:block;font-size:25px;line-height:1.1;margin-top:3px;letter-spacing:-.04em;font-weight:800}
+.team-stat small{font-size:8px;color:var(--muted-2)}
+.team-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr);gap:18px;align-items:start}
+.teacher-panel{padding-bottom:8px}
+.teacher-cards{display:none}
+.teacher-table{min-width:680px}
+.teacher-name{display:flex;align-items:center;gap:8px;min-width:130px}
+.teacher-name strong{font-size:10px;display:block}
+.teacher-name small{font-size:8px;color:var(--muted)}
+.role-tag{font-size:8px;padding:2px 6px;border-radius:99px;background:var(--surface-2);color:var(--muted);white-space:nowrap}
+.role-tag.admin{background:var(--coral-soft);color:var(--coral-dark)}
+.role-tag.lead{background:var(--lilac-soft);color:#5c49b5}
+.class-tags{display:flex;gap:3px;flex-wrap:wrap}
+.class-tag{font-size:8px;background:var(--teal-soft);color:#236c65;padding:2px 5px;border-radius:4px;white-space:nowrap}
+.teacher-side{display:flex;flex-direction:column;gap:18px}
+.workload-panel{padding-bottom:15px}
+.workload-row{padding:9px 20px 0}
+.workload-head{display:flex;justify-content:space-between;font-size:9px;margin-bottom:4px}
+.workload-head strong{font-size:9px;font-weight:700}
+.workload-head span{color:var(--muted)}
+.workload-bar{height:6px;border-radius:99px;background:var(--surface-3);overflow:hidden}
+.workload-bar i{display:block;height:100%;border-radius:99px;background:var(--teal)}
+.workload-foot{display:flex;justify-content:space-between;font-size:8px;color:var(--muted-2);padding:12px 20px 0;border-top:1px solid var(--line);margin-top:13px}
+.invite-panel{padding:20px;text-align:center}
+.invite-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:var(--coral-soft);color:var(--coral-dark);margin:0 auto 10px}
+.invite-icon .icon{width:20px;height:20px}
+.invite-panel h3{font-size:14px;margin:0 0 5px}
+.invite-panel p{font-size:9px;line-height:1.65;color:var(--muted);margin:0 0 14px}
+
+/* ---------- drawer / modal ---------- */
+.overlay,.modal-overlay{position:fixed;inset:0;z-index:100;background:rgba(26,29,38,.34);display:flex;justify-content:flex-end;backdrop-filter:blur(2px)}
+.modal-overlay{justify-content:center;align-items:center;padding:20px}
+.drawer{width:min(500px,100vw);height:100%;background:var(--surface);box-shadow:-20px 0 60px rgba(36,39,51,.18);padding:24px 24px 18px;overflow:auto;animation:drawer-in .28s cubic-bezier(.2,.8,.2,1) both}
+@keyframes drawer-in{from{transform:translateX(32px);opacity:.5}to{transform:none;opacity:1}}
+.drawer-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding-bottom:15px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.drawer-head h2{font-size:21px;letter-spacing:-.03em;margin:0 0 3px}
+.drawer-head p{font-size:10px;color:var(--muted);margin:0}
+.drawer-close{width:34px;height:34px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;background:var(--surface-2)}
+.drawer-close .icon{width:16px;height:16px}
+.drawer-body{font-size:12px}
+.drawer-foot{display:flex;justify-content:flex-end;gap:8px;padding-top:18px;border-top:1px solid var(--line);margin-top:20px;position:sticky;bottom:-18px;background:var(--surface);padding-bottom:4px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.field label,.field>span{font-size:10px;font-weight:700;color:var(--ink)}
+.field input,.field select,.field textarea{height:40px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);padding:0 11px;outline:0;font-size:11px}
+.field textarea{height:78px;padding:10px 11px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--coral);background:#fff}
+.field small{font-size:8px;color:var(--muted-2)}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.option-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.option-pill{display:flex;align-items:center;gap:7px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);font-size:10px;cursor:pointer}
+.option-pill:has(input:checked){border-color:var(--coral);background:var(--coral-soft);color:var(--coral-dark)}
+.option-pill input{accent-color:var(--coral)}
+.step-bar{display:flex;gap:6px;margin-bottom:18px}
+.step{flex:1;height:4px;border-radius:99px;background:var(--surface-3)}
+.step.done{background:var(--coral)}
+.assignment-summary{padding:14px;background:var(--surface-2);border-radius:12px;margin:10px 0}
+.assignment-summary div{display:flex;justify-content:space-between;gap:10px;font-size:10px;padding:4px 0;color:var(--muted)}
+.assignment-summary strong{color:var(--ink)}
+.pick-list{display:flex;flex-direction:column;gap:6px;max-height:320px;overflow:auto;padding-right:2px}
+.pick-item{display:flex;gap:8px;align-items:flex-start;padding:9px;border:1px solid var(--line);border-radius:10px;font-size:9px;line-height:1.55}
+.pick-item input{accent-color:var(--teal);margin-top:2px}
+.modal{width:min(430px,100%);background:var(--surface);border-radius:18px;box-shadow:var(--shadow);padding:22px;animation:modal-in .22s ease-out both}
+@keyframes modal-in{from{transform:translateY(8px) scale(.98);opacity:0}to{transform:none;opacity:1}}
+.modal h2{font-size:20px;margin:0 0 4px}
+.modal p{font-size:10px;color:var(--muted);margin:0 0 16px}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,12px);z-index:200;background:var(--ink);color:#fff;padding:10px 15px;border-radius:10px;font-size:11px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:90vw;text-align:center}
+.toast.is-visible{opacity:1;transform:translate(-50%,0)}
+
+
+/* ---------- interaction components ---------- */
+.pulse-row{width:100%;border:0;background:transparent;text-align:left;font-family:inherit}
+.schedule-cell{width:100%;border:0;text-align:left;font-family:inherit;cursor:pointer}
+.class-assignment-row .assignment-ico{width:32px;height:32px;border-radius:9px}
+.class-assignment-row .assignment-ico .icon{width:15px;height:15px}
+.grade-list{display:flex;gap:6px;overflow-x:auto;padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid var(--line)}
+.grade-student{flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:6px 8px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);text-align:left}
+.grade-student.is-active{border-color:var(--coral);background:var(--coral-soft)}
+.grade-student .avatar{width:25px;height:25px;font-size:9px}
+.grade-student>span:nth-child(2){display:flex;flex-direction:column;line-height:1.25}
+.grade-student strong{font-size:9px}
+.grade-student small{font-size:7px;color:var(--muted)}
+.grade-card{padding:14px;border:1px solid var(--line);border-radius:13px;background:var(--surface-2)}
+.grade-question{font-size:11px;line-height:1.7;margin-bottom:12px}
+.grade-answer{display:flex;align-items:center;gap:9px;font-size:9px;color:var(--muted);padding:9px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:12px}
+.grade-answer strong{font-size:14px;color:var(--ink)}
+.grade-ok{font-size:8px;color:var(--green);background:var(--green-soft);padding:2px 6px;border-radius:99px}
+.student-profile{display:flex;align-items:center;gap:11px;padding-bottom:15px;border-bottom:1px solid var(--line)}
+.student-profile>div{flex:1}
+.student-profile .status-tag{align-self:flex-start}
+.profile-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:14px 0;border-bottom:1px solid var(--line)}
+.profile-stats div{display:flex;flex-direction:column;gap:2px}
+.profile-stats strong{font-size:22px;line-height:1;letter-spacing:-.04em}
+.profile-stats span{font-size:8px;color:var(--muted)}
+.profile-note{margin-top:16px;padding:12px 13px;background:var(--yellow-soft);border-radius:11px}
+.profile-note strong{font-size:9px;color:#7a570d}
+.profile-note p{font-size:9px;line-height:1.7;color:#7a6a46;margin:4px 0 0}
+.search-modal-input{width:100%;height:44px;border:1px solid var(--line);border-radius:11px;background:var(--surface-2);padding:0 13px;outline:0;font-size:12px;margin-bottom:10px}
+.search-modal-input:focus{border-color:var(--coral);background:#fff}
+.search-hints{display:flex;gap:5px;flex-wrap:wrap}
+.search-hints button{font-size:9px;padding:5px 8px;border-radius:99px;background:var(--surface-2);border:1px solid var(--line);color:var(--muted)}
+.search-hints button:hover{background:var(--coral-soft);color:var(--coral-dark);border-color:transparent}
+
+/* ---------- responsive ---------- */
+@media (max-width:1180px){
+  :root{--sidebar:214px}
+  .search-trigger{min-width:190px}
+  .dash-top{grid-template-columns:1fr}
+  .todo-panel{min-height:0}
+  .dash-mid,.dash-bottom{grid-template-columns:1fr 1fr}
+}
+@media (max-width:1020px){
+  .sidebar{display:none}
+  .main-shell{margin-left:0}
+  .mobile-brand{display:flex}
+  .topbar-left h1{display:none}
+  .topbar-date{display:none}
+  .search-trigger{min-width:0;width:38px;padding:0;justify-content:center}
+  .search-trigger span,.search-trigger kbd{display:none}
+  .mobile-nav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:70;height:64px;padding-bottom:env(safe-area-inset-bottom);background:rgba(251,248,242,.97);border-top:1px solid var(--line);backdrop-filter:blur(10px)}
+  .mobile-nav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--muted);font-size:9px}
+  .mobile-nav button .icon{width:19px;height:19px}
+  .mobile-nav button.is-active{color:var(--coral);font-weight:700}
+  body{padding-bottom:72px}
+  .class-summary{grid-template-columns:1fr}
+  .summary-stats{margin-top:12px}
+  .class-grid,.team-layout,.bank-layout{grid-template-columns:1fr}
+  .class-side{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .basket-panel{position:static;min-height:0}
+  .team-side{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+}
+@media (max-width:760px){
+  #main{padding:4px 16px 80px}
+  .topbar{height:64px;padding:0 16px}
+  .welcome-row{flex-direction:column;align-items:flex-start;gap:14px;padding-top:8px}
+  .welcome-actions{width:100%}
+  .welcome-actions .btn{flex:1}
+  .class-hero{grid-template-columns:1fr}
+  .hero-copy{padding:24px 20px 18px}
+  .hero-copy h2{font-size:32px}
+  .hero-visual{min-height:220px;padding:0 16px 18px}
+  .pulse-panel{width:100%;padding:12px}
+  .pulse-dots{gap:5px;padding:10px 0}
+  .pulse-panel-head{padding-bottom:8px}
+  .pulse-panel-foot{padding-top:7px}
+  .dash-mid,.dash-bottom{grid-template-columns:1fr}
+  .pulse-row{grid-template-columns:1.4fr .9fr .7fr 20px;font-size:9px}
+  .pulse-row span:nth-child(4),.pulse-row span:nth-child(5){display:none}
+  .pulse-head span:nth-child(4),.pulse-head span:nth-child(5){display:none}
+  .schedule-grid{min-width:520px}
+  .schedule-panel{overflow-x:auto}
+  .page-head{flex-direction:column;align-items:flex-start;gap:12px;padding-top:8px}
+  .page-head .btn{width:100%}
+  .class-summary{padding:18px}
+  .summary-stats{grid-template-columns:1fr 1fr;gap:12px}
+  .summary-stat{border-left:0;padding:0}
+  .summary-stat:nth-child(3),.summary-stat:nth-child(4){border-top:1px solid var(--line);padding-top:10px}
+  .class-side,.team-side{grid-template-columns:1fr}
+  .team-stats{grid-template-columns:1fr 1fr}
+  .teacher-table-wrap{display:none}
+  .teacher-cards{display:flex;flex-direction:column;gap:8px;padding:12px 14px 4px}
+  .teacher-card{display:flex;align-items:center;gap:9px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
+  .teacher-card>div{flex:1;min-width:0}
+  .teacher-card strong{display:block;font-size:11px}
+  .teacher-card small{display:block;font-size:8px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .attention-row{flex-wrap:wrap}
+  .attention-copy{flex-basis:calc(100% - 50px)}
+  .attention-reason{margin-left:38px}
+  .attention-action{margin-left:auto}
+  .teacher-table-wrap{max-width:100%}
+  .assignment-row{grid-template-columns:1fr auto;gap:8px 12px}
+  .assignment-row .assignment-cell,.assignment-row .assignment-progress{display:none}
+  .assignment-actions{grid-column:1/-1;justify-content:flex-end}
+  .bank-search{min-width:0;max-width:none;width:100%}
+  .bank-layout .basket-panel{position:static}
+  .drawer{width:100%;padding:20px 16px 14px}
+  .drawer-foot{bottom:-14px}
+  .option-grid,.field-row{grid-template-columns:1fr}
+  .top-avatar{display:none}
+  .modal{padding:18px}
+  .toast{bottom:80px}
+}
+@media (max-width:440px){
+  .welcome-copy h2{font-size:29px}
+  .hero-copy h2{font-size:29px}
+  .hero-copy>p{font-size:11px}
+  .hero-meta{gap:9px;font-size:9px}
+  .panel-head{padding:17px 16px 0}
+  .todo-list{padding-left:4px;padding-right:4px}
+  .pulse-table{padding-left:4px;padding-right:4px}
+  .pulse-row{padding:10px 8px;gap:5px;grid-template-columns:1.35fr .9fr 20px}
+  .pulse-head span:nth-child(3){display:none}
+  .summary-stat strong{font-size:21px}
+  .class-title-row h3{font-size:21px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+}
+@media print{
+  .sidebar,.topbar,.mobile-nav,.drawer,.modal-overlay,.overlay{display:none!important}
+  .main-shell{margin:0}
+  body{background:#fff}
+  #main{padding:0}
+}
+
+/* ============================================================
+   课脉 v4 — role-based learning platform
+   ============================================================ */
+
+/* ---------- role switch ---------- */
+.role-wrap{position:relative}
+.role-switch{display:flex;align-items:center;gap:8px;padding:5px 7px 5px 5px;border:1px solid var(--line);border-radius:99px;background:rgba(255,255,255,.7);text-align:left}
+.role-switch:hover{background:#fff}
+.role-switch>span:nth-child(2){display:flex;flex-direction:column;line-height:1.25}
+.role-switch strong{font-size:10px}
+.role-switch small{font-size:8px;color:var(--muted)}
+.role-switch .avatar{width:29px;height:29px;font-size:10px}
+.role-switch>svg{width:13px;height:13px;color:var(--muted);transform:rotate(90deg)}
+.role-menu{position:absolute;right:0;top:calc(100% + 8px);width:290px;background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow);padding:7px;z-index:90;animation:menu-in .18s ease-out both}
+@keyframes menu-in{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+.role-menu-head{font-size:8px;color:var(--muted-2);padding:7px 9px 5px;letter-spacing:.06em}
+.role-menu button{display:flex;align-items:center;gap:9px;width:100%;padding:9px;border-radius:10px;text-align:left}
+.role-menu button:hover{background:var(--surface-2)}
+.role-menu button>span:nth-child(2){display:flex;flex-direction:column;line-height:1.3;min-width:0}
+.role-menu strong{font-size:10px}
+.role-menu small{font-size:8px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.role-menu button.is-current{background:var(--coral-soft)}
+.role-menu button.is-current strong{color:var(--coral-dark)}
+
+/* ---------- student today ---------- */
+.student-hero .hero-copy h2 span{color:#9d5c45}
+.route-card{position:relative;z-index:2;width:min(100%,280px);background:#fffdf8;border:1px solid rgba(255,255,255,.9);border-radius:19px;padding:16px 16px 15px;box-shadow:0 18px 36px rgba(132,84,57,.12)}
+.route-card-head{display:flex;justify-content:space-between;font-size:9px;color:#806d61;padding-bottom:10px;border-bottom:1px solid rgba(128,109,97,.14)}
+.route-card-head span:first-child{font-weight:800;color:var(--ink)}
+.route-card-head span:last-child{font-family:var(--mono);color:var(--coral-dark)}
+.route-line{position:absolute;left:30px;top:63px;bottom:30px;width:1px;background:linear-gradient(var(--coral),#e5d8cd)}
+.route-step{position:relative;display:flex;align-items:center;gap:10px;padding:9px 0 9px 25px}
+.route-step i{position:absolute;left:3px;top:50%;transform:translateY(-50%);width:25px;height:25px;border-radius:50%;background:var(--surface-3);color:#9b8e82;font-family:var(--mono);font-size:8px;font-style:normal;display:grid;place-items:center;border:2px solid #fff}
+.route-step.is-current i{background:var(--coral);color:#fff;box-shadow:0 0 0 4px rgba(242,107,77,.14)}
+.route-step.is-done i{background:var(--teal);color:#fff;box-shadow:0 0 0 4px rgba(47,143,134,.12)}
+.route-step.is-done strong{color:var(--teal)}
+.route-step span{display:flex;flex-direction:column;line-height:1.3}
+.route-step strong{font-size:11px}
+.route-step small{font-size:8px;color:var(--muted)}
+.route-step.is-current strong{color:var(--coral-dark)}
+.streak-panel{display:flex;flex-direction:column;padding-bottom:14px}
+.streak-badge{display:inline-flex;align-items:center;gap:4px;font-size:9px;font-weight:800;color:#8a610b;background:var(--yellow-soft);border-radius:99px;padding:4px 8px}
+.streak-badge .icon{width:13px;height:13px}
+.streak-big{display:flex;align-items:end;gap:10px;padding:15px 20px 10px}
+.streak-big strong{font-size:52px;line-height:.8;letter-spacing:-.06em}
+.streak-big span{font-size:9px;line-height:1.6;color:var(--muted);padding-bottom:2px}
+.week-dots{display:flex;gap:6px;padding:0 20px 12px}
+.week-dots div{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px}
+.week-dots i{width:100%;aspect-ratio:1;border-radius:50%;background:var(--surface-3);border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.week-dots .is-on i{background:var(--teal);border-color:#fff}
+.week-dots span{font-size:8px;color:var(--muted-2)}
+.streak-foot{display:flex;justify-content:space-between;padding:11px 20px 0;border-top:1px solid var(--line);font-size:9px;color:var(--muted)}
+.streak-foot strong{color:var(--ink)}
+.task-panel{padding-bottom:8px}
+.task-list{display:flex;flex-direction:column;padding:8px 10px 0}
+.task-row{display:flex;align-items:center;gap:10px;padding:11px 10px;border-radius:12px}
+.task-row:hover{background:var(--surface-2)}
+.task-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;flex:0 0 auto}
+.task-icon.coral{background:var(--coral-soft);color:var(--coral-dark)}
+.task-icon.teal{background:var(--teal-soft);color:var(--teal)}
+.task-icon.yellow{background:var(--yellow-soft);color:#8a610b}
+.task-icon .icon{width:17px;height:17px}
+.task-copy{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.task-copy strong{font-size:10px}
+.task-copy small{font-size:8px;color:var(--muted)}
+.task-progress{height:4px;border-radius:99px;background:var(--surface-3);overflow:hidden;margin-top:4px}
+.task-progress i{display:block;height:100%;border-radius:99px;background:var(--coral)}
+.continue-panel{padding-bottom:14px}
+.continue-body{padding:8px 20px 0}
+.continue-title{font-size:13px;font-weight:700;line-height:1.5;margin-bottom:4px}
+.continue-body p{font-size:9px;color:var(--muted);line-height:1.65;margin:0 0 9px}
+.continue-body .task-progress{margin-bottom:10px}
+.wrong-panel{padding-bottom:8px}
+.wrong-mini-icon{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--coral-soft);color:var(--coral-dark);flex:0 0 auto}
+.wrong-mini-icon .icon{width:15px;height:15px}
+.wrong-mini-row{display:flex;align-items:center;gap:9px;padding:10px 20px;border-top:1px solid var(--line);font-size:9px}
+.wrong-mini-row:first-child{border-top:0}
+.wrong-mini-row .wrong-mini-main{flex:1;min-width:0}
+.wrong-mini-row strong{display:block;font-size:10px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wrong-mini-row small{display:block;font-size:8px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wrong-mini-row .wrong-mini-tag{font-size:8px;color:var(--coral-dark);background:var(--coral-soft);padding:2px 6px;border-radius:99px;white-space:nowrap}
+.mini-atlas-panel{padding-bottom:14px}
+.mini-timeline{display:flex;align-items:flex-start;gap:0;padding:16px 18px 8px}
+.mini-timeline div{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;position:relative}
+.mini-timeline div::before{content:"";position:absolute;left:50%;right:-50%;top:5px;height:1px;background:var(--line-strong)}
+.mini-timeline div:last-child::before{display:none}
+.mini-timeline span{font-size:8px;color:var(--muted);order:2}
+.mini-timeline i{width:10px;height:10px;border-radius:50%;background:var(--surface-3);border:2px solid #fff;box-shadow:0 0 0 1px var(--line);order:1;z-index:1}
+.mini-timeline div.is-active i{background:var(--coral);box-shadow:0 0 0 3px rgba(242,107,77,.14)}
+.mini-timeline div.is-active span{color:var(--coral-dark);font-weight:700}
+.mini-atlas-note{font-size:9px;line-height:1.65;color:var(--muted);padding:0 20px;margin:0}
+
+/* ---------- student practice ---------- */
+.practice-top{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:16px;align-items:center;max-width:1100px;margin:0 auto 20px}
+.back-link{display:inline-flex;align-items:center;gap:5px;font-size:10px;color:var(--muted)}
+.back-link .icon{width:14px;height:14px}
+.practice-progress{display:flex;flex-direction:column;gap:6px;align-items:center}
+.practice-progress>span{font-family:var(--mono);font-size:9px;color:var(--muted)}
+.practice-timer{justify-self:end;display:flex;align-items:center;gap:5px;font-family:var(--mono);font-size:10px;color:var(--muted)}
+.practice-timer .icon{width:14px;height:14px}
+.practice-layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:18px;max-width:1100px;margin:0 auto;align-items:start}
+.practice-card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:clamp(22px,3vw,34px);box-shadow:var(--shadow-soft);min-height:550px}
+.q-meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:9px;color:var(--muted);margin-bottom:15px}
+.q-coordinate{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:99px;padding:3px 8px;font-family:var(--mono);font-size:8px}
+.q-coordinate i{width:5px;height:5px;border-radius:50%;background:var(--coral)}
+.q-topic{font-weight:700;color:var(--ink)}
+.practice-card .q-stem{font-size:20px;line-height:1.6;font-weight:800;letter-spacing:-.02em;margin:0 0 15px;max-width:34em;display:block;-webkit-line-clamp:unset;overflow:visible}
+.source-block{background:var(--surface-2);border-radius:10px;padding:13px 15px;margin:0 0 16px}
+.source-block blockquote{margin:0;font-size:11px;line-height:1.85;color:var(--ink-2)}
+.source-block cite{display:block;margin-top:5px;font-size:8px;font-style:normal;color:var(--muted)}
+.option-list{display:flex;flex-direction:column;gap:7px;margin-bottom:15px}
+.option-btn{display:flex;align-items:flex-start;gap:9px;width:100%;text-align:left;padding:10px 11px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);font-size:10px;line-height:1.55;transition:all .16s}
+.option-btn:hover{border-color:var(--line-strong);background:#fff}
+.option-letter{display:grid;place-items:center;width:22px;height:22px;flex:0 0 auto;border:1px solid var(--line-strong);border-radius:50%;font-family:var(--mono);font-size:9px;color:var(--muted)}
+.option-btn.is-selected{border-color:var(--coral);background:var(--coral-soft)}
+.option-btn.is-selected .option-letter{background:var(--coral);border-color:var(--coral);color:#fff}
+.option-btn.is-correct{border-color:var(--green);background:var(--green-soft)}
+.option-btn.is-correct .option-letter{background:var(--green);border-color:var(--green);color:#fff}
+.option-btn.is-wrong{border-color:var(--coral);background:var(--coral-soft)}
+.option-btn.is-wrong .option-letter{background:var(--coral);border-color:var(--coral);color:#fff}
+.option-btn:disabled{cursor:default}
+.practice-controls{display:flex;justify-content:space-between;gap:12px;align-items:center;padding-top:13px;border-top:1px solid var(--line);flex-wrap:wrap}
+.confidence{display:flex;align-items:center;gap:5px;font-size:9px;color:var(--muted)}
+.seg-btn{border:1px solid var(--line);border-radius:99px;padding:5px 8px;font-size:9px;color:var(--muted);background:transparent}
+.seg-btn.is-active{border-color:var(--ink);color:var(--ink);background:rgba(36,39,51,.04)}
+.submit-btn{min-width:130px}
+.submit-btn:disabled{background:var(--surface-3);color:var(--muted-2);box-shadow:none;cursor:not-allowed}
+.feedback-banner{display:flex;gap:9px;align-items:flex-start;padding:11px 13px;border-radius:10px;margin:15px 0 10px;font-size:10px;line-height:1.65}
+.feedback-banner .icon{width:16px;height:16px;margin-top:1px}
+.feedback-banner.correct{background:var(--green-soft);color:#2e5a41}
+.feedback-banner.wrong{background:var(--coral-soft);color:#8f3d29}
+.feedback-banner strong{display:block;font-size:12px;margin-bottom:1px}
+.feedback-banner p{margin:0}
+.explanation{margin-top:14px;padding-top:13px;border-top:1px solid var(--line)}
+.explanation h3{display:flex;align-items:center;gap:6px;font-size:10px;margin:0 0 6px}
+.explanation h3 .icon{width:14px;height:14px;color:var(--yellow)}
+.explanation p{font-size:10px;line-height:1.8;color:var(--muted);margin:0 0 10px}
+.cause-chips{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}
+.cause-chip{font-size:8px;border:1px solid var(--line);border-radius:99px;padding:4px 7px;color:var(--muted);background:var(--surface-2)}
+.cause-chip.is-active{border-color:var(--coral);background:var(--coral-soft);color:var(--coral-dark)}
+.hint-card{position:sticky;top:calc(var(--topbar) + 14px);background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:17px;box-shadow:var(--shadow-soft)}
+.hint-head{display:flex;justify-content:space-between;align-items:center;font-size:8px;color:var(--muted);padding-bottom:11px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.hint-head span:first-child{font-weight:800;color:var(--ink);letter-spacing:.02em}
+.hint-quote{font-size:11px;line-height:1.8;color:var(--ink-2);margin-bottom:12px}
+.hint-quote cite{display:block;font-size:8px;color:var(--muted);margin-top:3px;font-style:normal}
+.hint-tip{background:var(--yellow-soft);border-radius:9px;padding:10px;font-size:9px;line-height:1.7;color:#7a6a46}
+.hint-tip strong{color:#6b4b0b}
+.hint-map{margin:12px 0;border-radius:9px;overflow:hidden;border:1px solid var(--line)}
+.hint-map svg{width:100%;height:130px}
+.practice-summary{max-width:980px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:clamp(24px,4vw,46px);box-shadow:var(--shadow)}
+.summary-top{display:flex;justify-content:space-between;gap:20px;align-items:start;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.summary-top h2{font-size:clamp(26px,3vw,38px);line-height:1.15;letter-spacing:-.04em;margin:0 0 5px}
+.summary-top p{font-size:10px;color:var(--muted);margin:0}
+.summary-score{text-align:right}
+.summary-score strong{font-size:58px;line-height:.9;letter-spacing:-.06em}
+.summary-score span{font-size:9px;color:var(--muted)}
+.summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:20px 0}
+.summary-grid h3{font-size:10px;margin:0 0 8px}
+.summary-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.summary-list li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:9px;color:var(--muted)}
+.summary-list li strong{color:var(--ink)}
+.summary-actions{display:flex;gap:7px;flex-wrap:wrap;padding-top:16px;border-top:1px solid var(--line)}
+.summary-stamp{display:grid;place-items:center;width:70px;height:70px;border:2px solid var(--coral);border-radius:50%;color:var(--coral);font-size:11px;line-height:1.2;text-align:center;transform:rotate(-7deg)}
+
+/* ---------- review ---------- */
+.review-layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(280px,.6fr);gap:18px;align-items:start}
+.review-main{padding-bottom:8px;overflow:hidden}
+.filter-bar{display:flex;gap:5px;align-items:center;flex-wrap:wrap;padding:14px 18px;border-bottom:1px solid var(--line)}
+.filter-bar .chip span{font-family:var(--mono);font-size:8px;opacity:.7}
+.filter-hint{margin-left:auto;font-size:8px;color:var(--muted-2)}
+.review-item{display:grid;grid-template-columns:1fr auto;gap:12px;padding:15px 18px;border-bottom:1px solid var(--line)}
+.review-item:hover{background:var(--surface-2)}
+.review-tags{display:flex;gap:5px;flex-wrap:wrap;align-items:center;font-size:8px;color:var(--muted);margin-bottom:5px}
+.review-tags .tag-topic{font-size:9px;color:var(--ink);font-weight:700}
+.review-stem{font-size:12px;line-height:1.65;font-weight:700;margin:0 0 6px;max-width:58ch}
+.review-answer{display:flex;gap:10px;flex-wrap:wrap;font-size:8px;color:var(--muted)}
+.review-answer b{color:var(--ink)}
+.review-answer .wrong-answer{color:var(--coral-dark)}
+.review-side{display:flex;flex-direction:column;gap:14px;position:sticky;top:calc(var(--topbar) + 14px);min-width:160px;align-items:flex-end}
+.review-count{font-size:8px;color:var(--muted)}
+.review-actions{display:flex;gap:5px}
+.rhythm-chart{display:flex;align-items:end;gap:6px;height:120px;padding:14px 18px 20px;border-bottom:0}
+.rhythm-chart>div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;position:relative;gap:5px}
+.rhythm-chart i{display:block;width:100%;height:var(--h);min-height:2px;background:var(--teal);opacity:.8;border-radius:4px 4px 2px 2px}
+.rhythm-chart span{font-size:8px;color:var(--muted);position:absolute;bottom:-16px;white-space:nowrap}
+.rhythm-chart b{position:absolute;top:calc(100% - var(--h) - 16px);font-family:var(--mono);font-size:8px;font-weight:500}
+.rhythm-note{font-size:9px;line-height:1.7;color:var(--muted);padding:18px 18px 0;margin:0}
+.review-quote{padding:18px;background:var(--ink);color:#fff;border-radius:var(--r);display:flex;gap:9px}
+.review-quote .icon{width:16px;height:16px;color:var(--yellow);flex:0 0 auto;margin-top:2px}
+.review-quote p{font-size:10px;line-height:1.7;margin:0}
+
+/* ---------- atlas ---------- */
+.student-timeline{display:flex;gap:4px;padding:7px;background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:16px;box-shadow:var(--shadow-soft);overflow-x:auto}
+.timeline-period{flex:1 1 0;min-width:84px;padding:10px 8px;border-radius:11px;text-align:left;color:var(--muted)}
+.timeline-period:hover{background:var(--surface-2)}
+.timeline-period strong{display:block;font-size:12px;color:var(--ink)}
+.timeline-period small{display:block;font-size:7px;margin-top:2px}
+.timeline-period.is-active{background:var(--ink);color:#fff}
+.timeline-period.is-active strong{color:#fff}
+.student-atlas-grid{display:grid;grid-template-columns:280px minmax(0,1fr);gap:18px;align-items:start}
+.period-detail{padding:20px}
+.period-detail .period-kicker{font-family:var(--mono);font-size:8px;letter-spacing:.1em;color:var(--coral);margin-bottom:7px}
+.period-detail h2{font-size:27px;margin:0 0 2px;letter-spacing:-.03em}
+.period-detail .period-years{font-family:var(--mono);font-size:9px;color:var(--muted)}
+.period-detail .period-summary{font-size:10px;line-height:1.75;color:var(--muted);margin:12px 0 14px}
+.period-detail ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.period-detail li{display:grid;grid-template-columns:48px 1fr;gap:7px;padding:8px 0;border-bottom:1px solid var(--line);font-size:9px;line-height:1.5;color:var(--ink-2)}
+.period-detail li b{font-family:var(--mono);font-size:8px;font-weight:500;color:var(--coral)}
+.student-map-panel{padding-bottom:12px;overflow:hidden}
+.student-map{position:relative;margin:10px 16px 0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#edf6f2}
+.student-map svg{width:100%;height:auto;display:block}
+.student-map-nodes{position:absolute;inset:0}
+.student-map-node{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);display:flex;align-items:center;gap:5px;padding:5px 8px 5px 5px;border-radius:99px;background:rgba(255,255,255,.95);border:1px solid var(--line);font-size:9px;color:var(--ink);box-shadow:0 3px 10px rgba(36,39,51,.08)}
+.student-map-node i{width:8px;height:8px;border-radius:50%;background:var(--teal)}
+.student-map-node.is-active{background:var(--coral);border-color:var(--coral);color:#fff}
+.student-map-node.is-active i{background:#fff}
+.student-node-note{padding:12px 20px 0;font-size:9px;line-height:1.6;color:var(--muted);border-top:1px solid var(--line);margin-top:10px}
+.student-node-note strong{color:var(--ink)}
+
+/* ---------- report ---------- */
+.report-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.diagnosis-panel{display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:24px;background:var(--ink);color:#fff;border-radius:var(--r);padding:clamp(22px,3vw,32px);margin-bottom:16px;box-shadow:var(--shadow)}
+.insight-mark{font-family:var(--mono);font-size:8px;letter-spacing:.1em;color:var(--yellow)}
+.diagnosis-panel h3{font-size:clamp(22px,2.5vw,30px);line-height:1.4;letter-spacing:-.03em;margin:8px 0 8px}
+.diagnosis-panel p{font-size:10px;line-height:1.8;color:#c7c9d1;margin:0;max-width:62ch}
+.diagnosis-score{border-left:1px solid rgba(255,255,255,.15);padding-left:20px;display:flex;flex-direction:column;justify-content:center}
+.diagnosis-score span{font-size:9px;color:#aeb2be}
+.diagnosis-score strong{font-size:48px;line-height:1;letter-spacing:-.06em;margin:4px 0}
+.diagnosis-score small{font-size:8px;color:#9fa3b0}
+.student-report-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.report-actions-panel,.report-chart-panel{padding-bottom:14px}
+.action-row{display:grid;grid-template-columns:25px 1fr 17px;gap:9px;align-items:center;width:100%;padding:11px 20px;border-top:1px solid var(--line);text-align:left}
+.action-row:hover{background:var(--surface-2)}
+.action-row>span{font-family:var(--mono);font-size:8px;color:var(--coral)}
+.action-row strong{display:block;font-size:10px}
+.action-row small{display:block;font-size:8px;color:var(--muted);margin-top:1px}
+.action-row .icon{width:14px;height:14px;color:var(--muted-2)}
+.student-bars{display:flex;align-items:end;gap:8px;height:150px;padding:15px 20px 20px}
+.student-bars>div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;position:relative;gap:5px}
+.student-bars i{display:block;width:100%;height:var(--h);min-height:2px;background:var(--teal);border-radius:4px 4px 2px 2px;opacity:.8}
+.student-bars span{font-size:8px;color:var(--muted);position:absolute;bottom:-15px}
+.report-ledger{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border-top:1px solid var(--line);padding:12px 20px 0}
+.report-ledger div{display:flex;flex-direction:column;gap:2px}
+.report-ledger span{font-size:8px;color:var(--muted)}
+.report-ledger strong{font-size:18px;line-height:1.1}
+.knowledge-bars-panel{padding-bottom:15px}
+.knowledge-bars{padding:8px 20px 0;display:flex;flex-direction:column;gap:8px}
+.knowledge-bars>div{display:grid;grid-template-columns:90px 1fr 36px;gap:9px;align-items:center;font-size:9px}
+.knowledge-bars>div>div{height:7px;background:var(--surface-3);border-radius:99px;overflow:hidden}
+.knowledge-bars i{display:block;height:100%;background:var(--teal);border-radius:99px}
+.knowledge-bars b{font-size:9px;font-weight:700;text-align:right}
+
+/* ---------- parent ---------- */
+.parent-hero{display:grid;grid-template-columns:1.2fr .8fr;gap:20px;align-items:center;background:linear-gradient(125deg,#ffe9db,#fff8ef 55%,#e9f7f1);border:1px solid #f2ded1;border-radius:var(--r);padding:24px 26px;box-shadow:var(--shadow);margin-bottom:16px}
+.parent-child{display:flex;align-items:center;gap:13px}
+.parent-avatar{width:58px;height:58px;font-size:20px}
+.parent-child h3{font-size:22px;margin:0 0 2px;letter-spacing:-.03em}
+.parent-child p{font-size:9px;color:#77695f;margin:0 0 8px}
+.parent-tags{display:flex;gap:5px;flex-wrap:wrap}
+.parent-tags span{font-size:8px;background:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.9);padding:3px 7px;border-radius:99px;color:#6d5f57}
+.parent-progress{border-left:1px solid rgba(128,109,97,.18);padding-left:20px}
+.parent-progress>div:first-child{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:9px;color:#77695f}
+.parent-progress strong{font-size:22px;color:var(--ink)}
+.parent-progress small{font-size:8px;color:#8a7b70}
+.parent-progress-bar{height:7px;border-radius:99px;background:rgba(255,255,255,.7);overflow:hidden;margin-top:9px}
+.parent-progress-bar i{display:block;height:100%;border-radius:99px;background:var(--coral)}
+.parent-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:16px}
+.parent-grid.lower{margin-top:16px}
+.parent-brief-panel{padding-bottom:16px}
+.brief-headline{font-size:22px;letter-spacing:-.03em;margin:12px 20px 6px;line-height:1.35}
+.brief-copy{font-size:10px;line-height:1.8;color:var(--muted);margin:0 20px 12px;max-width:64ch}
+.parent-actions-list{padding:0 20px}
+.parent-actions-list label{display:flex;align-items:flex-start;gap:7px;padding:8px 0;border-top:1px solid var(--line);font-size:9px;line-height:1.6;color:var(--ink-2)}
+.parent-actions-list input,.report-checklist input{accent-color:var(--coral);margin-top:2px}
+.parent-brief-panel .text-button{margin:10px 20px 0}
+.parent-tasks-panel{padding-bottom:10px}
+.parent-task-row{display:flex;align-items:center;gap:8px;padding:10px 18px;border-top:1px solid var(--line);font-size:9px}
+.parent-task-row strong{display:block;font-size:9px}
+.parent-task-row small{display:block;font-size:8px;color:var(--muted)}
+.parent-task-row .mini-action{margin-left:auto}
+.parent-task-row .status-tag{margin-left:auto}
+.parent-tip-panel{display:flex;gap:11px;padding:18px;align-items:flex-start;background:var(--yellow-soft);border-color:#f5e5b8}
+.parent-tip-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--yellow);color:#6b4b0b;flex:0 0 auto}
+.parent-tip-icon .icon{width:17px;height:17px}
+.parent-tip-panel h3{font-size:12px;margin:0 0 3px}
+.parent-tip-panel p{font-size:9px;line-height:1.7;color:#7a6a46;margin:0}
+.parent-account-panel{padding-bottom:12px}
+.account-line{display:flex;align-items:center;gap:8px;padding:10px 20px;border-top:1px solid var(--line);font-size:9px;color:var(--muted)}
+.account-line strong{font-size:9px;color:var(--ink);margin-left:auto}
+.account-line .mini-action{margin-left:8px}
+.parent-report-card{max-width:980px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:clamp(22px,4vw,42px)}
+.parent-report-head{display:flex;align-items:flex-start;gap:14px;padding-bottom:16px;border-bottom:1px solid var(--line-strong)}
+.parent-report-seal{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--coral);color:#fff;font-weight:800;font-size:17px;flex:0 0 auto}
+.parent-report-head>div{flex:1}
+.parent-report-head span{font-size:8px;color:var(--muted);letter-spacing:.06em}
+.parent-report-head h3{font-size:24px;letter-spacing:-.03em;margin:3px 0 3px}
+.parent-report-head p{font-size:8px;color:var(--muted);margin:0}
+.report-no{font-family:var(--mono);font-size:8px;color:var(--muted)}
+.parent-report-body{display:grid;grid-template-columns:1fr 1fr;gap:16px 26px;padding:20px 0}
+.parent-report-body section h4{font-size:10px;margin:0 0 5px}
+.parent-report-body section p{font-size:10px;line-height:1.8;color:var(--muted);margin:0}
+.report-checklist{margin-top:6px}
+.report-checklist label{display:flex;gap:6px;align-items:flex-start;padding:5px 0;font-size:10px;line-height:1.6;color:var(--ink-2)}
+.parent-report-foot{display:flex;justify-content:space-between;align-items:center;gap:14px;border-top:1px solid var(--line);padding-top:14px;font-size:8px;color:var(--muted)}
+.report-stats{display:flex;gap:20px}
+.report-stats div{display:flex;flex-direction:column;gap:1px}
+.report-stats strong{font-size:22px;line-height:1;color:var(--ink)}
+.report-stats span{font-size:7px}
+.parent-task-list{display:flex;flex-direction:column;gap:9px}
+.parent-task-card{display:flex;align-items:center;gap:12px;padding:14px 17px;background:#fff;border:1px solid var(--line);border-radius:15px}
+.parent-task-icon{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--coral-soft);color:var(--coral-dark);flex:0 0 auto}
+.parent-task-card div:nth-child(2){flex:1}
+.parent-task-card strong{display:block;font-size:10px}
+.parent-task-card small{display:block;font-size:8px;color:var(--muted)}
+.parent-task-card .mini-action{white-space:nowrap}
+.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.profile-card{padding:20px}
+.profile-row{display:flex;align-items:center;gap:10px;padding-bottom:13px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.profile-row>div{flex:1}
+.profile-row h3{font-size:15px;margin:0 0 2px}
+.profile-row p{font-size:8px;color:var(--muted);margin:0}
+.profile-line{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:9px;color:var(--muted)}
+.profile-line strong{font-size:9px;color:var(--ink);margin-left:auto}
+.profile-line .mini-action{margin-left:8px}
+
+/* ---------- admin ---------- */
+.admin-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.admin-stat{padding:14px 17px;background:#fff;border:1px solid var(--line);border-radius:15px}
+.admin-stat span{font-size:9px;color:var(--muted)}
+.admin-stat strong{display:block;font-size:25px;line-height:1.1;letter-spacing:-.04em;margin:3px 0 0}
+.admin-stat small{font-size:8px;color:var(--muted-2)}
+.admin-grid{display:grid;grid-template-columns:1.45fr .75fr;gap:16px;margin-bottom:16px}
+.admin-chart-panel{padding-bottom:12px}
+.admin-bars{display:flex;align-items:end;gap:7px;height:150px;padding:15px 20px 20px}
+.admin-bars>div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;position:relative;gap:5px}
+.admin-bars i{display:block;width:100%;height:var(--h);min-height:2px;background:var(--teal);border-radius:4px 4px 2px 2px;opacity:.8}
+.admin-bars span{font-size:8px;color:var(--muted);position:absolute;bottom:-15px}
+.admin-legend{display:flex;gap:12px;align-items:center;border-top:1px solid var(--line);padding:10px 20px 0;font-size:8px;color:var(--muted)}
+.admin-legend span:last-child{margin-left:auto}
+.admin-quick{padding-bottom:10px}
+.admin-todo{display:flex;align-items:center;gap:8px;padding:10px 18px;border-top:1px solid var(--line)}
+.admin-todo-dot{width:7px;height:7px;border-radius:50%;flex:0 0 auto}
+.admin-todo-dot.coral{background:var(--coral)}
+.admin-todo-dot.yellow{background:var(--yellow)}
+.admin-todo-dot.teal{background:var(--teal)}
+.admin-todo>div{flex:1;min-width:0}
+.admin-todo strong{display:block;font-size:9px}
+.admin-todo small{display:block;font-size:8px;color:var(--muted)}
+.admin-recent{padding-bottom:8px;overflow:hidden}
+.data-table-wrap{overflow-x:auto;padding:10px 8px 0}
+.user-table{min-width:760px}
+.admin-user-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.admin-search{display:flex;align-items:center;gap:7px;height:38px;padding:0 11px;border:1px solid var(--line);border-radius:11px;background:#fff;min-width:240px;flex:1;max-width:380px;color:var(--muted)}
+.admin-search .icon{width:16px;height:16px}
+.admin-search input{border:0;outline:0;background:transparent;font-size:10px;flex:1;min-width:0}
+.admin-users-panel{padding-bottom:8px}
+.user-cards{display:none}
+.table-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 18px 4px;border-top:1px solid var(--line);font-size:8px;color:var(--muted)}
+.table-footer>div{display:flex;gap:5px}
+.admin-class-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.admin-class-card{padding:18px;background:#fff;border:1px solid var(--line);border-radius:15px}
+.admin-class-card .class-card-head{display:flex;justify-content:space-between;align-items:flex-start}
+.admin-class-card h3{font-size:17px;margin:0;letter-spacing:-.02em}
+.admin-class-card small{font-size:8px;color:var(--muted)}
+.admin-class-card .class-card-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.admin-class-card .class-card-stats div{display:flex;flex-direction:column;gap:1px}
+.admin-class-card .class-card-stats strong{font-size:18px}
+.admin-class-card .class-card-stats span{font-size:7px;color:var(--muted)}
+.admin-bank-panel{padding-bottom:8px;overflow:hidden}
+
+
+/* ---------- multi-child / binding / archive ---------- */
+.parent-child-switch{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+.parent-child-pill{display:flex;align-items:center;gap:8px;padding:7px 10px 7px 7px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.65);text-align:left}
+.parent-child-pill:hover{background:#fff}
+.parent-child-pill.is-active{border-color:var(--coral);background:var(--coral-soft)}
+.parent-child-pill .avatar{width:30px;height:30px;font-size:10px}
+.parent-child-pill>span:nth-child(2){display:flex;flex-direction:column;line-height:1.25}
+.parent-child-pill strong{font-size:10px}
+.parent-child-pill small{font-size:8px;color:var(--muted)}
+.binding-panel{padding-bottom:8px;overflow:hidden}
+.binding-table{min-width:560px;table-layout:fixed;width:100%}
+.binding-table th:nth-child(1){width:28%}
+.binding-table th:nth-child(2){width:20%}
+.binding-table th:nth-child(3){width:14%}
+.binding-table th:nth-child(4){width:22%}
+.binding-table th:nth-child(5){width:16%}
+.table-actions{display:flex;gap:4px;flex-wrap:wrap}
+.status-tag.archived{background:var(--surface-3);color:var(--muted)}
+.form-error{font-size:9px;line-height:1.5;color:var(--coral-dark);background:var(--coral-soft);border-radius:8px;padding:8px 10px;margin:0 0 6px}
+.user-card-actions{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+
+/* ---------- responsive additions ---------- */
+@media (max-width:1180px){
+  .role-switch>span:nth-child(2){display:none}
+  .role-switch{padding:4px}
+  .role-switch>svg{display:none}
+  .admin-grid,.parent-grid,.student-report-grid,.profile-grid{grid-template-columns:1fr}
+  .admin-class-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:1020px){
+  .role-wrap{position:static}
+  .role-menu{right:14px;top:66px}
+  .student-atlas-grid{grid-template-columns:1fr}
+  .period-detail{order:2}
+  .student-map-panel{order:1}
+  .practice-layout{grid-template-columns:1fr}
+  .hint-card{position:static}
+  .review-layout{grid-template-columns:1fr}
+  .review-side{position:static;flex-direction:row;align-items:stretch;min-width:0}
+  .review-side .panel{flex:1}
+  .review-side .review-quote{display:none}
+}
+@media (max-width:760px){
+  .student-hero .hero-copy h2{font-size:30px}
+  .student-hero .hero-visual{min-height:200px;padding:0 16px 16px}
+  .route-card{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:12px}
+  .route-card-head{grid-column:1/-1;padding-bottom:7px}
+  .route-line{display:none}
+  .route-step{flex-direction:column;align-items:flex-start;gap:2px;padding:7px 3px 0}
+  .route-step i{position:static;transform:none;width:22px;height:22px;margin-bottom:2px}
+  .route-step strong{font-size:10px}
+  .route-step small{font-size:7px}
+  .streak-panel{min-height:0}
+  .parent-hero,.parent-grid{grid-template-columns:1fr}
+  .parent-progress{border-left:0;border-top:1px solid rgba(128,109,97,.18);padding-left:0;padding-top:12px}
+  .parent-report-body{grid-template-columns:1fr}
+  .parent-report-head{flex-wrap:wrap}
+  .report-no{margin-left:0;width:100%}
+  .parent-report-foot{flex-direction:column;align-items:flex-start}
+  .report-stats{gap:16px}
+  .diagnosis-panel{grid-template-columns:1fr}
+  .diagnosis-score{border-left:0;border-top:1px solid rgba(255,255,255,.15);padding-left:0;padding-top:14px;flex-direction:row;align-items:center;gap:10px}
+  .diagnosis-score strong{font-size:38px}
+  .admin-stats{grid-template-columns:1fr 1fr}
+  .admin-grid{grid-template-columns:1fr}
+  .admin-class-grid{grid-template-columns:1fr}
+  .role-switch{background:transparent;border:0;padding:0}
+  .role-switch .avatar{width:34px;height:34px}
+  .role-menu{left:12px;right:12px;top:64px;width:auto}
+  .practice-top{grid-template-columns:1fr auto;gap:8px}
+  .practice-progress{grid-column:1/-1;grid-row:2;align-items:flex-start;width:100%}
+  .practice-timer{grid-column:2;grid-row:1}
+  .practice-card{padding:20px 16px;min-height:0}
+  .practice-controls.is-ready{position:sticky;bottom:70px;z-index:20;background:#fff;padding:10px 0 6px;box-shadow:0 -8px 18px rgba(246,243,238,.92)}
+  .q-stem{font-size:18px}
+  .practice-controls{align-items:stretch}
+  .submit-btn{width:100%}
+  .practice-summary{padding:20px 16px}
+  .summary-top{flex-direction:column;gap:12px}
+  .summary-score{text-align:left}
+  .summary-grid{grid-template-columns:1fr}
+  .student-timeline{min-width:0}
+  .timeline-period{min-width:80px;flex:0 0 80px}
+  .student-map{margin:8px 10px 0}
+  .student-map-node{padding:4px 6px 4px 4px;font-size:8px}
+  .review-item{grid-template-columns:1fr;gap:8px}
+  .review-side{flex-direction:column}
+  .filter-hint{display:none}
+  .admin-user-toolbar{gap:6px}
+  .admin-search{min-width:0;max-width:none;width:100%}
+  .admin-users-panel .data-table-wrap{display:none}
+  .user-cards{display:flex;flex-direction:column;gap:8px;padding:12px 14px 4px}
+  .user-card{display:flex;align-items:center;gap:9px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
+  .user-card>div:nth-child(2){flex:1;min-width:0}
+  .user-card strong{display:block;font-size:10px}
+  .user-card small{display:block;font-size:8px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .user-card .user-card-actions{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+  .profile-grid{grid-template-columns:1fr}
+  .parent-report-card{padding:18px 15px}
+  .parent-report-head h3{font-size:21px}
+}
+@media (max-width:440px){
+  .welcome-copy h2{font-size:28px}
+  .hero-copy h2{font-size:28px}
+  .task-copy strong{font-size:9px}
+  .task-row{padding:9px 6px}
+  .task-icon{width:30px;height:30px}
+  .streak-big strong{font-size:46px}
+  .student-bars{height:120px}
+  .diagnosis-panel h3{font-size:21px}
+  .report-actions .segmented{width:100%}
+  .report-actions .segmented button{flex:1}
+}
+
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0M16 5.5a3 3 0 0 1 0 5.8M17 20a5.4 5.4 0 0 0-1.5-3.7"/></symbol>
+    <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4.5V3h6v1.5M9 10h6M9 14h6M9 18h4"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></symbol>
+    <symbol id="i-team" viewBox="0 0 24 24"><circle cx="8" cy="8" r="2.8"/><circle cx="16" cy="8" r="2.8"/><path d="M3 19a5 5 0 0 1 10 0M11 19a5 5 0 0 1 10 0"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M4 10h16"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 1.6 5.4L19 10l-5.4 1.6L12 17l-1.6-5.4L5 10l5.4-1.6z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16M8 8h8M8 12h6"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M6 21V4"/><path d="M6 5h11l-2 3.5L17 12H6"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V5M4 20h16"/><path d="m7 15 4-4 3 2 5-6"/></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1l2-1.5-2-3.4-2.3 1a7 7 0 0 0-1.7-1L14.5 3h-5l-.4 2.5a7 7 0 0 0-1.7 1l-2.3-1-2 3.4L5 11a7 7 0 0 0 0 2l-2 1.5 2 3.4 2.3-1a7 7 0 0 0 1.7 1l.4 2.5h5l.4-2.5a7 7 0 0 0 1.7-1l2.3 1 2-3.4-2-1.5a7 7 0 0 0 .1-1z"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.5 9a2.7 2.7 0 1 1 3.5 2.6c-.8.3-1 .9-1 1.7M12 17h.01"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M4 20h16"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-clock2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></symbol>
+  </svg>
+
+  <div class="app">
+    <aside class="sidebar">
+      <a class="brand" href="#student-today" id="brandLink" aria-label="课脉首页">
+        <span class="brand-mark"><svg viewBox="0 0 32 32"><path d="M4 18h6l3-9 5 16 3-8h7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="brand-copy"><strong>课脉</strong><small>KEMAI</small></span>
+      </a>
+
+      <div class="org-switch" id="contextCard">
+        <span class="org-avatar" id="contextAvatar">林</span>
+        <span><strong id="contextTitle">我的学习</strong><small id="contextSub">七年级（1）班</small></span>
+        <svg class="icon"><use href="#i-chevron"/></svg>
+      </div>
+
+      <nav class="side-nav" id="sideNav" aria-label="主导航"></nav>
+
+      <div class="side-bottom">
+        <div class="side-tip" id="sideTip">
+          <span class="tip-icon"><svg class="icon"><use href="#i-spark"/></svg></span>
+          <strong id="tipTitle">本周目标</strong>
+          <p id="tipText">再完成 2 次练习，就能点亮「宋代城市」。</p>
+          <button type="button" id="tipAction" data-action="tip-action">查看目标</button>
+        </div>
+        <button class="nav-item muted" type="button" data-action="toast" data-message="帮助中心正在路上"><svg class="icon"><use href="#i-help"/></svg><span>帮助</span></button>
+        <div class="side-user" id="sideUser">
+          <span class="avatar avatar-coral" id="sideAvatar">林</span>
+          <span><strong id="sideName">林见夏</strong><small id="sideRole">学生 · 七年级</small></span>
+          <button type="button" aria-label="更多账户操作" data-action="toast" data-message="账户菜单"><svg class="icon"><use href="#i-more"/></svg></button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-shell">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-brand" type="button" data-route="student-today" aria-label="课脉首页">
+            <span class="brand-mark small"><svg viewBox="0 0 32 32"><path d="M4 18h6l3-9 5 16 3-8h7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <strong>课脉</strong>
+          </button>
+          <h1 id="pageTitle">今日</h1>
+          <span class="topbar-date" id="topDate">周三 · 12 月 3 日</span>
+        </div>
+        <div class="topbar-right">
+          <button class="search-trigger" type="button" data-action="search"><svg class="icon"><use href="#i-search"/></svg><span id="searchLabel">搜索题目、知识点</span><kbd>⌘ K</kbd></button>
+          <button class="icon-button" type="button" aria-label="通知" data-action="toast" data-message="3 条新通知：作业提醒、家长周报、错题到期"><svg class="icon"><use href="#i-bell"/></svg><i class="notify-dot"></i></button>
+          <div class="role-wrap">
+            <button class="role-switch" type="button" id="roleSwitch" aria-expanded="false" aria-controls="roleMenu">
+              <span class="avatar avatar-coral" id="roleAvatar">林</span>
+              <span><strong id="roleLabel">学生</strong><small id="roleName">林见夏</small></span>
+              <svg class="icon"><use href="#i-chevron"/></svg>
+            </button>
+            <div class="role-menu" id="roleMenu" hidden>
+              <div class="role-menu-head">切换演示身份</div>
+              <button type="button" data-role="student"><span class="avatar avatar-coral">林</span><span><strong>学生 · 林见夏</strong><small>今日任务、练习、错题、报告</small></span></button>
+              <button type="button" data-role="parent"><span class="avatar avatar-teal">林</span><span><strong>家长 · 林妈妈</strong><small>孩子进度、周报、安排练习</small></span></button>
+              <button type="button" data-role="admin"><span class="avatar avatar-lilac">周</span><span><strong>管理员 · 周主任</strong><small>用户管理、班级、题库</small></span></button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main id="main">
+        <!-- ================= STUDENT TODAY ================= -->
+        <section class="screen is-visible" data-screen="student-today">
+          <div class="welcome-row">
+            <div class="welcome-copy">
+              <div class="date-badge"><i></i> 第 14 教学周 · 历史</div>
+              <h2>早上好，林见夏</h2>
+              <p>今天只有一条路线：去北宋汴京，弄懂城市与商业。</p>
+            </div>
+            <div class="welcome-actions">
+              <button class="btn btn-primary" type="button" data-action="start-practice"><svg class="icon"><use href="#i-plus"/></svg><span class="js-start-label">继续今日练习</span></button>
+              <button class="btn btn-soft" type="button" data-route="student-report"><svg class="icon"><use href="#i-chart"/></svg>本周报告</button>
+            </div>
+          </div>
+
+          <div class="dash-top">
+            <section class="class-hero student-hero">
+              <div class="hero-copy">
+                <div class="hero-kicker"><span class="live-dot"></span>今日学习 · 约 10 分钟</div>
+                <h2>去北宋的汴京，<br><span>走一圈。</span></h2>
+                <p>读一张城图，看两段《东京梦华录》，用 5 道题弄懂宋代的城与市。每道题都有史料，不用死记。</p>
+                <div class="hero-meta">
+                  <span><svg class="icon"><use href="#i-book"/></svg>5 道题</span>
+                  <span><svg class="icon"><use href="#i-layers"/></svg>3 个史料</span>
+                  <span><svg class="icon"><use href="#i-clock"/></svg>约 10 分钟</span>
+                </div>
+                <div class="hero-actions">
+                  <button class="btn btn-dark" type="button" data-action="start-practice"><span class="js-start-label">继续今日练习</span><svg class="icon"><use href="#i-arrow"/></svg></button>
+                  <button class="btn btn-ghost-dark" type="button" data-route="student-atlas">先看时间轴</button>
+                </div>
+              </div>
+              <div class="hero-visual">
+                <div class="route-card">
+                  <div class="route-card-head"><span>今日路线</span><span id="todayRouteCount">0 / 3</span></div>
+                  <div class="route-line"></div>
+                  <div class="route-step is-current"><i>01</i><span><strong>虹桥</strong><small>桥市与建造</small></span></div>
+                  <div class="route-step"><i>02</i><span><strong>州桥</strong><small>夜市与商业</small></span></div>
+                  <div class="route-step"><i>03</i><span><strong>瓦子</strong><small>市民生活</small></span></div>
+                </div>
+              </div>
+            </section>
+
+            <aside class="panel streak-panel">
+              <div class="panel-head"><div><h3>本周学习</h3><p>连续 6 天有学习记录</p></div><span class="streak-badge"><svg class="icon"><use href="#i-spark"/></svg>6 天</span></div>
+              <div class="streak-big"><strong>12</strong><span>次作答<br>比上周多 3 次</span></div>
+              <div class="week-dots">
+                <div class="is-on"><i></i><span>五</span></div><div class="is-on"><i></i><span>六</span></div><div class="is-on"><i></i><span>日</span></div><div class="is-on"><i></i><span>一</span></div><div class="is-on"><i></i><span>二</span></div><div class="is-on"><i></i><span>三</span></div><div><i></i><span>四</span></div>
+              </div>
+              <div class="streak-foot"><span>正确率 <strong>67%</strong></span><span>覆盖 8 个考点</span></div>
+            </aside>
+          </div>
+
+          <div class="dash-mid">
+            <section class="panel task-panel">
+              <div class="panel-head"><div><h3>今日任务</h3><p>三项加起来 20 分钟，先做哪一项都可以</p></div><span class="soft-tag">3 项</span></div>
+              <div class="task-list">
+                <div class="task-row">
+                  <span class="task-icon coral"><svg class="icon"><use href="#i-book"/></svg></span>
+                  <div class="task-copy"><strong>历史练习 · 宋代城市与商业</strong><small id="todayTaskMeta">5 道题 · 3 个史料 · 进行中 2/5</small><div class="task-progress"><i id="todayTaskBar" style="width:40%"></i></div></div>
+                  <button class="mini-action primary" id="todayTaskAction" type="button" data-action="start-practice">继续</button>
+                </div>
+                <div class="task-row">
+                  <span class="task-icon teal"><svg class="icon"><use href="#i-flag"/></svg></span>
+                  <div class="task-copy"><strong>错题复习 · 城市与商业</strong><small>4 道待复习 · 预计 8 分钟</small><div class="task-progress"><i style="width:0%;background:var(--teal)"></i></div></div>
+                  <button class="mini-action" type="button" data-route="student-review">开始</button>
+                </div>
+                <div class="task-row">
+                  <span class="task-icon yellow"><svg class="icon"><use href="#i-spark"/></svg></span>
+                  <div class="task-copy"><strong>5 分钟随堂测</strong><small>5 道题 · 老师推送 · 未开始</small><div class="task-progress"><i style="width:0%;background:var(--yellow)"></i></div></div>
+                  <button class="mini-action" type="button" data-action="quick-quiz">开始</button>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel continue-panel" id="continuePanel">
+              <div class="panel-head"><div><h3 id="continueHeading">继续上次</h3><p id="continueMeta">3 天前 · 第 2 / 5 题</p></div><span class="soft-tag" id="continueTag">未完成</span></div>
+              <div class="continue-body">
+                <div class="continue-title" id="continueTitle">你停在「坊市制」的第二道题。</div>
+                <p id="continueCopy">上次读到一半的史料还在。先读完，再决定要不要重来。</p>
+                <div class="task-progress"><i id="continueBar" style="width:38%"></i></div>
+                <button class="text-button" type="button" id="continueButton" data-action="start-practice">继续做题<svg class="icon"><use href="#i-arrow"/></svg></button>
+              </div>
+            </section>
+          </div>
+
+          <div class="dash-bottom">
+            <section class="panel wrong-panel">
+              <div class="panel-head"><div><h3>最近错题</h3><p>不是收藏，是下一次的入口</p></div><button class="text-button" type="button" data-route="student-review">全部错题<svg class="icon"><use href="#i-arrow"/></svg></button></div>
+              <div id="todayWrongList"></div>
+            </section>
+            <section class="panel mini-atlas-panel">
+              <div class="panel-head"><div><h3>你的时间地图</h3><p>把今天学的，放回宋朝</p></div><button class="text-button" type="button" data-route="student-atlas">打开<svg class="icon"><use href="#i-arrow"/></svg></button></div>
+              <div class="mini-timeline">
+                <div><span>先秦</span><i></i></div><div><span>秦汉</span><i></i></div><div><span>魏晋</span><i></i></div><div><span>隋唐</span><i></i></div><div class="is-active"><span>宋</span><i></i></div><div><span>明清</span><i></i></div>
+              </div>
+              <p class="mini-atlas-note">宋这一格正在被点亮。练完这组题，它会从 12% 变成 28%。</p>
+            </section>
+          </div>
+        </section>
+
+        <!-- ================= STUDENT PRACTICE ================= -->
+        <section class="screen" data-screen="student-practice">
+          <div class="practice-top">
+            <button class="back-link" type="button" data-route="student-today"><svg class="icon"><use href="#i-arrow-left"/></svg>返回今日</button>
+            <div class="practice-progress"><span id="practiceCount">第 1 / 5 题</span><div class="progress-track"><span id="practiceFill" style="width:20%"></span></div></div>
+            <div class="practice-timer"><svg class="icon"><use href="#i-clock"/></svg><span id="practiceTimer">00:00</span></div>
+          </div>
+          <div class="practice-layout" id="practiceQuestionWrap">
+            <article class="practice-card" id="practiceCard"></article>
+            <aside class="hint-card" id="hintCard"></aside>
+          </div>
+          <div class="practice-summary" id="practiceSummary" hidden></div>
+        </section>
+
+        <!-- ================= STUDENT REVIEW ================= -->
+        <section class="screen" data-screen="student-review">
+          <div class="page-head">
+            <div><div class="date-badge"><i></i> 错题本</div><h2>错题不是收藏，是下一次的入口</h2><p>先看“我当时为什么错”，再决定重练还是已掌握。</p></div>
+            <button class="btn btn-primary" type="button" data-action="start-review">开始 4 题复习<svg class="icon"><use href="#i-arrow"/></svg></button>
+          </div>
+          <div class="review-layout">
+            <section class="panel review-main">
+              <div class="filter-bar">
+                <button class="chip is-active" type="button" data-review-filter="todo">待复习 <span id="reviewTodoCount">4</span></button>
+                <button class="chip" type="button" data-review-filter="mastered">已掌握 <span id="reviewMasteredCount">1</span></button>
+                <button class="chip" type="button" data-review-filter="all">全部</button>
+                <span class="filter-hint">按最近错过排序</span>
+              </div>
+              <div id="reviewList"></div>
+            </section>
+            <aside class="review-side">
+              <section class="panel review-rhythm">
+                <div class="panel-head"><div><h3>复习节奏</h3><p>未来 7 天</p></div></div>
+                <div class="rhythm-chart"><div style="--h:44%"><i></i><span>今天</span><b>4</b></div><div style="--h:70%"><i></i><span>明天</span><b>7</b></div><div style="--h:36%"><i></i><span>周五</span><b>3</b></div><div style="--h:58%"><i></i><span>周六</span><b>6</b></div><div style="--h:24%"><i></i><span>周日</span><b>2</b></div></div>
+                <p class="rhythm-note">连续答对 2 次，才会进入“已掌握”。错题不会消失，只会换个时间回来。</p>
+              </section>
+              <section class="panel review-quote"><svg class="icon"><use href="#i-message"/></svg><p>「你不是不会，你只是还没把材料读完。」</p></section>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ================= STUDENT ATLAS ================= -->
+        <section class="screen" data-screen="student-atlas">
+          <div class="page-head">
+            <div><div class="date-badge"><i></i> 时空图谱</div><h2>历史不是一条线，是一张可以走的地图</h2><p>中国和世界放在同一时间轴上；点一个时期，看看它和题目的关系。</p></div>
+            <button class="btn btn-soft" type="button" data-action="toast" data-message="已收藏「北宋 · 城市与商业」">收藏这个坐标</button>
+          </div>
+          <div class="student-timeline" id="studentTimeline"></div>
+          <div class="student-atlas-grid">
+            <section class="panel period-detail" id="studentPeriodDetail"></section>
+            <section class="panel student-map-panel">
+              <div class="panel-head"><div><h3 id="studentMapTitle">北宋 · 城市与港口</h3><p>点一个城市，看它对应的史料和题</p></div><span class="soft-tag">示意地图</span></div>
+              <div class="student-map">
+                <svg viewBox="0 0 720 380" aria-label="中国历史城市与交通示意地图" role="img">
+                  <rect width="720" height="380" fill="#edf6f2"/>
+                  <path d="M75 20C110 80 86 130 120 180s30 82 80 110 60 46 92 70H720V0H130Z" fill="#dff0e9" stroke="#a9cec1" stroke-width="2"/>
+                  <g fill="none" stroke="#b7d9ce" stroke-width="1" stroke-dasharray="4 6"><path d="M40 100C170 88 260 110 360 96S560 72 700 92"/><path d="M40 230C170 210 260 238 380 224S580 198 700 216"/></g>
+                  <g fill="none" stroke="#8cc4b6" stroke-width="8" stroke-linecap="round"><path d="M120 150C260 132 350 158 470 148S600 132 700 146"/><path d="M180 270C300 255 380 278 500 266S620 248 710 258"/></g>
+                  <g fill="none" stroke="#d8b26a" stroke-width="2" stroke-dasharray="5 6"><path d="M280 168C360 195 430 225 500 260S570 305 610 335"/><path d="M480 150C530 190 555 234 575 278S600 320 630 350"/></g>
+                  <text x="560" y="350" fill="#7c9e92" font-size="11" font-family="Microsoft YaHei, sans-serif" letter-spacing="3">南海</text>
+                  <text x="196" y="52" fill="#7c9e92" font-size="11" font-family="Microsoft YaHei, sans-serif" letter-spacing="3">草原</text>
+                  <text x="20" y="365" fill="#9db9ae" font-size="9" font-family="Microsoft YaHei, sans-serif">示意地图 · 非精确比例</text>
+                </svg>
+                <div class="student-map-nodes" id="studentMapNodes"></div>
+              </div>
+              <div class="student-node-note" id="studentNodeNote">点一个城市，看看它和题目的关系。</div>
+            </section>
+          </div>
+        </section>
+
+        <!-- ================= STUDENT REPORT ================= -->
+        <section class="screen" data-screen="student-report">
+          <div class="page-head">
+            <div><div class="date-badge"><i></i> 学情报告 · 11.27–12.03</div><h2>这周，你开始读懂城市的语言</h2><p>不是“做了多少题”，而是“你现在能说清楚什么”。</p></div>
+            <div class="report-actions"><div class="segmented"><button class="is-active" type="button">近 7 天</button><button type="button">近 30 天</button><button type="button">近 90 天</button></div><button class="icon-button" type="button" aria-label="分享报告" data-action="toast" data-message="已复制报告摘要"><svg class="icon"><use href="#i-message"/></svg></button></div>
+          </div>
+          <section class="diagnosis-panel">
+            <div>
+              <span class="insight-mark">本周诊断</span>
+              <h3>你能从材料里找到“现象”，<br>但还不太能解释“为什么”。</h3>
+              <p>「城市与商业」从 40% 到 75%，这是真进步。但一到“坊市制为什么会被打破”，你容易把原因和表现混在一起。</p>
+            </div>
+            <div class="diagnosis-score"><span>本周正确率</span><strong>67%</strong><small>8 / 12 次已评分</small></div>
+          </section>
+          <div class="student-report-grid">
+            <section class="panel report-actions-panel">
+              <div class="panel-head"><div><h3>下一步，不用刷更多</h3><p>3 个动作，约 14 分钟</p></div></div>
+              <button class="action-row" type="button" data-action="start-practice"><span>01</span><div><strong>做 3 道「坊市制」辨析题</strong><small>把原因 / 表现分开说清楚</small></div><svg class="icon"><use href="#i-arrow"/></svg></button>
+              <button class="action-row" type="button" data-route="student-atlas"><span>02</span><div><strong>看 2 分钟时间轴：唐 vs 宋</strong><small>同一座城，空间发生了什么变化</small></div><svg class="icon"><use href="#i-arrow"/></svg></button>
+              <button class="action-row" type="button" data-route="student-review"><span>03</span><div><strong>周五前复习 4 道错题</strong><small>其中 2 道已经错过两次</small></div><svg class="icon"><use href="#i-arrow"/></svg></button>
+            </section>
+            <section class="panel report-chart-panel">
+              <div class="panel-head"><div><h3>学习河流</h3><p>按日 · 作答次数</p></div><span class="trend-up">+6%</span></div>
+              <div class="student-bars"><div style="--h:30%"><i></i><span>五</span></div><div style="--h:55%"><i></i><span>六</span></div><div style="--h:20%"><i></i><span>日</span></div><div style="--h:78%"><i></i><span>一</span></div><div style="--h:44%"><i></i><span>二</span></div><div style="--h:90%"><i></i><span>三</span></div><div style="--h:0%"><i></i><span>四</span></div></div>
+              <div class="report-ledger"><div><span>练习</span><strong>8 次</strong></div><div><span>考试</span><strong>4 次</strong></div><div><span>新题首答</span><strong>5 / 7</strong></div></div>
+            </section>
+          </div>
+          <section class="panel knowledge-bars-panel">
+            <div class="panel-head"><div><h3>知识点掌握</h3><p>按最近 7 天评分</p></div><button class="text-button" type="button" data-route="student-review">去复习<svg class="icon"><use href="#i-arrow"/></svg></button></div>
+            <div class="knowledge-bars"><div><span>城市与商业</span><div><i style="width:75%"></i></div><b>75%</b></div><div><span>史料证据</span><div><i style="width:62%"></i></div><b>62%</b></div><div><span>坊市制</span><div><i style="width:41%;background:var(--coral)"></i></div><b>41%</b></div><div><span>宋代生活</span><div><i style="width:80%"></i></div><b>80%</b></div></div>
+          </section>
+        </section>
+
+        <!-- ================= PARENT HOME ================= -->
+        <section class="screen" data-screen="parent-home">
+          <div class="welcome-row">
+            <div class="welcome-copy"><div class="date-badge"><i></i> 家长空间 · 已绑定 2 个孩子</div><h2 id="parentWelcomeTitle">林见夏的学习</h2><p>你只需要看 1 分钟：这周怎么样，你能做什么。</p></div>
+            <div class="welcome-actions"><button class="btn btn-primary" type="button" data-action="parent-assign"><svg class="icon"><use href="#i-plus"/></svg>安排练习</button><button class="btn btn-soft" type="button" data-route="parent-report"><svg class="icon"><use href="#i-chart"/></svg>完整周报</button></div>
+          </div>
+          <div class="parent-child-switch" id="parentChildSwitch"></div>
+          <div class="parent-hero">
+            <div class="parent-child"><span class="avatar avatar-coral parent-avatar" id="parentChildAvatar">林</span><div><h3 id="parentChildName">林见夏</h3><p id="parentChildMeta">七年级（1）班 · 本周连续 6 天学习</p><div class="parent-tags" id="parentChildTags"><span>城市与商业 75%</span><span>本周 12 次</span><span>错题 4 道</span></div></div></div>
+            <div class="parent-progress"><div><span>本周目标</span><strong id="parentGoal">3 / 5</strong><small id="parentGoalNote">还差 2 次练习</small></div><div class="parent-progress-bar"><i id="parentGoalBar" style="width:60%"></i></div></div>
+          </div>
+          <div class="parent-grid">
+            <section class="panel parent-brief-panel">
+              <div class="panel-head"><div><h3>本周简报</h3><p>11.27–12.03 · 第 06 期</p></div><span class="soft-tag">1 分钟读完</span></div>
+              <h3 class="brief-headline" id="parentBriefHeadline">这周，他有一个真实的进步。</h3>
+              <p class="brief-copy" id="parentBriefCopy">「城市与商业」从 40% 到 75%。他不是记住了更多名词，而是开始能从《东京梦华录》的句子里找证据。下一步要补的是“制度变化的原因”，不是再刷更多题。</p>
+              <div class="parent-actions-list" id="parentActionsList">
+                <label><input type="checkbox"><span>让他讲讲：为什么宋代夜市能开起来？</span></label>
+                <label><input type="checkbox"><span>一起看 2 分钟时间轴，比较唐长安和宋汴京。</span></label>
+                <label><input type="checkbox"><span>周五前提醒他复习 4 道错题，不用代答。</span></label>
+              </div>
+              <button class="text-button" type="button" data-route="parent-report">打开完整周报<svg class="icon"><use href="#i-arrow"/></svg></button>
+            </section>
+            <section class="panel parent-tasks-panel">
+              <div class="panel-head"><div><h3>最近任务</h3><p>老师布置 / 你安排的</p></div><button class="text-button" type="button" data-route="parent-tasks">全部<svg class="icon"><use href="#i-arrow"/></svg></button></div>
+              <div id="parentTaskList"></div>
+            </section>
+          </div>
+          <div class="parent-grid lower">
+            <section class="panel parent-tip-panel"><div class="parent-tip-icon"><svg class="icon"><use href="#i-spark"/></svg></div><div><h3>本周只盯一件事</h3><p id="parentTipText">别问“今天做了多少题”，问他“为什么宋代的夜市能开起来”。一个具体问题，比十次催促有用。</p></div></section>
+            <section class="panel parent-account-panel"><div class="panel-head"><div><h3>账号与绑定</h3><p id="parentBindingText">林妈妈 · 已绑定 2 个孩子</p></div><span class="status-tag steady">正常</span></div><div class="account-line"><span>通知</span><strong>每周一 19:00 推送周报</strong><button class="mini-action" type="button" data-route="parent-profile">管理</button></div></section>
+          </div>
+        </section>
+
+        <!-- ================= PARENT REPORT ================= -->
+        <section class="screen" data-screen="parent-report">
+          <div class="page-head"><div><div class="date-badge"><i></i> 家长周报</div><h2 id="parentReportTitle">林见夏的本周学习简报</h2><p id="parentReportMeta">11.27–12.03 · 七年级（1）班 · 第 06 期</p></div><div class="report-actions"><button class="btn btn-soft" type="button" data-action="toast" data-message="已生成 PDF（演示）"><svg class="icon"><use href="#i-download"/></svg>导出 PDF</button><button class="btn btn-primary" type="button" data-action="toast" data-message="简报已分享到微信（演示）"><svg class="icon"><use href="#i-message"/></svg>分享给家人</button></div></div>
+          <article class="parent-report-card">
+            <header class="parent-report-head"><span class="parent-report-seal">家</span><div><span>课脉 · 家庭学习简报</span><h3 id="parentReportHeadline">这周，他有一个真实的进步。</h3><p id="parentReportChildMeta">林见夏 · 七年级（1）班 · 2026.11.27–12.03</p></div><span class="report-no">第 06 期</span></header>
+            <div class="parent-report-body">
+              <section><h4>这周发生了什么</h4><p id="parentReportBody1">本周完成 12 次作答，连续 6 天有学习记录。「城市与商业」从 40% 提升到 75%，是这周最明显的进步。他不是记住了更多名词，而是开始能从《东京梦华录》的句子里找证据。</p></section>
+              <section><h4>还差什么</h4><p id="parentReportBody2">「坊市制」只有 41%。他能说出“店铺随处开设”，但还不太能解释“为什么会被打破”。下一步要练的是原因和表现的区分，不是继续刷题量。</p></section>
+              <section><h4>您可以这样陪他 10 分钟</h4><div class="report-checklist" id="parentReportChecklist"><label><input type="checkbox"><span>让他讲讲：为什么宋代夜市能开起来？</span></label><label><input type="checkbox"><span>一起看 2 分钟时间轴，比较唐长安和宋汴京。</span></label><label><input type="checkbox"><span>周五前提醒他复习 4 道错题，不用代答。</span></label></div></section>
+            </div>
+            <footer class="parent-report-foot"><div class="report-stats"><div><strong>12</strong><span>次作答</span></div><div><strong>6</strong><span>天连续</span></div><div><strong>75%</strong><span>城市与商业</span></div><div><strong>4</strong><span>道待复习</span></div></div><span>课脉 · 让每一次学习，都有迹可循</span></footer>
+          </article>
+        </section>
+
+        <!-- ================= PARENT TASKS ================= -->
+        <section class="screen" data-screen="parent-tasks">
+          <div class="page-head"><div><div class="date-badge"><i></i> 任务</div><h2>你为孩子安排的学习</h2><p>只安排“练什么”和“什么时候”，不替孩子答题。</p></div><button class="btn btn-primary" type="button" data-action="parent-assign"><svg class="icon"><use href="#i-plus"/></svg>安排练习</button></div>
+          <div class="parent-task-list" id="parentTaskPageList"></div>
+        </section>
+
+        <!-- ================= PARENT PROFILE ================= -->
+        <section class="screen" data-screen="parent-profile">
+          <div class="page-head"><div><div class="date-badge"><i></i> 我的</div><h2>账号与绑定</h2><p>管理孩子绑定、通知和周报频率。</p></div></div>
+          <div class="profile-grid">
+            <section class="panel profile-card"><div class="profile-row"><span class="avatar avatar-teal">林</span><div><h3>林妈妈</h3><p>家长账号 · 138****6721 · 已绑定 2 个孩子</p></div><span class="status-tag steady">已绑定</span></div><div class="profile-line"><span>绑定孩子</span><strong>林见夏、林见秋</strong><button class="mini-action" type="button" data-action="toast" data-message="绑定关系已确认">查看</button></div><div class="profile-line"><span>周报推送</span><strong>每周一 19:00 · 微信</strong><button class="mini-action" type="button" data-action="toast" data-message="通知设置已打开">修改</button></div></section>
+            <section class="panel profile-card"><h3>账号安全</h3><div class="profile-line"><span>登录密码</span><strong>上次修改：30 天前</strong><button class="mini-action" type="button" data-action="toast" data-message="重置密码链接已发送">重置</button></div><div class="profile-line"><span>登录设备</span><strong>iPhone · 上海</strong><button class="mini-action" type="button" data-action="toast" data-message="已退出其他设备">管理</button></div></section>
+          </div>
+        </section>
+
+        <!-- ================= ADMIN OVERVIEW ================= -->
+        <section class="screen" data-screen="admin-overview">
+          <div class="welcome-row"><div class="welcome-copy"><div class="date-badge"><i></i> 管理员 · 课脉后台</div><h2>下午好，周主任</h2><p>今天有 12 个新账号待处理，3 个家长绑定申请。</p></div><div class="welcome-actions"><button class="btn btn-primary" type="button" data-action="new-user"><svg class="icon"><use href="#i-plus"/></svg>新建账号</button><button class="btn btn-soft" type="button" data-action="toast" data-message="已打开批量导入模板"><svg class="icon"><use href="#i-download"/></svg>批量导入</button></div></div>
+          <div class="admin-stats"><div class="admin-stat"><span>学生账号</span><strong>426</strong><small>本周新增 12</small></div><div class="admin-stat"><span>家长账号</span><strong>318</strong><small>已绑定 286</small></div><div class="admin-stat"><span>本周活跃</span><strong>391</strong><small>活跃率 91.8%</small></div><div class="admin-stat"><span>题库总量</span><strong>2,244</strong><small>285 个知识点</small></div></div>
+          <div class="admin-grid">
+            <section class="panel admin-chart-panel"><div class="panel-head"><div><h3>近 7 天活跃</h3><p>学生 + 家长访问</p></div><span class="trend-up">+8.2%</span></div><div class="admin-bars"><div style="--h:58%"><i></i><span>五</span></div><div style="--h:72%"><i></i><span>六</span></div><div style="--h:40%"><i></i><span>日</span></div><div style="--h:88%"><i></i><span>一</span></div><div style="--h:64%"><i></i><span>二</span></div><div style="--h:92%"><i></i><span>三</span></div><div style="--h:76%"><i></i><span>四</span></div></div><div class="admin-legend"><span><i class="legend-dot teal"></i>活跃用户</span><span>共 1,284 次访问</span></div></section>
+            <section class="panel admin-quick"><div class="panel-head"><div><h3>待处理</h3><p>需要管理员动作</p></div><span class="soft-tag">3 项</span></div><div class="admin-todo"><span class="admin-todo-dot coral"></span><div><strong>12 个新账号待审核</strong><small>学生 8 · 家长 4</small></div><button class="mini-action primary" type="button" data-route="admin-users">处理</button></div><div class="admin-todo"><span class="admin-todo-dot yellow"></span><div><strong>3 个家长绑定申请</strong><small>等待确认孩子关系</small></div><button class="mini-action" type="button" data-route="admin-users">查看</button></div><div class="admin-todo"><span class="admin-todo-dot teal"></span><div><strong>题库更新：宋代单元</strong><small>24 道新题待发布</small></div><button class="mini-action" type="button" data-route="admin-bank">查看</button></div></section>
+          </div>
+          <section class="panel admin-recent"><div class="panel-head"><div><h3>最近创建账号</h3><p>学生与家长</p></div><button class="text-button" type="button" data-route="admin-users">用户管理<svg class="icon"><use href="#i-arrow"/></svg></button></div><div class="data-table-wrap"><table class="data-table"><thead><tr><th>姓名</th><th>角色</th><th>登录账号</th><th>班级 / 孩子</th><th>创建时间</th><th>状态</th></tr></thead><tbody id="recentUsersBody"></tbody></table></div></section>
+        </section>
+
+        <!-- ================= ADMIN USERS ================= -->
+        <section class="screen" data-screen="admin-users">
+          <div class="page-head"><div><div class="date-badge"><i></i> 用户管理</div><h2>学生与家长账号</h2><p>账号由管理员开通；手机号、用户名或姓名均可作为登录账号，提交时做唯一性校验。</p></div><div class="welcome-actions"><button class="btn btn-primary" type="button" data-action="new-user"><svg class="icon"><use href="#i-plus"/></svg>新建账号</button><button class="btn btn-soft" type="button" data-action="toast" data-message="已打开批量导入模板"><svg class="icon"><use href="#i-download"/></svg>批量导入</button></div></div>
+          <div class="admin-user-toolbar"><div class="segmented" id="userTabs"><button class="is-active" type="button" data-user-tab="student">学生 <span id="studentCount">426</span></button><button type="button" data-user-tab="parent">家长 <span id="parentCount">318</span></button><button type="button" data-user-tab="binding">绑定关系 <span id="bindingCount">6</span></button></div><label class="admin-search"><svg class="icon"><use href="#i-search"/></svg><input id="userSearch" placeholder="搜索姓名、登录账号、班级" aria-label="搜索用户"></label><button class="chip" type="button" data-action="toast" data-message="筛选：状态 / 班级 / 绑定关系">筛选</button></div>
+          <section class="panel admin-users-panel" id="userPanel"><div class="data-table-wrap"><table class="data-table user-table"><thead><tr><th>姓名</th><th>角色</th><th>登录账号</th><th>班级 / 孩子</th><th>最近登录</th><th>状态</th><th>操作</th></tr></thead><tbody id="userTableBody"></tbody></table></div>
+            <div class="user-cards" id="userCards"></div><div class="table-footer"><span id="userTableMeta">显示 6 / 426 个账号</span><div><button class="mini-action" type="button" data-action="toast" data-message="上一页">上一页</button><button class="mini-action" type="button" data-action="toast" data-message="下一页">下一页</button></div></div></section>
+          <section class="panel binding-panel" id="bindingPanel" hidden><div class="panel-head"><div><h3>家长与孩子绑定</h3><p>一个家长可绑定多个孩子；一个孩子可绑定父母双方。</p></div><button class="btn btn-soft small" type="button" data-action="new-binding"><svg class="icon"><use href="#i-plus"/></svg>新增绑定</button></div><div class="data-table-wrap"><table class="data-table binding-table"><thead><tr><th>家长</th><th>孩子</th><th>关系</th><th>绑定时间</th><th>操作</th></tr></thead><tbody id="bindingTableBody"></tbody></table></div><div class="table-footer"><span id="bindingMeta">共 6 条绑定</span></div></section>
+        </section>
+
+        <!-- ================= ADMIN CLASSES ================= -->
+        <section class="screen" data-screen="admin-classes">
+          <div class="page-head"><div><div class="date-badge"><i></i> 班级</div><h2>班级与学习概况</h2><p>学生归属、班级活跃、平均掌握度。</p></div><button class="btn btn-primary" type="button" data-action="toast" data-message="新建班级向导正在路上"><svg class="icon"><use href="#i-plus"/></svg>新建班级</button></div>
+          <div class="admin-class-grid" id="adminClassGrid"></div>
+        </section>
+
+        <!-- ================= ADMIN BANK ================= -->
+        <section class="screen" data-screen="admin-bank">
+          <div class="page-head"><div><div class="date-badge"><i></i> 题库资产</div><h2>题库与内容资产</h2><p>题目、知识点、地图和最近更新。</p></div><button class="btn btn-dark" type="button" data-action="toast" data-message="导入向导正在路上"><svg class="icon"><use href="#i-plus"/></svg>导入题目</button></div>
+          <div class="admin-stats"><div class="admin-stat"><span>正式题</span><strong>2,244</strong><small>全部有答案</small></div><div class="admin-stat"><span>知识点</span><strong>285</strong><small>10 个时代 / 37 模块</small></div><div class="admin-stat"><span>历史地图</span><strong>87</strong><small>22 个时期</small></div><div class="admin-stat"><span>待整理</span><strong>0</strong><small>最近更新 11.28</small></div></div>
+          <section class="panel admin-bank-panel"><div class="panel-head"><div><h3>最近更新</h3><p>题目的来源、状态和解析完整度</p></div><span class="soft-tag">全部 ready</span></div><div class="data-table-wrap"><table class="data-table"><thead><tr><th>知识点</th><th>题目</th><th>来源</th><th>解析</th><th>状态</th></tr></thead><tbody><tr><td>城市与商业</td><td>汴京虹桥「其桥无柱」</td><td>2025 · 江西</td><td><span class="status-tag steady">完整</span></td><td><span class="status-tag steady">已发布</span></td></tr><tr><td>坊市制</td><td>唐代坊市制到宋代街市</td><td>2025 · 江苏</td><td><span class="status-tag steady">完整</span></td><td><span class="status-tag steady">已发布</span></td></tr><tr><td>海外贸易</td><td>泉州、广州市舶司</td><td>2023 · 福建</td><td><span class="status-tag steady">完整</span></td><td><span class="status-tag steady">已发布</span></td></tr></tbody></table></div></section>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <nav class="mobile-nav" id="mobileNav" aria-label="移动端导航"></nav>
+
+  <div class="overlay" id="overlay" hidden><aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle"></aside></div>
+  <div class="modal-overlay" id="modalOverlay" hidden><div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"></div></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+/* ============================================================
+   课脉 v4 — student / parent / admin
+   ============================================================ */
+
+var roles = {
+  student: {
+    key: 'student', label: '学生', name: '林见夏', avatar: '林', avatarClass: 'avatar-coral',
+    contextTitle: '我的学习', contextSub: '七年级（1）班', contextAvatar: '林',
+    tipTitle: '本周目标', tipText: '再完成 2 次练习，就能点亮「宋代城市」。', tipAction: '查看目标',
+    searchLabel: '搜索题目、知识点', defaultRoute: 'student-today',
+    nav: [
+      { route: 'student-today', label: '今日', icon: 'i-grid' },
+      { route: 'student-practice', label: '练习', icon: 'i-book' },
+      { route: 'student-review', label: '错题', icon: 'i-flag' },
+      { route: 'student-atlas', label: '时空', icon: 'i-target' },
+      { route: 'student-report', label: '报告', icon: 'i-chart' }
+    ]
+  },
+  parent: {
+    key: 'parent', label: '家长', name: '林妈妈', avatar: '林', avatarClass: 'avatar-teal',
+    contextTitle: '林妈妈的家庭', contextSub: '已绑定 2 个孩子', contextAvatar: '家',
+    tipTitle: '家长小贴士', tipText: '先看结论，再看细节；每周只需要 1 分钟。', tipAction: '看本周简报',
+    searchLabel: '搜索孩子、周报', defaultRoute: 'parent-home',
+    nav: [
+      { route: 'parent-home', label: '孩子', icon: 'i-users' },
+      { route: 'parent-report', label: '周报', icon: 'i-chart' },
+      { route: 'parent-tasks', label: '任务', icon: 'i-clipboard' },
+      { route: 'parent-profile', label: '我的', icon: 'i-settings' }
+    ]
+  },
+  admin: {
+    key: 'admin', label: '管理员', name: '周主任', avatar: '周', avatarClass: 'avatar-lilac',
+    contextTitle: '课脉后台', contextSub: '系统管理', contextAvatar: '管',
+    tipTitle: '运营提醒', tipText: '12 个新账号待审核，3 个家长绑定申请。', tipAction: '去处理',
+    searchLabel: '搜索账号、班级', defaultRoute: 'admin-overview',
+    nav: [
+      { route: 'admin-overview', label: '概览', icon: 'i-grid' },
+      { route: 'admin-users', label: '用户管理', icon: 'i-users' },
+      { route: 'admin-classes', label: '班级', icon: 'i-team' },
+      { route: 'admin-bank', label: '题库', icon: 'i-layers' }
+    ]
+  }
+};
+
+var pageTitles = {
+  'student-today': '今日', 'student-practice': '练习', 'student-review': '错题', 'student-atlas': '时空', 'student-report': '报告',
+  'parent-home': '孩子', 'parent-report': '周报', 'parent-tasks': '任务', 'parent-profile': '我的',
+  'admin-overview': '概览', 'admin-users': '用户管理', 'admin-classes': '班级', 'admin-bank': '题库'
+};
+
+var questions = [
+  { id: 'q1', coordinate: '1085 · 汴京 · 城市与商业', topic: '城市与商业', stem: '据《东京梦华录》，汴京虹桥「其桥无柱，皆以巨木虚架，饰以丹雘，宛如飞虹」。这则材料最能说明北宋（ ）', quote: '其桥无柱，皆以巨木虚架，饰以丹雘，宛如飞虹。', source: '《东京梦华录》卷二 · 河道', hint: '先看材料的主语：它说的是「桥」，还是「市」？', options: { A: '城市商业突破了时空限制', B: '桥梁建造技术达到较高水平', C: '市民阶层开始形成', D: '漕运已经完全取代海运' }, answer: 'B', explanation: '「无柱」「巨木虚架」「丹雘」都在描述桥梁的结构与工艺，最直接的结论是桥梁建造技术。商业突破时空限制是下一段材料的结论，不能从这句话直接推出。', wrong: '你选的选项把「桥」读成了「市」。材料的主语是桥，先别急着推到商业制度。', causes: ['材料误读', '结论拔高'] },
+  { id: 'q2', coordinate: '1085 · 汴京 · 城市与商业', topic: '城市与商业', stem: '「夜市直至三更尽，才五更又复开张……如要闹去处，通晓不绝。」这段记载说明北宋汴京（ ）', quote: '夜市直至三更尽，才五更又复开张。如要闹去处，通晓不绝。', source: '《东京梦华录》卷三 · 马行街铺席', hint: '把材料里的时间词圈出来：三更、五更、通晓。', options: { A: '坊市之间的界限被打破', B: '商业活动突破了时间限制', C: '海外贸易超过了陆路贸易', D: '纸币开始在全国广泛流通' }, answer: 'B', explanation: '「夜市」「三更」「五更」「通晓」反复指向营业时间，说明商业活动突破了时间限制。坊市界限是空间问题，海外贸易和纸币则是另外两条证据链。', wrong: '材料里反复出现的是「三更、五更、通晓」，关键词是时间，不是空间。', causes: ['概念混淆', '材料误读'] },
+  { id: 'q3', coordinate: '1085 · 汴京 · 城市与商业', topic: '城市与商业', stem: '「瓦中多有货药、卖卦、喝故衣……终日居此，不觉抵暮。」这里的「瓦」最可能是（ ）', quote: '瓦中多有货药、卖卦、喝故衣、探搏、饮食、剃剪、纸画、令曲之类。终日居此，不觉抵暮。', source: '《东京梦华录》卷二 · 东角楼街巷', hint: '「货药、卖卦、饮食、剃剪、令曲」这些词，指向生产还是消费？', options: { A: '城市中的娱乐与消费场所', B: '官府控制的手工业作坊', C: '城墙上的军事防御设施', D: '漕运系统的仓储码头' }, answer: 'A', explanation: '瓦子（瓦舍）是宋代城市中的娱乐场所，常与勾栏并称。材料里出现的是买卖、饮食、理发、曲艺等消费与娱乐活动，不是生产、军事或漕运。', wrong: '「货药、卖卦、饮食、剃剪、令曲」是消费与娱乐，不是生产或军事。', causes: ['概念混淆'] },
+  { id: 'q4', coordinate: '1085 · 汴京 · 城市与商业', topic: '城市与商业', stem: '唐代长安实行坊市制，宋代汴京「店铺随处开设，夜市通晓不绝」。这一变化反映（ ）', quote: '坊市之名，至宋尽废。店铺随处开设，夜市通晓不绝。', source: '《东京梦华录》与宋代城市笔记 · 综合', hint: '「随处」是空间，「通晓」是时间；把两个词分开看。', options: { A: '商业活动突破了空间与时间限制', B: '政府完全放弃了对商业的管理', C: '自然经济开始解体', D: '城市人口已经超过农村' }, answer: 'A', explanation: '「随处开设」对应空间，「通晓不绝」对应时间，两者共同说明商业活动突破时空限制。政府并未完全放弃管理，自然经济解体是近代现象。', wrong: '「随处」是空间，「通晓」是时间；B、C、D 都是过度或错误结论。', causes: ['概念混淆', '结论拔高'] },
+  { id: 'q5', coordinate: '1087 · 泉州 · 城市与商业', topic: '城市与商业', stem: '宋朝在泉州、广州等港口设市舶司。它的主要职责是（ ）', quote: '市舶司掌番货、海舶、征榷、贸易之事。', source: '《宋史·职官志》 · 市舶司', hint: '「舶」这个字，指的是什么船？', options: { A: '管理海外贸易、征收关税', B: '组织漕粮北运', C: '管理边疆民族事务', D: '负责城市消防' }, answer: 'A', explanation: '市舶司的「舶」就是海船，它管理海上贸易、征收关税、检查货物。漕运走内河，边疆和消防则不在它的职责内。', wrong: '市舶司的「舶」就是海船；它管的是海上贸易，不是内河漕运。', causes: ['概念混淆'] }
+];
+
+var reviewItems = [
+  { id: 'r1', qIndex: 0, topic: '城市与商业', stem: '据《东京梦华录》，汴京虹桥「其桥无柱，皆以巨木虚架」。这最能说明北宋（ ）', selected: 'A', answer: 'B', count: 2, last: '昨天', cause: '材料误读', status: 'todo' },
+  { id: 'r2', qIndex: 2, topic: '城市与商业', stem: '「瓦中多有货药、卖卦、饮食、剃剪、令曲之类。」这里的「瓦」最可能是（ ）', selected: 'C', answer: 'A', count: 1, last: '3 天前', cause: '概念混淆', status: 'todo' },
+  { id: 'r3', qIndex: 3, topic: '城市与商业', stem: '唐代长安实行坊市制，宋代汴京「店铺随处开设，夜市通晓不绝」。这一变化反映（ ）', selected: 'C', answer: 'A', count: 2, last: '5 天前', cause: '结论拔高', status: 'todo' },
+  { id: 'r4', qIndex: 4, topic: '城市与商业', stem: '宋朝在泉州、广州等港口设市舶司。它的主要职责是（ ）', selected: 'B', answer: 'A', count: 1, last: '上周', cause: '概念混淆', status: 'todo' },
+  { id: 'r5', qIndex: 1, topic: '城市与商业', stem: '「夜市直至三更尽，才五更又复开张。」这段记载说明（ ）', selected: 'B', answer: 'B', count: 0, last: '上周', cause: '已掌握', status: 'mastered' }
+];
+
+var periods = [
+  { id: 'preqin', name: '先秦', years: '前 221 以前', summary: '从部落到国家，从青铜到铁器，中国早期文明与思想的源头。', events: [['前 1046', '西周分封，礼乐秩序建立'], ['前 770', '平王东迁，春秋开始'], ['前 475', '战国七雄，百家争鸣']], nodes: ['镐京', '洛邑', '临淄'] },
+  { id: 'qinhan', name: '秦汉', years: '前 221–220', summary: '大一统国家的建立与巩固，郡县、驰道、丝绸之路把不同区域连成一张网。', events: [['前 221', '秦统一六国，推行郡县制'], ['前 138', '张骞出使西域'], ['前 202', '西汉建立，休养生息']], nodes: ['咸阳', '长安', '敦煌'] },
+  { id: 'weijin', name: '魏晋', years: '220–589', summary: '政权分立与民族交融，北方人口南迁，江南得到开发。', events: [['220', '三国鼎立'], ['383', '淝水之战'], ['494', '北魏孝文帝改革']], nodes: ['洛阳', '建康', '平城'] },
+  { id: 'suitang', name: '隋唐', years: '581–907', summary: '开放、流动、自信。大运河把南北连起来，长安成为世界性都市。', events: [['581', '隋朝统一'], ['618', '唐朝建立'], ['629', '玄奘西行']], nodes: ['长安', '扬州', '广州'] },
+  { id: 'song', name: '宋', years: '960–1279', summary: '城市、商业与市民生活一起生长，坊市界限被打破，夜市、瓦子、纸币和海外贸易进入日常。', events: [['960', '北宋建立，定都开封'], ['1023', '交子在四川出现'], ['1127', '靖康之变，南宋建立']], nodes: ['开封', '杭州', '泉州', '广州'] },
+  { id: 'ming', name: '明', years: '1368–1644', summary: '国家治理与对外关系并重，郑和下西洋、长城与海禁构成不同的开放与防御选择。', events: [['1368', '明朝建立'], ['1405', '郑和首次下西洋'], ['1644', '明朝灭亡']], nodes: ['北京', '南京', '泉州'] }
+];
+
+var atlasNodes = {
+  '镐京': { x: '32%', y: '34%', meta: '西周 · 都城', title: '镐京 · 分封的起点', quote: '封邦建国，以藩屏周。', source: '《左传》', qIndex: 0 },
+  '洛邑': { x: '41%', y: '43%', meta: '东周 · 王城', title: '洛邑 · 礼乐与诸侯', quote: '平王东迁，王室衰微。', source: '《史记·周本纪》', qIndex: 0 },
+  '临淄': { x: '54%', y: '31%', meta: '战国 · 齐国', title: '临淄 · 稷下学宫', quote: '稷下学士，不治而议论。', source: '《史记》', qIndex: 0 },
+  '咸阳': { x: '36%', y: '38%', meta: '秦 · 都城', title: '咸阳 · 郡县与驰道', quote: '分天下以为三十六郡。', source: '《史记·秦始皇本纪》', qIndex: 3 },
+  '长安': { x: '37%', y: '42%', meta: '汉唐 · 都城', title: '长安 · 丝绸之路的起点', quote: '张骞凿空，西域始通。', source: '《史记·大宛列传》', qIndex: 3 },
+  '敦煌': { x: '22%', y: '34%', meta: '汉唐 · 边塞', title: '敦煌 · 商路与石窟', quote: '华戎所交，一都会也。', source: '《后汉书》', qIndex: 3 },
+  '建康': { x: '57%', y: '46%', meta: '六朝 · 都城', title: '建康 · 江南开发', quote: '江南之为国盛矣。', source: '《宋书》', qIndex: 0 },
+  '平城': { x: '47%', y: '27%', meta: '北魏 · 都城', title: '平城 · 民族交融', quote: '迁都洛阳，改姓易服。', source: '《魏书》', qIndex: 0 },
+  '洛阳': { x: '45%', y: '36%', meta: '汉唐 · 东都', title: '洛阳 · 运河与仓储', quote: '天下之枢，贡赋所集。', source: '《隋书》', qIndex: 2 },
+  '扬州': { x: '56%', y: '47%', meta: '唐 · 运河城市', title: '扬州 · 运河与商业', quote: '扬一益二，富甲天下。', source: '《资治通鉴》', qIndex: 2 },
+  '广州': { x: '54%', y: '76%', meta: '唐宋 · 港口', title: '广州 · 市舶与蕃坊', quote: '广州通海夷道。', source: '《新唐书》', qIndex: 4 },
+  '开封': { x: '47%', y: '37%', meta: '北宋 · 东京', title: '开封 · 州桥与夜市', quote: '夜市直至三更尽，才五更又复开张。', source: '《东京梦华录》', qIndex: 1 },
+  '杭州': { x: '60%', y: '50%', meta: '南宋 · 临安', title: '杭州 · 临安城', quote: '西湖歌舞几时休。', source: '林升《题临安邸》', qIndex: 2 },
+  '泉州': { x: '63%', y: '61%', meta: '宋元 · 港口', title: '泉州 · 市舶司', quote: '涨海声中万国商。', source: '李邴《咏清源》', qIndex: 4 },
+  '北京': { x: '52%', y: '23%', meta: '明 · 都城', title: '北京 · 长城与宫城', quote: '天子守国门。', source: '明史笔记', qIndex: 3 },
+  '南京': { x: '56%', y: '43%', meta: '明 · 留都', title: '南京 · 郑和起锚', quote: '宝船六十二艘，将士二万七千余人。', source: '《明史·郑和传》', qIndex: 3 }
+};
+
+var parentTasks = [
+  { id: 'p1', child: '林见夏', title: '宋代城市与商业 · 分层练习', note: '老师布置 · 今天 18:00 截止', status: '进行中', progress: 60, action: '查看' },
+  { id: 'p2', child: '林见夏', title: '坊市制 · 针对性复习', note: '你安排 · 周五 20:00 截止', status: '未开始', progress: 0, action: '提醒' },
+  { id: 'p3', child: '林见秋', title: '原始农耕生活 · 基础练习', note: '你安排 · 周日 18:00 截止', status: '进行中', progress: 30, action: '提醒' }
+];
+
+var parentChildren = [
+  { id: 's1', name: '林见夏', className: '七年级（1）班', topic: '城市与商业', avatar: '林', color: 'coral', mastery: 75, attempts: 12, wrong: 4, streak: 6, goal: 3, target: 5, headline: '这周，他有一个真实的进步。', copy: '「城市与商业」从 40% 到 75%。他不是记住了更多名词，而是开始能从《东京梦华录》的句子里找证据。下一步要补的是“制度变化的原因”，不是再刷更多题。', body2: '「坊市制」只有 41%。他能说出“店铺随处开设”，但还不太能解释“为什么会被打破”。下一步要练的是原因和表现的区分，不是继续刷题量。', actions: ['让他讲讲：为什么宋代夜市能开起来？', '一起看 2 分钟时间轴，比较唐长安和宋汴京。', '周五前提醒他复习 4 道错题，不用代答。'], tip: '别问“今天做了多少题”，问他“为什么宋代的夜市能开起来”。一个具体问题，比十次催促有用。' },
+  { id: 's2', name: '林见秋', className: '五年级（2）班', topic: '原始农耕', avatar: '林', color: 'teal', mastery: 68, attempts: 9, wrong: 2, streak: 4, goal: 2, target: 4, headline: '这周，她开始主动读史料。', copy: '她能用自己的话讲清“半坡居民种粟”，但在“为什么定居”上还会把原因和表现混在一起。下一步用 3 道变式把因果说清楚。', body2: '「原始农耕」的细节记得不错，但“定居”和“农业”的因果关系还会说反。下一步少刷题，先把一条时间线讲顺。', actions: ['让她讲讲：半坡居民为什么选择定居？', '一起看 2 分钟时间轴：旧石器 → 新石器。', '周日之前提醒她完成 3 道变式。'], tip: '别急着纠正“定居”和“农业”的顺序，先让她把一条时间线讲顺。' }
+];
+
+var adminUsers = [
+  { id: 'u1', name: '林见夏', role: 'student', username: 'linjianxia', className: '七年级（1）班', last: '今天 08:42', status: '正常', initial: '林', color: 'coral' },
+  { id: 'u2', name: '陈一诺', role: 'student', username: 'chenyinuo', className: '七年级（1）班', last: '今天 08:30', status: '正常', initial: '陈', color: 'teal' },
+  { id: 'u3', name: '周子墨', role: 'student', username: 'zhouzimo', className: '七年级（1）班', last: '昨天 21:10', status: '正常', initial: '周', color: 'yellow' },
+  { id: 'u4', name: '许星然', role: 'student', username: 'xuxingran', className: '七年级（1）班', last: '3 天前', status: '待激活', initial: '许', color: 'lilac' },
+  { id: 'u5', name: '林见秋', role: 'student', username: 'linjianqiu', className: '五年级（2）班', last: '今天 09:02', status: '正常', initial: '林', color: 'teal' },
+  { id: 'u6', name: '王泽明', role: 'student', username: '13866687875', className: '八年级（2）班', last: '今天 07:58', status: '正常', initial: '王', color: 'rose' },
+  { id: 'u7', name: '唐可欣', role: 'student', username: 'tangkeyin', className: '八年级（2）班', last: '4 天前', status: '已归档', initial: '唐', color: 'green' },
+  { id: 'p1', name: '林妈妈', role: 'parent', username: '138****6721', last: '今天 09:10', status: '正常', initial: '林', color: 'teal' },
+  { id: 'p2', name: '林爸爸', role: 'parent', username: '139****2210', last: '昨天 21:30', status: '正常', initial: '林', color: 'yellow' },
+  { id: 'p3', name: '陈爸爸', role: 'parent', username: '139****8820', last: '昨天 20:30', status: '正常', initial: '陈', color: 'yellow' },
+  { id: 'p4', name: '陈妈妈', role: 'parent', username: '137****3018', last: '今天 07:40', status: '正常', initial: '陈', color: 'rose' },
+  { id: 'p5', name: '王妈妈', role: 'parent', username: '137****9012', last: '2 天前', status: '正常', initial: '王', color: 'lilac' },
+  { id: 'p6', name: '周爸爸', role: 'parent', username: '136****4431', last: '从未登录', status: '待激活', initial: '周', color: 'rose' }
+];
+
+var bindings = [
+  { id: 'b1', parent: '林妈妈', student: '林见夏', relation: '母亲', date: '2026/11/20' },
+  { id: 'b2', parent: '林爸爸', student: '林见夏', relation: '父亲', date: '2026/11/20' },
+  { id: 'b3', parent: '林妈妈', student: '林见秋', relation: '母亲', date: '2026/11/21' },
+  { id: 'b4', parent: '陈爸爸', student: '陈一诺', relation: '父亲', date: '2026/11/22' },
+  { id: 'b5', parent: '陈妈妈', student: '陈一诺', relation: '母亲', date: '2026/11/22' },
+  { id: 'b6', parent: '王妈妈', student: '王泽明', relation: '母亲', date: '2026/11/23' }
+];
+
+var adminClasses = [
+  { name: '七年级（1）班', grade: '七年级', students: 42, avg: 72, active: 39 },
+  { name: '八年级（2）班', grade: '八年级', students: 38, avg: 68, active: 34 },
+  { name: '九年级冲刺班', grade: '九年级', students: 36, avg: 81, active: 35 }
+];
+
+var currentRole = 'student';
+var currentRoute = 'student-today';
+var currentParentChildId = 's1';
+var studyState = { completed: 2, correct: 2, route: 0 };
+var reviewFilter = 'todo';
+var practice = { active: false, queue: null, index: 0, selected: null, submitted: false, correct: 0, seconds: 0, timer: null, done: false, cause: null, mode: 'practice' };
+var lastFocus = null;
+
+function $(sel, root) { return (root || document).querySelector(sel); }
+function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+function parentsForStudent(name) { return bindings.filter(function (b) { return b.student === name; }).map(function (b) { return b.parent; }); }
+function childrenForParent(name) { return bindings.filter(function (b) { return b.parent === name; }).map(function (b) { return b.student; }); }
+function currentParentChild() { return parentChildren.filter(function (c) { return c.id === currentParentChildId; })[0] || parentChildren[0]; }
+
+function toast(message) {
+  var el = $('#toast'); if (!el) return;
+  el.textContent = message; el.classList.add('is-visible');
+  clearTimeout(toast._t); toast._t = setTimeout(function () { el.classList.remove('is-visible'); }, 2800);
+}
+
+function routeName() {
+  var h = (location.hash || '#student-today').replace(/^#/, '');
+  return pageTitles[h] ? h : roles[currentRole].defaultRoute;
+}
+function navigate(route) {
+  if (location.hash === '#' + route) showRoute(route);
+  else location.hash = route;
+}
+function showRoute(route) {
+  currentRoute = route;
+  var inferred = roleForRoute(route);
+  if (inferred !== currentRole) { currentRole = inferred; renderShell(); }
+  $$('.screen').forEach(function (s) { s.classList.toggle('is-visible', s.getAttribute('data-screen') === route); });
+  $$('[data-route]').forEach(function (b) {
+    var active = b.getAttribute('data-route') === route;
+    b.classList.toggle('is-active', active);
+    if (active) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+  });
+  var title = $('#pageTitle'); if (title) title.textContent = pageTitles[route] || '';
+  if (route !== 'student-practice') stopTimer();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (route === 'student-today') renderStudentToday();
+  if (route === 'student-practice') {
+    if (!practice.active) startPractice(null, 'practice');
+    else if (practice.done) { $('#practiceQuestionWrap').hidden = true; $('#practiceSummary').hidden = false; }
+    else { renderQuestion(); startTimer(); }
+  }
+  if (route === 'student-review') renderReview();
+  if (route === 'student-atlas') renderAtlas();
+  if (route === 'parent-home' || route === 'parent-tasks') renderParentTasks();
+  if (route === 'admin-overview') renderAdminOverview();
+  if (route === 'admin-users') renderAdminUsers();
+  if (route === 'admin-classes') renderAdminClasses();
+}
+
+function renderNav() {
+  var r = roles[currentRole];
+  var html = r.nav.map(function (item) {
+    return '<button class="nav-item" type="button" data-route="' + item.route + '"><svg class="icon"><use href="#' + item.icon + '"/></svg><span>' + item.label + '</span></button>';
+  }).join('');
+  $('#sideNav').innerHTML = html;
+  $('#mobileNav').innerHTML = r.nav.map(function (item) {
+    return '<button type="button" data-route="' + item.route + '"><svg class="icon"><use href="#' + item.icon + '"/></svg><span>' + item.label + '</span></button>';
+  }).join('');
+}
+
+function renderShell() {
+  var r = roles[currentRole];
+  $('#contextCard').querySelector('.org-avatar').textContent = r.contextAvatar;
+  $('#contextTitle').textContent = r.contextTitle;
+  $('#contextSub').textContent = r.contextSub;
+  $('#tipTitle').textContent = r.tipTitle;
+  $('#tipText').textContent = r.tipText;
+  $('#tipAction').textContent = r.tipAction;
+  $('#sideAvatar').textContent = r.avatar;
+  $('#sideAvatar').className = 'avatar ' + r.avatarClass;
+  $('#sideName').textContent = r.name;
+  $('#sideRole').textContent = r.label + (currentRole === 'student' ? ' · 七年级' : currentRole === 'parent' ? ' · 已绑定' : ' · 系统管理');
+  $('#roleAvatar').textContent = r.avatar;
+  $('#roleAvatar').className = 'avatar ' + r.avatarClass;
+  $('#roleLabel').textContent = r.label;
+  $('#roleName').textContent = r.name;
+  $('#searchLabel').textContent = r.searchLabel;
+  $('#brandLink').setAttribute('href', '#' + r.defaultRoute);
+  renderNav();
+  $$('#roleMenu [data-role]').forEach(function (b) { b.classList.toggle('is-current', b.getAttribute('data-role') === currentRole); });
+}
+
+function switchRole(role) {
+  if (!roles[role]) return;
+  currentRole = role;
+  renderShell();
+  closeRoleMenu();
+  navigate(roles[role].defaultRoute);
+  toast('已切换到' + roles[role].label + '视角');
+}
+
+function openRoleMenu() {
+  $('#roleMenu').hidden = false;
+  $('#roleSwitch').setAttribute('aria-expanded', 'true');
+}
+function closeRoleMenu() {
+  $('#roleMenu').hidden = true;
+  $('#roleSwitch').setAttribute('aria-expanded', 'false');
+}
+
+function openDrawer(html, title) {
+  lastFocus = document.activeElement;
+  $('#drawer').innerHTML = '<div class="drawer-head"><div><h2 id="drawerTitle">' + esc(title) + '</h2></div><button class="drawer-close" type="button" data-action="close-drawer" aria-label="关闭"><svg class="icon"><use href="#i-close"/></svg></button></div>' + html;
+  $('#overlay').hidden = false; document.body.classList.add('is-locked');
+  var close = $('.drawer-close'); if (close) close.focus();
+}
+function closeDrawer() {
+  $('#overlay').hidden = true; document.body.classList.remove('is-locked');
+  if (lastFocus && lastFocus.focus) lastFocus.focus();
+}
+function openModal(html) {
+  lastFocus = document.activeElement;
+  $('#modal').innerHTML = html;
+  $('#modalOverlay').hidden = false; document.body.classList.add('is-locked');
+  var focus = $('#modal .modal-focus'); if (focus) focus.focus();
+}
+function closeModal() {
+  $('#modalOverlay').hidden = true; document.body.classList.remove('is-locked');
+  if (lastFocus && lastFocus.focus) lastFocus.focus();
+}
+
+/* ============================================================
+   STUDENT TODAY
+   ============================================================ */
+
+function updateTodayProgress() {
+  var done = Math.min(studyState.completed, 5);
+  var meta = $('#todayTaskMeta');
+  if (meta) meta.textContent = '5 道题 · 3 个史料 · ' + (done >= 5 ? '已完成' : '进行中 ' + done + '/5');
+  var bar = $('#todayTaskBar');
+  if (bar) bar.style.width = (done / 5 * 100) + '%';
+  var route = $('#todayRouteCount');
+  if (route) route.textContent = (studyState.route || (done >= 5 ? 1 : 0)) + ' / 3';
+  var firstStep = $('.route-step');
+  if (firstStep) { firstStep.classList.toggle('is-done', done >= 5); firstStep.classList.toggle('is-current', done < 5); }
+  var tag = $('#continueTag');
+  var heading = $('#continueHeading');
+  var continueMeta = $('#continueMeta');
+  var taskAction = $('#todayTaskAction');
+  if (heading) heading.textContent = done >= 5 ? '今日路线' : '继续上次';
+  if (continueMeta) continueMeta.textContent = done >= 5 ? '今天 · 5 / 5 题' : '3 天前 · 第 2 / 5 题';
+  if (taskAction) taskAction.textContent = done >= 5 ? '再练' : '继续';
+  var title = $('#continueTitle');
+  var copy = $('#continueCopy');
+  var bar = $('#continueBar');
+  var btn = $('#continueButton');
+  if (tag) tag.textContent = done >= 5 ? '已完成' : '未完成';
+  if (title) title.textContent = done >= 5 ? '这条路线已经走完。' : '你停在「坊市制」的第二道题。';
+  if (copy) copy.textContent = done >= 5 ? '去报告看看你点亮了哪几个坐标，也可以再走一组。' : '上次读到一半的史料还在。先读完，再决定要不要重来。';
+  if (bar) bar.style.width = (done / 5 * 100) + '%';
+  if (btn) {
+    btn.innerHTML = (done >= 5 ? '看报告' : '继续做题') + '<svg class="icon"><use href="#i-arrow"/></svg>';
+    if (done >= 5) { btn.setAttribute('data-route', 'student-report'); btn.removeAttribute('data-action'); }
+    else { btn.removeAttribute('data-route'); btn.setAttribute('data-action', 'start-practice'); }
+  }
+  $$('.js-start-label').forEach(function (label) { label.textContent = done >= 5 ? '再练一组' : '继续今日练习'; });
+}
+
+function renderStudentToday() {
+  var el = $('#todayWrongList');
+  if (el) el.innerHTML = reviewItems.filter(function (i) { return i.status === 'todo'; }).slice(0, 3).map(function (item) {
+    return '<div class="wrong-mini-row"><span class="wrong-mini-icon"><svg class="icon"><use href="#i-flag"/></svg></span><span class="wrong-mini-main"><strong>' + esc(item.stem) + '</strong><small>' + esc(item.cause) + ' · 错 ' + item.count + ' 次</small></span><span class="wrong-mini-tag">待复习</span><button class="mini-action" type="button" data-action="retry-review" data-id="' + item.id + '">重练</button></div>';
+  }).join('');
+  updateTodayProgress();
+}
+
+/* ============================================================
+   PRACTICE
+   ============================================================ */
+
+function practiceTotal() { return practice.queue ? practice.queue.length : questions.length; }
+function currentQuestion() { return questions[practice.queue ? practice.queue[practice.index] : practice.index]; }
+
+function startPractice(queue, mode, opts) {
+  stopTimer();
+  opts = opts || {};
+  practice.active = true;
+  practice.queue = queue && queue.length ? queue.slice() : null;
+  practice.mode = mode || 'practice';
+  practice.index = opts.startIndex || 0;
+  practice.selected = null;
+  practice.submitted = false;
+  practice.correct = opts.seedCorrect || 0;
+  practice.seconds = 0;
+  practice.done = false;
+  practice.cause = null;
+  $('#practiceSummary').hidden = true;
+  $('#practiceQuestionWrap').hidden = false;
+  renderQuestion();
+  startTimer();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function startTimer() {
+  stopTimer();
+  if (practice.done) { renderTimer(); return; }
+  practice.timer = setInterval(function () { practice.seconds += 1; renderTimer(); }, 1000);
+  renderTimer();
+}
+function stopTimer() { if (practice.timer) { clearInterval(practice.timer); practice.timer = null; } }
+function renderTimer() {
+  var el = $('#practiceTimer'); if (el) el.textContent = formatTime(practice.seconds);
+}
+function formatTime(s) { return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }
+
+function evidenceMap(q) {
+  return '<svg viewBox="0 0 360 180" role="img" aria-label="汴京城局部示意图"><rect width="360" height="180" fill="#edf6f2"/><path d="M-20 140C55 122 95 98 145 106S230 142 280 114 330 60 390 54" fill="none" stroke="#8cc4b6" stroke-width="22" stroke-linecap="round"/><path d="M30 20 330 12 348 150 270 170 54 162 18 100Z" fill="rgba(255,255,255,.5)" stroke="#b7d9ce" stroke-width="1.5"/><g stroke="#cfe5dc" stroke-width="1"><path d="M70 22 86 160M140 16 150 166M220 12 230 168"/><path d="M28 54 342 44M22 102 344 92"/></g><circle cx="180" cy="102" r="14" fill="none" stroke="#f26b4d" stroke-width="1.5"/><circle cx="180" cy="102" r="5" fill="#f26b4d"/><text x="195" y="106" fill="#8f3d29" font-size="9" font-family="Microsoft YaHei, sans-serif">' + esc(q.topic) + '</text></svg>';
+}
+
+function renderQuestion() {
+  var q = currentQuestion();
+  var total = practiceTotal();
+  var panel = $('#practiceCard');
+  var hint = $('#hintCard');
+  if (!q || !panel) return;
+  var answered = practice.submitted;
+  var optionHtml = Object.keys(q.options).map(function (key) {
+    var cls = 'option-btn';
+    if (practice.selected === key) cls += ' is-selected';
+    if (answered && key === q.answer) cls += ' is-correct';
+    if (answered && practice.selected === key && key !== q.answer) cls += ' is-wrong';
+    return '<button class="' + cls + '" type="button" data-option="' + key + '"' + (answered ? ' disabled' : '') + '><span class="option-letter">' + key + '</span><span>' + esc(q.options[key]) + '</span></button>';
+  }).join('');
+
+  var feedback = '';
+  if (answered) {
+    var correct = practice.selected === q.answer;
+    feedback = '<div class="feedback-banner ' + (correct ? 'correct' : 'wrong') + '"><svg class="icon"><use href="#' + (correct ? 'i-check' : 'i-spark') + '"/></svg><div><strong>' + (correct ? '答对了。你抓住了材料里的关键词。' : '再看一眼材料：') + '</strong><p>' + (correct ? '这句话支持的是「' + esc(q.options[q.answer]) + '」。' : esc(q.wrong)) + '</p></div></div>' +
+      '<div class="explanation"><h3><svg class="icon"><use href="#i-book"/></svg>解析与证据</h3><p>' + esc(q.explanation) + '</p><div class="cause-chips">' + q.causes.map(function (c) { return '<button class="cause-chip' + (practice.cause === c ? ' is-active' : '') + '" type="button" data-cause="' + esc(c) + '">' + esc(c) + '</button>'; }).join('') + '</div><div class="practice-controls" style="border-top:0;padding-top:0"><span style="font-size:8px;color:var(--muted)">' + (practice.cause ? '已记录错因：' + esc(practice.cause) : '选一个错因，系统会安排同类题') + '</span><button class="btn btn-primary submit-btn" type="button" data-action="next-question">下一题<svg class="icon"><use href="#i-arrow"/></svg></button></div></div>';
+  }
+  var controls = '';
+  if (!answered) {
+    controls = '<div class="practice-controls' + (practice.selected ? ' is-ready' : '') + '"><div class="confidence"><span>这题你有把握吗？</span><button class="seg-btn" type="button" data-confidence="sure">确定</button><button class="seg-btn" type="button" data-confidence="unsure">不确定</button></div><button class="btn btn-primary submit-btn" type="button" data-action="submit-answer"' + (practice.selected ? '' : ' disabled') + '>提交答案<svg class="icon"><use href="#i-arrow"/></svg></button></div>';
+  }
+  panel.innerHTML = '<div class="q-meta"><span class="q-coordinate"><i></i>' + esc(q.coordinate) + '</span><span class="q-topic">' + esc(q.topic) + '</span><span>单项选择</span></div><h2 class="q-stem">' + esc(q.stem) + '</h2><div class="source-block"><blockquote>' + esc(q.quote) + '</blockquote><cite>' + esc(q.source) + ' · 演示史料</cite></div><div class="option-list" role="radiogroup" aria-label="选项">' + optionHtml + '</div>' + feedback + controls;
+  hint.innerHTML = '<div class="hint-head"><span>本组提示</span><span>' + (practice.index + 1) + ' / ' + total + '</span></div><div class="hint-quote">「' + esc(q.quote) + '」<cite>' + esc(q.source) + '</cite></div><div class="hint-map">' + evidenceMap(q) + '</div><div class="hint-tip"><strong>读图提示：</strong>' + esc(q.hint) + '</div>';
+  $('#practiceCount').textContent = '第 ' + (practice.index + 1) + ' / ' + total + ' 题';
+  $('#practiceFill').style.width = (((practice.index + 1) / total) * 100) + '%';
+}
+
+function selectOption(key) { if (!practice.submitted) { practice.selected = key; renderQuestion(); } }
+function submitAnswer() {
+  if (!practice.selected || practice.submitted) return;
+  var q = currentQuestion();
+  practice.submitted = true;
+  if (practice.selected === q.answer) practice.correct += 1;
+  renderQuestion();
+  toast(practice.selected === q.answer ? '落点已记录：' + q.coordinate : '再看一眼材料：' + q.wrong);
+}
+function nextQuestion() {
+  if (practice.index < practiceTotal() - 1) {
+    practice.index += 1; practice.selected = null; practice.submitted = false; practice.cause = null;
+    renderQuestion(); window.scrollTo({ top: 0, behavior: 'smooth' });
+  } else renderPracticeSummary();
+}
+
+function renderPracticeSummary() {
+  practice.done = true; stopTimer();
+  if (practice.mode === 'practice' && !practice.queue) {
+    studyState.completed = 5;
+    studyState.correct = practice.correct;
+    studyState.route = Math.max(1, studyState.route);
+    updateTodayProgress();
+  }
+  $('#practiceQuestionWrap').hidden = true;
+  var total = practiceTotal();
+  var pct = Math.round(practice.correct / total * 100);
+  var isReview = practice.mode === 'review';
+  var isQuiz = practice.mode === 'quiz';
+  var summary = $('#practiceSummary');
+  summary.innerHTML = '<div class="summary-top"><div><span class="date-line">' + (isReview ? '错题复习完成 · 城市与商业' : isQuiz ? '随堂测完成 · 宋代城市与商业' : '今日路线完成 · 北宋汴京') + '</span><h2>' + (practice.correct >= Math.ceil(total * .75) ? (isReview ? '这组错题，已经钉牢了。' : isQuiz ? '这组随堂测，完成了。' : '你把这条路线走通了。') : '这条路，值得再走一遍。') + '</h2><p>' + total + ' 道题 · 用时 ' + formatTime(practice.seconds) + ' · 正确率 ' + pct + '%</p></div><div class="summary-score"><strong>' + practice.correct + '<span style="font-size:22px;color:var(--muted)">/' + total + '</span></strong><span>本组正确</span></div></div>' +
+    '<div class="summary-grid"><div><h3>你现在能说清楚</h3><ul class="summary-list"><li><span>城市商业与时空限制</span><strong>' + (practice.correct >= 2 ? '已点亮' : '再看一次') + '</strong></li><li><span>史料证据与结论的边界</span><strong>' + (practice.correct >= Math.ceil(total * .75) ? '已点亮' : '待巩固') + '</strong></li><li><span>宋代城市生活</span><strong>' + (practice.correct >= Math.ceil(total * .5) ? '已点亮' : '待巩固') + '</strong></li></ul></div><div><h3>下一步，不用刷更多</h3><ul class="summary-list"><li><span>重练 3 道「坊市制」变式</span><strong>6 分钟</strong></li><li><span>看时间轴：唐长安 vs 宋汴京</span><strong>2 分钟</strong></li><li><span>周五前复习 4 道错题</span><strong>8 分钟</strong></li></ul></div></div>' +
+    '<div class="summary-actions"><button class="btn btn-primary" type="button" data-route="student-report">看本周诊断<svg class="icon"><use href="#i-arrow"/></svg></button><button class="btn btn-soft" type="button" data-route="student-review">去错题本</button><button class="btn btn-soft" type="button" data-route="student-today">回到今日</button><button class="btn btn-soft" type="button" data-action="start-practice">再走一遍</button><span class="summary-stamp">坐标<br>点亮</span></div>';
+  summary.hidden = false;
+  toast((isReview ? '复习完成：' : isQuiz ? '随堂测完成：' : '路线完成：') + practice.correct + ' / ' + total);
+}
+
+/* ============================================================
+   REVIEW
+   ============================================================ */
+
+function renderReview() {
+  var list = $('#reviewList'); if (!list) return;
+  var items = reviewItems.filter(function (i) { return reviewFilter === 'all' || i.status === reviewFilter; });
+  var todo = reviewItems.filter(function (i) { return i.status === 'todo'; });
+  var mastered = reviewItems.filter(function (i) { return i.status === 'mastered'; });
+  $('#reviewTodoCount').textContent = todo.length;
+  $('#reviewMasteredCount').textContent = mastered.length;
+  $$('[data-review-filter]').forEach(function (b) { b.classList.toggle('is-active', b.getAttribute('data-review-filter') === reviewFilter); });
+  if (!items.length) { list.innerHTML = '<div style="padding:44px;text-align:center"><strong style="font-size:14px">这一栏清空了。</strong><p style="font-size:10px;color:var(--muted)">换一个筛选，或者去时空图谱找一条新线索。</p></div>'; return; }
+  list.innerHTML = items.map(function (item) {
+    var m = item.status === 'mastered';
+    return '<div class="review-item"><div><div class="review-tags"><span class="tag-topic">' + esc(item.topic) + '</span><span class="status-tag ' + (m ? 'steady' : 'risk') + '">' + (m ? '已掌握' : '待复习') + '</span><span>错 ' + item.count + ' 次</span><span>上次 · ' + esc(item.last) + '</span><span>错因 · ' + esc(item.cause) + '</span></div><h3 class="review-stem">' + esc(item.stem) + '</h3><div class="review-answer"><span>你选 <b class="wrong-answer">' + esc(item.selected) + '</b></span><span>正确 <b>' + esc(item.answer) + '</b></span><span>同一坐标还有 3 道变式</span></div></div><div class="review-side"><span class="review-count">' + (m ? '已验证 · 上周' : '预计 3 分钟') + '</span><div class="review-actions"><button class="mini-action primary" type="button" data-action="retry-review" data-id="' + item.id + '">重练</button><button class="mini-action" type="button" data-action="' + (m ? 'restore-review' : 'master-review') + '" data-id="' + item.id + '">' + (m ? '撤销' : '已掌握') + '</button></div></div></div>';
+  }).join('');
+}
+function startReview() {
+  var todo = reviewItems.filter(function (i) { return i.status === 'todo'; });
+  if (!todo.length) { toast('今天的错题已经清空'); return; }
+  startPractice(todo.map(function (i) { return i.qIndex; }), 'review');
+  navigate('student-practice');
+}
+function markReview(id) { var i = reviewItems.filter(function (x) { return x.id === id; })[0]; if (i) { i.status = 'mastered'; renderReview(); renderStudentToday(); toast('已移入「已掌握」。7 天后会用同坐标的新题再验证。'); } }
+function restoreReview(id) { var i = reviewItems.filter(function (x) { return x.id === id; })[0]; if (i) { i.status = 'todo'; renderReview(); renderStudentToday(); toast('已放回「待复习」。'); } }
+
+/* ============================================================
+   ATLAS
+   ============================================================ */
+
+var currentPeriod = 'song';
+function renderAtlas() {
+  var timeline = $('#studentTimeline'); if (!timeline) return;
+  timeline.innerHTML = periods.map(function (p) { return '<button class="timeline-period" type="button" data-period="' + p.id + '"><strong>' + esc(p.name) + '</strong><small>' + esc(p.years) + '</small></button>'; }).join('');
+  selectPeriod(currentPeriod);
+}
+function selectPeriod(id) {
+  var p = periods.filter(function (x) { return x.id === id; })[0] || periods[4];
+  currentPeriod = p.id;
+  $$('.timeline-period').forEach(function (b) { b.classList.toggle('is-active', b.getAttribute('data-period') === p.id); });
+  $('#studentPeriodDetail').innerHTML = '<div class="period-kicker">当前坐标 · ' + esc(p.name) + '</div><h2>' + esc(p.name) + '</h2><span class="period-years">' + esc(p.years) + ' · 中国</span><p class="period-summary">' + esc(p.summary) + '</p><ul>' + p.events.map(function (e) { return '<li><b>' + esc(e[0]) + '</b><span>' + esc(e[1]) + '</span></li>'; }).join('') + '</ul><button class="btn btn-primary full" style="margin-top:14px" type="button" data-action="practice-period">练这个时期<svg class="icon"><use href="#i-arrow"/></svg></button>';
+  $('#studentMapTitle').textContent = p.name + ' · 城市与交通';
+  var stage = $('#studentMapNodes');
+  stage.innerHTML = p.nodes.map(function (name) { var n = atlasNodes[name]; return n ? '<button class="student-map-node" type="button" data-node="' + esc(name) + '" style="--x:' + n.x + ';--y:' + n.y + '"><i></i>' + esc(name) + '</button>' : ''; }).join('');
+  var note = $('#studentNodeNote'); note.innerHTML = '点一个城市，看看它和题目的关系。';
+  if (p.nodes.length) selectNode(p.nodes[0]);
+}
+function selectNode(name) {
+  var n = atlasNodes[name]; if (!n) return;
+  $$('.student-map-node').forEach(function (b) { b.classList.toggle('is-active', b.getAttribute('data-node') === name); });
+  $('#studentNodeNote').innerHTML = '<strong>' + esc(n.title) + '</strong> · ' + esc(n.meta) + '<br>「' + esc(n.quote) + '」<span style="color:var(--muted-2)"> ' + esc(n.source) + '</span><button class="mini-action primary" style="margin-left:10px" type="button" data-action="practice-node" data-qindex="' + n.qIndex + '">练这个节点</button>';
+}
+
+/* ============================================================
+   PARENT
+   ============================================================ */
+
+function renderParentTasks() {
+  renderParentChildSwitch();
+  updateParentHome();
+  updateParentReport();
+  var child = currentParentChild();
+  var tasks = parentTasks.filter(function (t) { return t.child === child.name; });
+  var home = $('#parentTaskList');
+  if (home) home.innerHTML = tasks.slice(0, 2).map(function (t) { return parentTaskRow(t); }).join('') || '<div style="padding:18px;font-size:10px;color:var(--muted)">这个孩子暂时没有新任务。</div>';
+  var page = $('#parentTaskPageList');
+  if (page) page.innerHTML = tasks.map(function (t) { return parentTaskCard(t); }).join('') || '<div class="empty-basket" style="margin:10px 0">还没有任务。</div>';
+}
+function renderParentChildSwitch() {
+  var el = $('#parentChildSwitch'); if (!el) return;
+  el.innerHTML = parentChildren.map(function (c) {
+    return '<button class="parent-child-pill ' + (c.id === currentParentChildId ? 'is-active' : '') + '" type="button" data-child="' + c.id + '" aria-pressed="' + (c.id === currentParentChildId ? 'true' : 'false') + '"><span class="avatar avatar-' + c.color + '">' + esc(c.avatar) + '</span><span><strong>' + esc(c.name) + '</strong><small>' + esc(c.className) + '</small></span></button>';
+  }).join('');
+}
+
+function selectParentChild(id) {
+  currentParentChildId = id;
+  renderParentChildSwitch();
+  updateParentHome();
+  updateParentReport();
+  renderParentTasks();
+}
+
+function updateParentHome() {
+  var c = currentParentChild(); if (!c) return;
+  var title = $('#parentWelcomeTitle'); if (title) title.textContent = c.name + '的学习';
+  var avatar = $('#parentChildAvatar'); if (avatar) { avatar.textContent = c.avatar; avatar.className = 'avatar avatar-' + c.color + ' parent-avatar'; }
+  var name = $('#parentChildName'); if (name) name.textContent = c.name;
+  var meta = $('#parentChildMeta'); if (meta) meta.textContent = c.className + ' · 本周连续 ' + c.streak + ' 天学习';
+  var tags = $('#parentChildTags'); if (tags) tags.innerHTML = '<span>' + esc(c.topic) + ' ' + c.mastery + '%</span><span>本周 ' + c.attempts + ' 次</span><span>错题 ' + c.wrong + ' 道</span>';
+  var actions = $('#parentActionsList'); if (actions) actions.innerHTML = c.actions.map(function (a) { return '<label><input type="checkbox"><span>' + esc(a) + '</span></label>'; }).join('');
+  var tip = $('#parentTipText'); if (tip) tip.textContent = c.tip;
+  var goal = $('#parentGoal'); if (goal) goal.textContent = c.goal + ' / ' + c.target;
+  var note = $('#parentGoalNote'); if (note) note.textContent = '还差 ' + (c.target - c.goal) + ' 次练习';
+  var bar = $('#parentGoalBar'); if (bar) bar.style.width = Math.round(c.goal / c.target * 100) + '%';
+  var headline = $('#parentBriefHeadline'); if (headline) headline.textContent = c.headline;
+  var copy = $('#parentBriefCopy'); if (copy) copy.textContent = c.copy;
+  var binding = $('#parentBindingText'); if (binding) binding.textContent = '林妈妈 · 已绑定 ' + parentChildren.length + ' 个孩子';
+}
+
+function updateParentReport() {
+  var c = currentParentChild(); if (!c) return;
+  var title = $('#parentReportTitle'); if (title) title.textContent = c.name + '的本周学习简报';
+  var meta = $('#parentReportMeta'); if (meta) meta.textContent = '11.27–12.03 · ' + c.className + ' · 第 06 期';
+  var childMeta = $('#parentReportChildMeta'); if (childMeta) childMeta.textContent = c.name + ' · ' + c.className + ' · 2026.11.27–12.03';
+  var headline = $('#parentReportHeadline'); if (headline) headline.textContent = c.headline;
+  var b1 = $('#parentReportBody1'); if (b1) b1.textContent = c.copy;
+  var b2 = $('#parentReportBody2'); if (b2) b2.textContent = c.body2;
+  var stats = $('.parent-report-foot .report-stats'); if (stats) stats.innerHTML = '<div><strong>' + c.attempts + '</strong><span>次作答</span></div><div><strong>' + c.streak + '</strong><span>天连续</span></div><div><strong>' + c.mastery + '%</strong><span>' + esc(c.topic) + '</span></div><div><strong>' + c.wrong + '</strong><span>道待复习</span></div>';
+  var checklist = $('#parentReportChecklist'); if (checklist) checklist.innerHTML = c.actions.map(function (a) { return '<label><input type="checkbox"><span>' + esc(a) + '</span></label>'; }).join('');
+}
+
+
+function parentTaskRow(t) {
+  return '<div class="parent-task-row"><span class="parent-task-icon"><svg class="icon"><use href="#i-clipboard"/></svg></span><div><strong>' + esc(t.title) + '</strong><small>' + esc(t.note) + '</small></div><span class="status-tag ' + (t.status === '已完成' ? 'steady' : t.status === '进行中' ? 'watch' : 'pending') + '">' + esc(t.status) + '</span></div>';
+}
+function parentTaskCard(t) {
+  return '<div class="parent-task-card"><span class="parent-task-icon"><svg class="icon"><use href="#i-clipboard"/></svg></span><div><strong>' + esc(t.title) + '</strong><small>' + esc(t.note) + '</small><div class="task-progress" style="margin-top:6px"><i style="width:' + t.progress + '%"></i></div></div><span class="status-tag ' + (t.status === '已完成' ? 'steady' : t.status === '进行中' ? 'watch' : 'pending') + '">' + esc(t.status) + '</span><button class="mini-action" type="button" data-action="toast" data-message="已发送提醒">' + esc(t.action) + '</button></div>';
+}
+
+/* ============================================================
+   ADMIN
+   ============================================================ */
+
+var currentUserTab = 'student';
+var userSearch = '';
+
+function renderAdminOverview() {
+  var body = $('#recentUsersBody'); if (!body) return;
+  body.innerHTML = adminUsers.slice(0, 5).map(function (u) {
+    var meta = u.role === 'student' ? u.className : (childrenForParent(u.name).join('、') || '待绑定');
+    return '<tr><td><span class="student-cell"><span class="avatar avatar-' + u.color + '">' + esc(u.initial) + '</span><span><strong>' + esc(u.name) + '</strong></span></span></td><td>' + (u.role === 'student' ? '学生' : '家长') + '</td><td>' + esc(u.username) + '</td><td>' + esc(meta) + '</td><td>2026/12/03</td><td><span class="status-tag ' + statusClass(u.status) + '">' + esc(u.status) + '</span></td></tr>';
+  }).join('');
+}
+
+function statusClass(status) {
+  return status === '正常' ? 'steady' : status === '待激活' ? 'watch' : status === '已归档' ? 'archived' : 'risk';
+}
+function renderAdminUsers() {
+  var body = $('#userTableBody'); if (!body) return;
+  var bindingTab = currentUserTab === 'binding';
+  $('#userPanel').hidden = bindingTab;
+  $('#bindingPanel').hidden = !bindingTab;
+  $$('#userTabs [data-user-tab]').forEach(function (b) { b.classList.toggle('is-active', b.getAttribute('data-user-tab') === currentUserTab); });
+  $('#bindingCount').textContent = bindings.length;
+  if (bindingTab) { renderBindings(); return; }
+  var q = userSearch.trim().toLowerCase();
+  var list = adminUsers.filter(function (u) {
+    if (u.role !== currentUserTab) return false;
+    var linked = u.role === 'student' ? parentsForStudent(u.name).join(' ') : childrenForParent(u.name).join(' ');
+    if (!q) return true;
+    return (u.name + ' ' + u.username + ' ' + (u.className || '') + ' ' + linked).toLowerCase().indexOf(q) !== -1;
+  });
+  $('#userTableMeta').textContent = '显示 ' + Math.min(list.length, 10) + ' / ' + (currentUserTab === 'student' ? '426' : '318') + ' 个账号';
+  if (!list.length) {
+    body.innerHTML = '<tr><td colspan="7" style="padding:40px;text-align:center;color:var(--muted);font-size:10px">没有匹配的账号。试试姓名、登录账号或班级。</td></tr>';
+    var emptyCards = $('#userCards');
+    if (emptyCards) emptyCards.innerHTML = '<div style="padding:24px;text-align:center;color:var(--muted);font-size:10px">没有匹配的账号。</div>';
+    return;
+  }
+  body.innerHTML = list.slice(0, 10).map(function (u) {
+    var linked = u.role === 'student' ? parentsForStudent(u.name).join('、') : childrenForParent(u.name).join('、');
+    var meta = u.role === 'student' ? u.className : (linked || '待绑定');
+    var archive = u.role === 'student' ? '<button class="mini-action" type="button" data-action="' + (u.status === '已归档' ? 'unarchive-user' : 'archive-user') + '" data-id="' + u.id + '">' + (u.status === '已归档' ? '恢复' : '归档') + '</button>' : '';
+    var stop = '<button class="mini-action" type="button" data-action="toggle-user" data-id="' + u.id + '"' + (u.status === '已归档' ? ' disabled' : '') + '>' + (u.status === '已停用' ? '恢复' : '停用') + '</button>';
+    return '<tr><td><span class="student-cell"><span class="avatar avatar-' + u.color + '">' + esc(u.initial) + '</span><span><strong>' + esc(u.name) + '</strong><small>' + (u.role === 'student' ? '学生' : '家长') + '</small></span></span></td><td>' + (u.role === 'student' ? '学生' : '家长') + '</td><td>' + esc(u.username) + '</td><td>' + esc(meta) + '</td><td>' + esc(u.last) + '</td><td><span class="status-tag ' + statusClass(u.status) + '">' + esc(u.status) + '</span></td><td><div class="table-actions"><button class="mini-action" type="button" data-action="reset-password" data-name="' + esc(u.name) + '">重置</button>' + (u.role === 'student' ? '<button class="mini-action" type="button" data-action="bind-parent" data-name="' + esc(u.name) + '">绑定</button>' : '<button class="mini-action" type="button" data-action="new-binding">绑定</button>') + archive + stop + '</div></td></tr>';
+  }).join('');
+  var cards = $('#userCards');
+  if (cards) {
+    cards.innerHTML = list.slice(0, 10).map(function (u) {
+      var linked = u.role === 'student' ? parentsForStudent(u.name).join('、') : childrenForParent(u.name).join('、');
+      return '<div class="user-card"><span class="avatar avatar-' + u.color + '">' + esc(u.initial) + '</span><div><strong>' + esc(u.name) + ' · ' + (u.role === 'student' ? '学生' : '家长') + '</strong><small>' + esc(u.username) + ' · ' + esc(u.role === 'student' ? u.className : (linked || '待绑定')) + '</small><small>' + esc(u.last) + '</small></div><span class="status-tag ' + statusClass(u.status) + '">' + esc(u.status) + '</span><div class="user-card-actions">' + (u.role === 'student' ? '<button class="mini-action" type="button" data-action="bind-parent" data-name="' + esc(u.name) + '">绑定</button><button class="mini-action" type="button" data-action="' + (u.status === '已归档' ? 'unarchive-user' : 'archive-user') + '" data-id="' + u.id + '">' + (u.status === '已归档' ? '恢复' : '归档') + '</button>' : '<button class="mini-action" type="button" data-action="new-binding">绑定</button>') + '<button class="mini-action" type="button" data-action="reset-password" data-name="' + esc(u.name) + '">重置</button></div></div>';
+    }).join('');
+  }
+}
+
+function renderBindings() {
+  var body = $('#bindingTableBody'); if (!body) return;
+  if (!bindings.length) { body.innerHTML = '<tr><td colspan="5" style="padding:40px;text-align:center;color:var(--muted);font-size:10px">还没有绑定关系。点右上角“新增绑定”。</td></tr>'; $('#bindingMeta').textContent = '共 0 条绑定'; return; }
+  body.innerHTML = bindings.map(function (b) {
+    return '<tr><td><span class="teacher-name"><span class="avatar avatar-teal">' + esc(b.parent.charAt(0)) + '</span><span><strong>' + esc(b.parent) + '</strong><small>家长账号</small></span></span></td><td>' + esc(b.student) + '</td><td>' + esc(b.relation) + '</td><td>' + esc(b.date) + '</td><td><button class="mini-action" type="button" data-action="unbind" data-id="' + b.id + '">解除绑定</button></td></tr>';
+  }).join('');
+  $('#bindingMeta').textContent = '共 ' + bindings.length + ' 条绑定';
+}
+
+function renderAdminClasses() {
+  var el = $('#adminClassGrid'); if (!el) return;
+  el.innerHTML = adminClasses.map(function (c) {
+    return '<div class="admin-class-card"><div class="class-card-head"><div><h3>' + esc(c.name) + '</h3><small>' + esc(c.grade) + ' · 历史</small></div><span class="status-tag steady">正常</span></div><div class="class-card-stats"><div><strong>' + c.students + '</strong><span>学生</span></div><div><strong>' + c.avg + '%</strong><span>平均掌握</span></div><div><strong>' + c.active + '</strong><span>本周活跃</span></div></div><button class="mini-action" style="margin-top:12px" type="button" data-route="admin-users">查看学生</button></div>';
+  }).join('');
+}
+
+function openNewUser(role) {
+  openModal('<h2 id="modalTitle">新建账号</h2><p>账号由管理员创建。登录账号可以填手机号、用户名或姓名，提交时自动查重。</p>' +
+    '<div class="field"><label for="newUserRole">账号角色</label><select id="newUserRole" class="modal-focus"><option value="student"' + (role === 'student' ? ' selected' : '') + '>学生</option><option value="parent"' + (role === 'parent' ? ' selected' : '') + '>家长</option></select></div>' +
+    '<div class="field"><label for="newUserName">姓名</label><input id="newUserName" placeholder="例如：林见夏"></div>' +
+    '<div class="field"><label for="newUserUsername">登录账号</label><input id="newUserUsername" placeholder="手机号 / 用户名 / 姓名均可"><small>登录时使用；全平台唯一。</small></div>' +
+    '<div class="field"><label for="newUserPassword">初始密码</label><input id="newUserPassword" type="password" placeholder="至少 8 位"></div>' +
+    '<div class="field"><label for="newUserClass">班级 / 孩子</label><input id="newUserClass" placeholder="学生填班级，家长可留空稍后绑定"></div>' +
+    '<p class="form-error" id="newUserError" hidden></p>' +
+    '<div class="modal-actions"><button class="btn btn-soft" type="button" data-action="close-modal">取消</button><button class="btn btn-primary" type="button" data-action="save-user">创建账号</button></div>');
+}
+
+function saveUser() {
+  var role = $('#newUserRole').value;
+  var name = $('#newUserName').value.trim();
+  var login = $('#newUserUsername').value.trim();
+  var password = $('#newUserPassword').value;
+  var cls = $('#newUserClass').value.trim() || (role === 'student' ? '未分班' : '待绑定');
+  var err = $('#newUserError');
+  function fail(msg) { if (err) { err.textContent = msg; err.hidden = false; } }
+  if (!name) { fail('请填写姓名'); return; }
+  if (!login) { fail('请填写登录账号：手机号、用户名或姓名均可'); return; }
+  var isPhone = /^1[3-9]\d{9}$/.test(login);
+  if (adminUsers.some(function (u) { return u.username.toLowerCase() === login.toLowerCase() || (!isPhone && u.name.toLowerCase() === login.toLowerCase()); })) { fail('登录账号「' + login + '」已被使用' + (isPhone ? '' : '（与现有账号或姓名冲突）') + '，请换一个'); return; }
+  if (password.length < 8) { fail('初始密码至少 8 位'); return; }
+  adminUsers.unshift({ id: 'u' + Date.now(), name: name, role: role, username: login, className: cls, last: '从未登录', status: '待激活', initial: name.charAt(0), color: role === 'student' ? 'coral' : 'teal' });
+  closeModal();
+  currentUserTab = role;
+  renderAdminUsers();
+  renderAdminOverview();
+  toast((role === 'student' ? '学生账号' : '家长账号') + '「' + name + '」已创建，登录账号：' + login);
+}
+
+function openBindParent(studentName) {
+  var parents = adminUsers.filter(function (u) { return u.role === 'parent'; });
+  var students = adminUsers.filter(function (u) { return u.role === 'student' && u.status !== '已归档'; });
+  openModal('<h2 id="modalTitle">新增家长绑定</h2><p>一个家长可以绑定多个孩子；一个孩子也可以绑定父母双方。</p>' +
+    (studentName ? '<div class="field"><label>孩子</label><input value="' + esc(studentName) + '" disabled></div>' : '<div class="field"><label for="bindStudentSelect">孩子</label><select id="bindStudentSelect" class="modal-focus">' + students.map(function (s) { return '<option value="' + esc(s.name) + '">' + esc(s.name) + ' · ' + esc(s.className) + '</option>'; }).join('') + '</select></div>') +
+    '<div class="field"><label for="bindParentSelect">家长账号</label><select id="bindParentSelect"' + (studentName ? ' class="modal-focus"' : '') + '>' + parents.map(function (p) { return '<option value="' + esc(p.name) + '">' + esc(p.name) + ' · ' + esc(p.username) + '</option>'; }).join('') + '</select></div>' +
+    '<div class="field"><label for="bindRelation">关系</label><select id="bindRelation"><option>母亲</option><option>父亲</option><option>其他监护人</option></select></div>' +
+    '<p class="form-error" id="bindError" hidden></p>' +
+    '<div class="modal-actions"><button class="btn btn-soft" type="button" data-action="close-modal">取消</button><button class="btn btn-primary" type="button" data-action="submit-bind" data-student="' + esc(studentName || '') + '">确认绑定</button></div>');
+}
+
+function submitBind(studentName) {
+  var parentName = $('#bindParentSelect').value;
+  var student = studentName || ($('#bindStudentSelect') ? $('#bindStudentSelect').value : '');
+  var relation = $('#bindRelation') ? $('#bindRelation').value : '其他监护人';
+  if (!student) { toast('请选择孩子'); return; }
+  if (bindings.some(function (b) { return b.parent === parentName && b.student === student; })) {
+    var err = $('#bindError'); if (err) { err.textContent = '这条绑定关系已经存在'; err.hidden = false; }
+    return;
+  }
+  bindings.push({ id: 'b' + Date.now(), parent: parentName, student: student, relation: relation, date: '2026/12/03' });
+  closeModal();
+  renderAdminUsers();
+  renderAdminOverview();
+  toast('已绑定：' + parentName + ' ↔ ' + student + '（' + relation + '）');
+}
+
+function unbind(id) {
+  bindings = bindings.filter(function (b) { return b.id !== id; });
+  renderAdminUsers();
+  renderAdminOverview();
+  toast('已解除绑定');
+}
+
+function resetPassword(name) {
+  openModal('<h2 id="modalTitle">重置密码</h2><p>将为「' + esc(name) + '」生成一条临时密码，发送到绑定手机号。</p><div class="modal-actions"><button class="btn btn-soft" type="button" data-action="close-modal">取消</button><button class="btn btn-primary" type="button" data-action="toast" data-message="临时密码已发送">确认重置</button></div>');
+}
+
+function toggleUser(id) {
+  var u = adminUsers.filter(function (x) { return x.id === id; })[0]; if (!u) return;
+  if (u.status === '已归档') { toast('已归档账号不能停用，请先恢复'); return; }
+  u.status = u.status === '已停用' ? '正常' : '已停用';
+  renderAdminUsers();
+  renderAdminOverview();
+  toast(u.name + ' 已' + (u.status === '已停用' ? '停用' : '恢复'));
+}
+
+function archiveUser(id) {
+  var u = adminUsers.filter(function (x) { return x.id === id; })[0]; if (!u) return;
+  openModal('<h2 id="modalTitle">归档学生账号</h2><p>「' + esc(u.name) + '」将变为归档状态。归档后不能登录，历史学习记录保留，管理员可在用户管理中恢复。</p><div class="modal-actions"><button class="btn btn-soft" type="button" data-action="close-modal">取消</button><button class="btn btn-primary" type="button" data-action="confirm-archive" data-id="' + u.id + '">确认归档</button></div>');
+}
+function confirmArchive(id) {
+  var u = adminUsers.filter(function (x) { return x.id === id; })[0];
+  if (u) { u.status = '已归档'; closeModal(); renderAdminUsers(); renderAdminOverview(); toast(u.name + ' 已归档，历史学习记录保留'); }
+}
+function unarchiveUser(id) {
+  var u = adminUsers.filter(function (x) { return x.id === id; })[0];
+  if (u) { u.status = '正常'; renderAdminUsers(); renderAdminOverview(); toast(u.name + ' 已恢复为正常账号'); }
+}
+
+/* ============================================================
+   PARENT ASSIGN
+   ============================================================ */
+
+function openParentAssign() {
+  openModal('<h2 id="modalTitle">安排一次练习</h2><p>只安排“练什么”和“什么时候”，不替孩子答题。</p>' +
+    '<div class="field"><label for="assignScope">练什么</label><select id="assignScope" class="modal-focus"><option>城市与商业</option><option>坊市制</option><option>史料证据</option><option>宋代生活</option></select></div>' +
+    '<div class="field"><label for="assignCount">题量</label><select id="assignCount"><option>6 题</option><option>8 题</option><option>10 题</option></select></div>' +
+    '<div class="field"><label for="assignDue">截止时间</label><input id="assignDue" value="周五 20:00"></div>' +
+    '<div class="modal-actions"><button class="btn btn-soft" type="button" data-action="close-modal">取消</button><button class="btn btn-primary" type="button" data-action="submit-assign">安排练习</button></div>');
+}
+
+function submitAssign() {
+  var scope = $('#assignScope').value;
+  var count = $('#assignCount').value;
+  var due = $('#assignDue').value;
+  var child = currentParentChild();
+  parentTasks.unshift({ id: 'p' + Date.now(), child: child.name, title: scope + ' · 针对性练习', note: '你安排 · ' + due + ' 截止 · ' + count, status: '未开始', progress: 0, action: '查看' });
+  closeModal();
+  renderParentTasks();
+  toast('已为' + child.name + '安排：' + scope + ' · ' + count);
+}
+
+/* ============================================================
+   SEARCH
+   ============================================================ */
+
+function openSearch() {
+  openModal('<h2 id="modalTitle">搜索</h2><p>' + (currentRole === 'admin' ? '学生、家长、班级' : '题目、知识点') + '，一个入口。</p><input class="search-modal-input modal-focus" id="searchInput" placeholder="' + (currentRole === 'admin' ? '输入姓名、用户名、班级' : '输入知识点或题干') + '"><div class="search-hints"><button type="button" data-action="search-pick" data-value="城市与商业">城市与商业</button><button type="button" data-action="search-pick" data-value="坊市制">坊市制</button><button type="button" data-action="search-pick" data-value="林见夏">林见夏</button></div><div class="modal-actions"><button class="btn btn-soft" type="button" data-action="close-modal">取消</button><button class="btn btn-primary" type="button" data-action="run-search">搜索</button></div>');
+}
+
+function runSearch() {
+  var input = $('#searchInput'); var q = input ? input.value.trim() : '';
+  closeModal();
+  if (!q) { toast('输入关键词再搜索'); return; }
+  if (currentRole === 'admin') { userSearch = q; navigate('admin-users'); renderAdminUsers(); toast('已筛选用户：' + q); }
+  else if (currentRole === 'student') { toast('找到 3 道与「' + q + '」相关的题'); }
+  else { toast('已找到「' + q + '」相关记录'); }
+}
+
+/* ============================================================
+   EVENTS
+   ============================================================ */
+
+function roleForRoute(route) {
+  if (route.indexOf('parent-') === 0) return 'parent';
+  if (route.indexOf('admin-') === 0) return 'admin';
+  return 'student';
+}
+
+document.addEventListener('click', function (e) {
+  var t = e.target;
+  var roleBtn = t.closest ? t.closest('#roleSwitch') : null;
+  if (roleBtn) {
+    if ($('#roleMenu').hidden) openRoleMenu(); else closeRoleMenu();
+    return;
+  }
+  var rolePick = t.closest ? t.closest('[data-role]') : null;
+  if (rolePick) { switchRole(rolePick.getAttribute('data-role')); return; }
+  if (!t.closest || !t.closest('.role-wrap')) closeRoleMenu();
+
+  var routeEl = t.closest ? t.closest('[data-route]') : null;
+  if (routeEl) { closeDrawer(); closeModal(); navigate(routeEl.getAttribute('data-route')); return; }
+
+  var periodEl = t.closest ? t.closest('[data-period]') : null;
+  if (periodEl) { selectPeriod(periodEl.getAttribute('data-period')); return; }
+  var nodeEl = t.closest ? t.closest('[data-node]') : null;
+  if (nodeEl) { selectNode(nodeEl.getAttribute('data-node')); return; }
+  var optEl = t.closest ? t.closest('[data-option]') : null;
+  if (optEl) { selectOption(optEl.getAttribute('data-option')); return; }
+  var confEl = t.closest ? t.closest('[data-confidence]') : null;
+  if (confEl) { $$('.seg-btn').forEach(function (b) { b.classList.remove('is-active'); }); confEl.classList.add('is-active'); return; }
+  var causeEl = t.closest ? t.closest('[data-cause]') : null;
+  if (causeEl) { practice.cause = causeEl.getAttribute('data-cause'); renderQuestion(); toast('已记录错因：' + practice.cause); return; }
+  var reviewFilterEl = t.closest ? t.closest('[data-review-filter]') : null;
+  if (reviewFilterEl) { reviewFilter = reviewFilterEl.getAttribute('data-review-filter'); renderReview(); return; }
+  var userTab = t.closest ? t.closest('[data-user-tab]') : null;
+  if (userTab) { currentUserTab = userTab.getAttribute('data-user-tab'); renderAdminUsers(); return; }
+  var childEl = t.closest ? t.closest('[data-child]') : null;
+  if (childEl) { selectParentChild(childEl.getAttribute('data-child')); return; }
+
+  var actionEl = t.closest ? t.closest('[data-action]') : null;
+  if (!actionEl) {
+    if (t === $('#overlay')) closeDrawer();
+    if (t === $('#modalOverlay')) closeModal();
+    return;
+  }
+  var action = actionEl.getAttribute('data-action');
+
+  if (action === 'close-drawer') { closeDrawer(); return; }
+  if (action === 'close-modal') { closeModal(); return; }
+  if (action === 'toast') { toast(actionEl.getAttribute('data-message') || '已完成'); return; }
+  if (action === 'search') { openSearch(); return; }
+  if (action === 'run-search') { runSearch(); return; }
+  if (action === 'search-pick') { var si = $('#searchInput'); if (si) si.value = actionEl.getAttribute('data-value'); runSearch(); return; }
+  if (action === 'tip-action') {
+    if (currentRole === 'student') navigate('student-report');
+    else if (currentRole === 'parent') navigate('parent-report');
+    else navigate('admin-users');
+    return;
+  }
+  if (action === 'start-practice') {
+    var opts = {};
+    if (currentRoute === 'student-today' && studyState.completed < 5) { opts.startIndex = studyState.completed; opts.seedCorrect = studyState.correct; }
+    startPractice(null, 'practice', opts);
+    navigate('student-practice');
+    return;
+  }
+  if (action === 'quick-quiz') { startPractice([0, 1, 2, 3, 4], 'quiz', { startIndex: 0 }); navigate('student-practice'); return; }
+  if (action === 'submit-answer') { submitAnswer(); return; }
+  if (action === 'next-question') { nextQuestion(); return; }
+  if (action === 'start-review') { startReview(); return; }
+  if (action === 'retry-review') {
+    var rid = actionEl.getAttribute('data-id');
+    var item = reviewItems.filter(function (x) { return x.id === rid; })[0];
+    if (item) { startPractice([item.qIndex], 'review'); navigate('student-practice'); }
+    return;
+  }
+  if (action === 'master-review') { markReview(actionEl.getAttribute('data-id')); return; }
+  if (action === 'restore-review') { restoreReview(actionEl.getAttribute('data-id')); return; }
+  if (action === 'practice-period') { startPractice([0], 'practice'); navigate('student-practice'); return; }
+  if (action === 'practice-node') { var qi = parseInt(actionEl.getAttribute('data-qindex'), 10); startPractice([isNaN(qi) ? 0 : qi], 'practice'); navigate('student-practice'); return; }
+  if (action === 'parent-assign') { openParentAssign(); return; }
+  if (action === 'submit-assign') { submitAssign(); return; }
+  if (action === 'new-user') { openNewUser('student'); return; }
+  if (action === 'save-user') { saveUser(); return; }
+  if (action === 'bind-parent') { openBindParent(actionEl.getAttribute('data-name')); return; }
+  if (action === 'new-binding') { openBindParent(''); return; }
+  if (action === 'submit-bind') { submitBind(actionEl.getAttribute('data-student')); return; }
+  if (action === 'unbind') { unbind(actionEl.getAttribute('data-id')); return; }
+  if (action === 'reset-password') { resetPassword(actionEl.getAttribute('data-name')); return; }
+  if (action === 'toggle-user') { toggleUser(actionEl.getAttribute('data-id')); return; }
+  if (action === 'archive-user') { archiveUser(actionEl.getAttribute('data-id')); return; }
+  if (action === 'confirm-archive') { confirmArchive(actionEl.getAttribute('data-id')); return; }
+  if (action === 'unarchive-user') { unarchiveUser(actionEl.getAttribute('data-id')); return; }
+});
+
+document.addEventListener('input', function (e) {
+  if (e.target.id === 'userSearch') { userSearch = e.target.value; renderAdminUsers(); }
+});
+
+document.addEventListener('keydown', function (e) {
+  var overlay = $('#overlay'), modal = $('#modalOverlay'), roleMenu = $('#roleMenu');
+  if (e.key === 'Escape') {
+    if (overlay && !overlay.hidden) { closeDrawer(); return; }
+    if (modal && !modal.hidden) { closeModal(); return; }
+    if (roleMenu && !roleMenu.hidden) { closeRoleMenu(); return; }
+  }
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+    e.preventDefault();
+    if (modal && !modal.hidden) closeModal();
+    openSearch();
+    return;
+  }
+  if (currentRoute === 'student-practice' && practice.active && !practice.done) {
+    var tag = (document.activeElement && document.activeElement.tagName) || '';
+    var typing = /^(INPUT|TEXTAREA|SELECT)$/.test(tag);
+    if (!typing && (!overlay || overlay.hidden) && (!modal || modal.hidden)) {
+      if (/^[a-dA-D]$/.test(e.key)) { e.preventDefault(); selectOption(e.key.toUpperCase()); return; }
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        if (!practice.submitted && practice.selected) submitAnswer();
+        else if (practice.submitted) nextQuestion();
+        return;
+      }
+    }
+  }
+  if (e.key === 'Tab') {
+    var root = (overlay && !overlay.hidden) ? overlay : ((modal && !modal.hidden) ? modal : null);
+    if (!root) return;
+    var focusables = $$('button, input, textarea, select, [tabindex]:not([tabindex="-1"])', root).filter(function (el) { return el.offsetParent !== null && !el.disabled; });
+    if (!focusables.length) return;
+    var first = focusables[0], last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+});
+
+window.addEventListener('hashchange', function () { showRoute(routeName()); });
+
+document.addEventListener('DOMContentLoaded', function () {
+  var route = routeName();
+  currentRole = roleForRoute(route);
+  renderShell();
+  renderStudentToday();
+  renderReview();
+  renderAtlas();
+  renderParentTasks();
+  renderAdminOverview();
+  renderAdminUsers();
+  renderAdminClasses();
+  if (!location.hash) location.hash = roles[currentRole].defaultRoute;
+  showRoute(route);
+});
+
+
+
+
+</script>
+</body>
+</html>

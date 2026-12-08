@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F6F3EE">
+  <meta name="description" content="课脉：学生、家长、管理员三种视角的历史学习平台。">
+  <title>课脉 KEMAI · 让每一次学习，都有迹可循</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23F26B4D'/%3E%3Cpath d='M14 36h8l5-13 7 24 5-11h11' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0M16 5.5a3 3 0 0 1 0 5.8M17 20a5.4 5.4 0 0 0-1.5-3.7"/></symbol>
+    <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4.5V3h6v1.5M9 10h6M9 14h6M9 18h4"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></symbol>
+    <symbol id="i-team" viewBox="0 0 24 24"><circle cx="8" cy="8" r="2.8"/><circle cx="16" cy="8" r="2.8"/><path d="M3 19a5 5 0 0 1 10 0M11 19a5 5 0 0 1 10 0"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M4 10h16"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 1.6 5.4L19 10l-5.4 1.6L12 17l-1.6-5.4L5 10l5.4-1.6z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16M8 8h8M8 12h6"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M6 21V4"/><path d="M6 5h11l-2 3.5L17 12H6"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V5M4 20h16"/><path d="m7 15 4-4 3 2 5-6"/></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1l2-1.5-2-3.4-2.3 1a7 7 0 0 0-1.7-1L14.5 3h-5l-.4 2.5a7 7 0 0 0-1.7 1l-2.3-1-2 3.4L5 11a7 7 0 0 0 0 2l-2 1.5 2 3.4 2.3-1a7 7 0 0 0 1.7 1l.4 2.5h5l.4-2.5a7 7 0 0 0 1.7-1l2.3 1 2-3.4-2-1.5a7 7 0 0 0 .1-1z"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.5 9a2.7 2.7 0 1 1 3.5 2.6c-.8.3-1 .9-1 1.7M12 17h.01"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M4 20h16"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-clock2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></symbol>
+  </svg>
+
+  <div class="app">
+    <aside class="sidebar">
+      <a class="brand" href="#student-today" id="brandLink" aria-label="课脉首页">
+        <span class="brand-mark"><svg viewBox="0 0 32 32"><path d="M4 18h6l3-9 5 16 3-8h7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="brand-copy"><strong>课脉</strong><small>KEMAI</small></span>
+      </a>
+
+      <div class="org-switch" id="contextCard">
+        <span class="org-avatar" id="contextAvatar">林</span>
+        <span><strong id="contextTitle">我的学习</strong><small id="contextSub">七年级（1）班</small></span>
+        <svg class="icon"><use href="#i-chevron"/></svg>
+      </div>
+
+      <nav class="side-nav" id="sideNav" aria-label="主导航"></nav>
+
+      <div class="side-bottom">
+        <div class="side-tip" id="sideTip">
+          <span class="tip-icon"><svg class="icon"><use href="#i-spark"/></svg></span>
+          <strong id="tipTitle">本周目标</strong>
+          <p id="tipText">再完成 2 次练习，就能点亮「宋代城市」。</p>
+          <button type="button" id="tipAction" data-action="tip-action">查看目标</button>
+        </div>
+        <button class="nav-item muted" type="button" data-action="toast" data-message="帮助中心正在路上"><svg class="icon"><use href="#i-help"/></svg><span>帮助</span></button>
+        <div class="side-user" id="sideUser">
+          <span class="avatar avatar-coral" id="sideAvatar">林</span>
+          <span><strong id="sideName">林见夏</strong><small id="sideRole">学生 · 七年级</small></span>
+          <button type="button" aria-label="更多账户操作" data-action="toast" data-message="账户菜单"><svg class="icon"><use href="#i-more"/></svg></button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-shell">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-brand" type="button" data-route="student-today" aria-label="课脉首页">
+            <span class="brand-mark small"><svg viewBox="0 0 32 32"><path d="M4 18h6l3-9 5 16 3-8h7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <strong>课脉</strong>
+          </button>
+          <h1 id="pageTitle">今日</h1>
+          <span class="topbar-date" id="topDate">周三 · 12 月 3 日</span>
+        </div>
+        <div class="topbar-right">
+          <button class="search-trigger" type="button" data-action="search"><svg class="icon"><use href="#i-search"/></svg><span id="searchLabel">搜索题目、知识点</span><kbd>⌘ K</kbd></button>
+          <button class="icon-button" type="button" aria-label="通知" data-action="toast" data-message="3 条新通知：作业提醒、家长周报、错题到期"><svg class="icon"><use href="#i-bell"/></svg><i class="notify-dot"></i></button>
+          <div class="role-wrap">
+            <button class="role-switch" type="button" id="roleSwitch" aria-expanded="false" aria-controls="roleMenu">
+              <span class="avatar avatar-coral" id="roleAvatar">林</span>
+              <span><strong id="roleLabel">学生</strong><small id="roleName">林见夏</small></span>
+              <svg class="icon"><use href="#i-chevron"/></svg>
+            </button>
+            <div class="role-menu" id="roleMenu" hidden>
+              <div class="role-menu-head">切换演示身份</div>
+              <button type="button" data-role="student"><span class="avatar avatar-coral">林</span><span><strong>学生 · 林见夏</strong><small>今日任务、练习、错题、报告</small></span></button>
+              <button type="button" data-role="parent"><span class="avatar avatar-teal">林</span><span><strong>家长 · 林妈妈</strong><small>孩子进度、周报、安排练习</small></span></button>
+              <button type="button" data-role="admin"><span class="avatar avatar-lilac">周</span><span><strong>管理员 · 周主任</strong><small>用户管理、班级、题库</small></span></button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main id="main">
+        <!-- ================= STUDENT TODAY ================= -->
+        <section class="screen is-visible" data-screen="student-today">
+          <div class="welcome-row">
+            <div class="welcome-copy">
+              <div class="date-badge"><i></i> 第 14 教学周 · 历史</div>
+              <h2>早上好，林见夏</h2>
+              <p>今天只有一条路线：去北宋汴京，弄懂城市与商业。</p>
+            </div>
+            <div class="welcome-actions">
+              <button class="btn btn-primary" type="button" data-action="start-practice"><svg class="icon"><use href="#i-plus"/></svg><span class="js-start-label">继续今日练习</span></button>
+              <button class="btn btn-soft" type="button" data-route="student-report"><svg class="icon"><use href="#i-chart"/></svg>本周报告</button>
+            </div>
+          </div>
+
+          <div class="dash-top">
+            <section class="class-hero student-hero">
+              <div class="hero-copy">
+                <div class="hero-kicker"><span class="live-dot"></span>今日学习 · 约 10 分钟</div>
+                <h2>去北宋的汴京，<br><span>走一圈。</span></h2>
+                <p>读一张城图，看两段《东京梦华录》，用 5 道题弄懂宋代的城与市。每道题都有史料，不用死记。</p>
+                <div class="hero-meta">
+                  <span><svg class="icon"><use href="#i-book"/></svg>5 道题</span>
+                  <span><svg class="icon"><use href="#i-layers"/></svg>3 个史料</span>
+                  <span><svg class="icon"><use href="#i-clock"/></svg>约 10 分钟</span>
+                </div>
+                <div class="hero-actions">
+                  <button class="btn btn-dark" type="button" data-action="start-practice"><span class="js-start-label">继续今日练习</span><svg class="icon"><use href="#i-arrow"/></svg></button>
+                  <button class="btn btn-ghost-dark" type="button" data-route="student-atlas">先看时间轴</button>
+                </div>
+              </div>
+              <div class="hero-visual">
+                <div class="route-card">
+                  <div class="route-card-head"><span>今日路线</span><span id="todayRouteCount">0 / 3</span></div>
+                  <div class="route-line"></div>
+                  <div class="route-step is-current"><i>01</i><span><strong>虹桥</strong><small>桥市与建造</small></span></div>
+                  <div class="route-step"><i>02</i><span><strong>州桥</strong><small>夜市与商业</small></span></div>
+                  <div class="route-step"><i>03</i><span><strong>瓦子</strong><small>市民生活</small></span></div>
+                </div>
+              </div>
+            </section>
+
+            <aside class="panel streak-panel">
+              <div class="panel-head"><div><h3>本周学习</h3><p>连续 6 天有学习记录</p></div><span class="streak-badge"><svg class="icon"><use href="#i-spark"/></svg>6 天</span></div>
+              <div class="streak-big"><strong>12</strong><span>次作答<br>比上周多 3 次</span></div>
+              <div class="week-dots">
+                <div class="is-on"><i></i><span>五</span></div><div class="is-on"><i></i><span>六</span></div><div class="is-on"><i></i><span>日</span></div><div class="is-on"><i></i><span>一</span></div><div class="is-on"><i></i><span>二</span></div><div class="is-on"><i></i><span>三</span></div><div><i></i><span>四</span></div>
+              </div>
+              <div class="streak-foot"><span>正确率 <strong>67%</strong></span><span>覆盖 8 个考点</span></div>
+            </aside>
+          </div>
+
+          <div class="dash-mid">
+            <section class="panel task-panel">
+              <div class="panel-head"><div><h3>今日任务</h3><p>三项加起来 20 分钟，先做哪一项都可以</p></div><span class="soft-tag">3 项</span></div>
+              <div class="task-list">
+                <div class="task-row">
+                  <span class="task-icon coral"><svg class="icon"><use href="#i-book"/></svg></span>
+                  <div class="task-copy"><strong>历史练习 · 宋代城市与商业</strong><small id="todayTaskMeta">5 道题 · 3 个史料 · 进行中 2/5</small><div class="task-progress"><i id="todayTaskBar" style="width:40%"></i></div></div>
+                  <button class="mini-action primary" id="todayTaskAction" type="button" data-action="start-practice">继续</button>
+                </div>
+                <div class="task-row">
+                  <span class="task-icon teal"><svg class="icon"><use href="#i-flag"/></svg></span>
+                  <div class="task-copy"><strong>错题复习 · 城市与商业</strong><small>4 道待复习 · 预计 8 分钟</small><div class="task-progress"><i style="width:0%;background:var(--teal)"></i></div></div>
+                  <button class="mini-action" type="button" data-route="student-review">开始</button>
+                </div>
+                <div class="task-row">
+                  <span class="task-icon yellow"><svg class="icon"><use href="#i-spark"/></svg></span>
+                  <div class="task-copy"><strong>5 分钟随堂测</strong><small>5 道题 · 老师推送 · 未开始</small><div class="task-progress"><i style="width:0%;background:var(--yellow)"></i></div></div>
+                  <button class="mini-action" type="button" data-action="quick-quiz">开始</button>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel continue-panel" id="continuePanel">
+              <div class="panel-head"><div><h3 id="continueHeading">继续上次</h3><p id="continueMeta">3 天前 · 第 2 / 5 题</p></div><span class="soft-tag" id="continueTag">未完成</span></div>
+              <div class="continue-body">
+                <div class="continue-title" id="continueTitle">你停在「坊市制」的第二道题。</div>
+                <p id="continueCopy">上次读到一半的史料还在。先读完，再决定要不要重来。</p>
+                <div class="task-progress"><i id="continueBar" style="width:38%"></i></div>
+                <button class="text-button" type="button" id="continueButton" data-action="start-practice">继续做题<svg class="icon"><use href="#i-arrow"/></svg></button>
+              </div>
+            </section>
+          </div>
+
+          <div class="dash-bottom">
+            <section class="panel wrong-panel">
+              <div class="panel-head"><div><h3>最近错题</h3><p>不是收藏，是下一次的入口</p></div><button class="text-button" type="button" data-route="student-review">全部错题<svg class="icon"><use href="#i-arrow"/></svg></button></div>
+              <div id="todayWrongList"></div>
+            </section>
+            <section class="panel mini-atlas-panel">
+              <div class="panel-head"><div><h3>你的时间地图</h3><p>把今天学的，放回宋朝</p></div><button class="text-button" type="button" data-route="student-atlas">打开<svg class="icon"><use href="#i-arrow"/></svg></button></div>
+              <div class="mini-timeline">
+                <div><span>先秦</span><i></i></div><div><span>秦汉</span><i></i></div><div><span>魏晋</span><i></i></div><div><span>隋唐</span><i></i></div><div class="is-active"><span>宋</span><i></i></div><div><span>明清</span><i></i></div>
+              </div>
+              <p class="mini-atlas-note">宋这一格正在被点亮。练完这组题，它会从 12% 变成 28%。</p>
+            </section>
+          </div>
+        </section>
+
+        <!-- ================= STUDENT PRACTICE ================= -->
+        <section class="screen" data-screen="student-practice">
+          <div class="practice-top">
+            <button class="back-link" type="button" data-route="student-today"><svg class="icon"><use href="#i-arrow-left"/></svg>返回今日</button>
+            <div class="practice-progress"><span id="practiceCount">第 1 / 5 题</span><div class="progress-track"><span id="practiceFill" style="width:20%"></span></div></div>
+            <div class="practice-timer"><svg class="icon"><use href="#i-clock"/></svg><span id="practiceTimer">00:00</span></div>
+          </div>
+          <div class="practice-layout" id="practiceQuestionWrap">
+            <article class="practice-card" id="practiceCard"></article>
+            <aside class="hint-card" id="hintCard"></aside>
+          </div>
+          <div class="practice-summary" id="practiceSummary" hidden></div>
+        </section>
+
+        <!-- ================= STUDENT REVIEW ================= -->
+        <section class="screen" data-screen="student-review">
+          <div class="page-head">
+            <div><div class="date-badge"><i></i> 错题本</div><h2>错题不是收藏，是下一次的入口</h2><p>先看“我当时为什么错”，再决定重练还是已掌握。</p></div>
+            <button class="btn btn-primary" type="button" data-action="start-review">开始 4 题复习<svg class="icon"><use href="#i-arrow"/></svg></button>
+          </div>
+          <div class="review-layout">
+            <section class="panel review-main">
+              <div class="filter-bar">
+                <button class="chip is-active" type="button" data-review-filter="todo">待复习 <span id="reviewTodoCount">4</span></button>
+                <button class="chip" type="button" data-review-filter="mastered">已掌握 <span id="reviewMasteredCount">1</span></button>
+                <button class="chip" type="button" data-review-filter="all">全部</button>
+                <span class="filter-hint">按最近错过排序</span>
+              </div>
+              <div id="reviewList"></div>
+            </section>
+            <aside class="review-side">
+              <section class="panel review-rhythm">
+                <div class="panel-head"><div><h3>复习节奏</h3><p>未来 7 天</p></div></div>
+                <div class="rhythm-chart"><div style="--h:44%"><i></i><span>今天</span><b>4</b></div><div style="--h:70%"><i></i><span>明天</span><b>7</b></div><div style="--h:36%"><i></i><span>周五</span><b>3</b></div><div style="--h:58%"><i></i><span>周六</span><b>6</b></div><div style="--h:24%"><i></i><span>周日</span><b>2</b></div></div>
+                <p class="rhythm-note">连续答对 2 次，才会进入“已掌握”。错题不会消失，只会换个时间回来。</p>
+              </section>
+              <section class="panel review-quote"><svg class="icon"><use href="#i-message"/></svg><p>「你不是不会，你只是还没把材料读完。」</p></section>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ================= STUDENT ATLAS ================= -->
+        <section class="screen" data-screen="student-atlas">
+          <div class="page-head">
+            <div><div class="date-badge"><i></i> 时空图谱</div><h2>历史不是一条线，是一张可以走的地图</h2><p>中国和世界放在同一时间轴上；点一个时期，看看它和题目的关系。</p></div>
+            <button class="btn btn-soft" type="button" data-action="toast" data-message="已收藏「北宋 · 城市与商业」">收藏这个坐标</button>
+          </div>
+          <div class="student-timeline" id="studentTimeline"></div>
+          <div class="student-atlas-grid">
+            <section class="panel period-detail" id="studentPeriodDetail"></section>
+            <section class="panel student-map-panel">
+              <div class="panel-head"><div><h3 id="studentMapTitle">北宋 · 城市与港口</h3><p>点一个城市，看它对应的史料和题</p></div><span class="soft-tag">示意地图</span></div>
+              <div class="student-map">
+                <svg viewBox="0 0 720 380" aria-label="中国历史城市与交通示意地图" role="img">
+                  <rect width="720" height="380" fill="#edf6f2"/>
+                  <path d="M75 20C110 80 86 130 120 180s30 82 80 110 60 46 92 70H720V0H130Z" fill="#dff0e9" stroke="#a9cec1" stroke-width="2"/>
+                  <g fill="none" stroke="#b7d9ce" stroke-width="1" stroke-dasharray="4 6"><path d="M40 100C170 88 260 110 360 96S560 72 700 92"/><path d="M40 230C170 210 260 238 380 224S580 198 700 216"/></g>
+                  <g fill="none" stroke="#8cc4b6" stroke-width="8" stroke-linecap="round"><path d="M120 150C260 132 350 158 470 148S600 132 700 146"/><path d="M180 270C300 255 380 278 500 266S620 248 710 258"/></g>
+                  <g fill="none" stroke="#d8b26a" stroke-width="2" stroke-dasharray="5 6"><path d="M280 168C360 195 430 225 500 260S570 305 610 335"/><path d="M480 150C530 190 555 234 575 278S600 320 630 350"/></g>
+                  <text x="560" y="350" fill="#7c9e92" font-size="11" font-family="Microsoft YaHei, sans-serif" letter-spacing="3">南海</text>
+                  <text x="196" y="52" fill="#7c9e92" font-size="11" font-family="Microsoft YaHei, sans-serif" letter-spacing="3">草原</text>
+                  <text x="20" y="365" fill="#9db9ae" font-size="9" font-family="Microsoft YaHei, sans-serif">示意地图 · 非精确比例</text>
+                </svg>
+                <div class="student-map-nodes" id="studentMapNodes"></div>
+              </div>
+              <div class="student-node-note" id="studentNodeNote">点一个城市，看看它和题目的关系。</div>
+            </section>
+          </div>
+        </section>
+
+        <!-- ================= STUDENT REPORT ================= -->
+        <section class="screen" data-screen="student-report">
+          <div class="page-head">
+            <div><div class="date-badge"><i></i> 学情报告 · 11.27–12.03</div><h2>这周，你开始读懂城市的语言</h2><p>不是“做了多少题”，而是“你现在能说清楚什么”。</p></div>
+            <div class="report-actions"><div class="segmented"><button class="is-active" type="button">近 7 天</button><button type="button">近 30 天</button><button type="button">近 90 天</button></div><button class="icon-button" type="button" aria-label="分享报告" data-action="toast" data-message="已复制报告摘要"><svg class="icon"><use href="#i-message"/></svg></button></div>
+          </div>
+          <section class="diagnosis-panel">
+            <div>
+              <span class="insight-mark">本周诊断</span>
+              <h3>你能从材料里找到“现象”，<br>但还不太能解释“为什么”。</h3>
+              <p>「城市与商业」从 40% 到 75%，这是真进步。但一到“坊市制为什么会被打破”，你容易把原因和表现混在一起。</p>
+            </div>
+            <div class="diagnosis-score"><span>本周正确率</span><strong>67%</strong><small>8 / 12 次已评分</small></div>
+          </section>
+          <div class="student-report-grid">
+            <section class="panel report-actions-panel">
+              <div class="panel-head"><div><h3>下一步，不用刷更多</h3><p>3 个动作，约 14 分钟</p></div></div>
+              <button class="action-row" type="button" data-action="start-practice"><span>01</span><div><strong>做 3 道「坊市制」辨析题</strong><small>把原因 / 表现分开说清楚</small></div><svg class="icon"><use href="#i-arrow"/></svg></button>
+              <button class="action-row" type="button" data-route="student-atlas"><span>02</span><div><strong>看 2 分钟时间轴：唐 vs 宋</strong><small>同一座城，空间发生了什么变化</small></div><svg class="icon"><use href="#i-arrow"/></svg></button>
+              <button class="action-row" type="button" data-route="student-review"><span>03</span><div><strong>周五前复习 4 道错题</strong><small>其中 2 道已经错过两次</small></div><svg class="icon"><use href="#i-arrow"/></svg></button>
+            </section>
+            <section class="panel report-chart-panel">
+              <div class="panel-head"><div><h3>学习河流</h3><p>按日 · 作答次数</p></div><span class="trend-up">+6%</span></div>
+              <div class="student-bars"><div style="--h:30%"><i></i><span>五</span></div><div style="--h:55%"><i></i><span>六</span></div><div style="--h:20%"><i></i><span>日</span></div><div style="--h:78%"><i></i><span>一</span></div><div style="--h:44%"><i></i><span>二</span></div><div style="--h:90%"><i></i><span>三</span></div><div style="--h:0%"><i></i><span>四</span></div></div>
+              <div class="report-ledger"><div><span>练习</span><strong>8 次</strong></div><div><span>考试</span><strong>4 次</strong></div><div><span>新题首答</span><strong>5 / 7</strong></div></div>
+            </section>
+          </div>
+          <section class="panel knowledge-bars-panel">
+            <div class="panel-head"><div><h3>知识点掌握</h3><p>按最近 7 天评分</p></div><button class="text-button" type="button" data-route="student-review">去复习<svg class="icon"><use href="#i-arrow"/></svg></button></div>
+            <div class="knowledge-bars"><div><span>城市与商业</span><div><i style="width:75%"></i></div><b>75%</b></div><div><span>史料证据</span><div><i style="width:62%"></i></div><b>62%</b></div><div><span>坊市制</span><div><i style="width:41%;background:var(--coral)"></i></div><b>41%</b></div><div><span>宋代生活</span><div><i style="width:80%"></i></div><b>80%</b></div></div>
+          </section>
+        </section>
+
+        <!-- ================= PARENT HOME ================= -->
+        <section class="screen" data-screen="parent-home">
+          <div class="welcome-row">
+            <div class="welcome-copy"><div class="date-badge"><i></i> 家长空间 · 已绑定 2 个孩子</div><h2 id="parentWelcomeTitle">林见夏的学习</h2><p>你只需要看 1 分钟：这周怎么样，你能做什么。</p></div>
+            <div class="welcome-actions"><button class="btn btn-primary" type="button" data-action="parent-assign"><svg class="icon"><use href="#i-plus"/></svg>安排练习</button><button class="btn btn-soft" type="button" data-route="parent-report"><svg class="icon"><use href="#i-chart"/></svg>完整周报</button></div>
+          </div>
+          <div class="parent-child-switch" id="parentChildSwitch"></div>
+          <div class="parent-hero">
+            <div class="parent-child"><span class="avatar avatar-coral parent-avatar" id="parentChildAvatar">林</span><div><h3 id="parentChildName">林见夏</h3><p id="parentChildMeta">七年级（1）班 · 本周连续 6 天学习</p><div class="parent-tags" id="parentChildTags"><span>城市与商业 75%</span><span>本周 12 次</span><span>错题 4 道</span></div></div></div>
+            <div class="parent-progress"><div><span>本周目标</span><strong id="parentGoal">3 / 5</strong><small id="parentGoalNote">还差 2 次练习</small></div><div class="parent-progress-bar"><i id="parentGoalBar" style="width:60%"></i></div></div>
+          </div>
+          <div class="parent-grid">
+            <section class="panel parent-brief-panel">
+              <div class="panel-head"><div><h3>本周简报</h3><p>11.27–12.03 · 第 06 期</p></div><span class="soft-tag">1 分钟读完</span></div>
+              <h3 class="brief-headline" id="parentBriefHeadline">这周，他有一个真实的进步。</h3>
+              <p class="brief-copy" id="parentBriefCopy">「城市与商业」从 40% 到 75%。他不是记住了更多名词，而是开始能从《东京梦华录》的句子里找证据。下一步要补的是“制度变化的原因”，不是再刷更多题。</p>
+              <div class="parent-actions-list" id="parentActionsList">
+                <label><input type="checkbox"><span>让他讲讲：为什么宋代夜市能开起来？</span></label>
+                <label><input type="checkbox"><span>一起看 2 分钟时间轴，比较唐长安和宋汴京。</span></label>
+                <label><input type="checkbox"><span>周五前提醒他复习 4 道错题，不用代答。</span></label>
+              </div>
+              <button class="text-button" type="button" data-route="parent-report">打开完整周报<svg class="icon"><use href="#i-arrow"/></svg></button>
+            </section>
+            <section class="panel parent-tasks-panel">
+              <div class="panel-head"><div><h3>最近任务</h3><p>老师布置 / 你安排的</p></div><button class="text-button" type="button" data-route="parent-tasks">全部<svg class="icon"><use href="#i-arrow"/></svg></button></div>
+              <div id="parentTaskList"></div>
+            </section>
+          </div>
+          <div class="parent-grid lower">
+            <section class="panel parent-tip-panel"><div class="parent-tip-icon"><svg class="icon"><use href="#i-spark"/></svg></div><div><h3>本周只盯一件事</h3><p id="parentTipText">别问“今天做了多少题”，问他“为什么宋代的夜市能开起来”。一个具体问题，比十次催促有用。</p></div></section>
+            <section class="panel parent-account-panel"><div class="panel-head"><div><h3>账号与绑定</h3><p id="parentBindingText">林妈妈 · 已绑定 2 个孩子</p></div><span class="status-tag steady">正常</span></div><div class="account-line"><span>通知</span><strong>每周一 19:00 推送周报</strong><button class="mini-action" type="button" data-route="parent-profile">管理</button></div></section>
+          </div>
+        </section>
+
+        <!-- ================= PARENT REPORT ================= -->
+        <section class="screen" data-screen="parent-report">
+          <div class="page-head"><div><div class="date-badge"><i></i> 家长周报</div><h2 id="parentReportTitle">林见夏的本周学习简报</h2><p id="parentReportMeta">11.27–12.03 · 七年级（1）班 · 第 06 期</p></div><div class="report-actions"><button class="btn btn-soft" type="button" data-action="toast" data-message="已生成 PDF（演示）"><svg class="icon"><use href="#i-download"/></svg>导出 PDF</button><button class="btn btn-primary" type="button" data-action="toast" data-message="简报已分享到微信（演示）"><svg class="icon"><use href="#i-message"/></svg>分享给家人</button></div></div>
+          <article class="parent-report-card">
+            <header class="parent-report-head"><span class="parent-report-seal">家</span><div><span>课脉 · 家庭学习简报</span><h3 id="parentReportHeadline">这周，他有一个真实的进步。</h3><p id="parentReportChildMeta">林见夏 · 七年级（1）班 · 2026.11.27–12.03</p></div><span class="report-no">第 06 期</span></header>
+            <div class="parent-report-body">
+              <section><h4>这周发生了什么</h4><p id="parentReportBody1">本周完成 12 次作答，连续 6 天有学习记录。「城市与商业」从 40% 提升到 75%，是这周最明显的进步。他不是记住了更多名词，而是开始能从《东京梦华录》的句子里找证据。</p></section>
+              <section><h4>还差什么</h4><p id="parentReportBody2">「坊市制」只有 41%。他能说出“店铺随处开设”，但还不太能解释“为什么会被打破”。下一步要练的是原因和表现的区分，不是继续刷题量。</p></section>
+              <section><h4>您可以这样陪他 10 分钟</h4><div class="report-checklist" id="parentReportChecklist"><label><input type="checkbox"><span>让他讲讲：为什么宋代夜市能开起来？</span></label><label><input type="checkbox"><span>一起看 2 分钟时间轴，比较唐长安和宋汴京。</span></label><label><input type="checkbox"><span>周五前提醒他复习 4 道错题，不用代答。</span></label></div></section>
+            </div>
+            <footer class="parent-report-foot"><div class="report-stats"><div><strong>12</strong><span>次作答</span></div><div><strong>6</strong><span>天连续</span></div><div><strong>75%</strong><span>城市与商业</span></div><div><strong>4</strong><span>道待复习</span></div></div><span>课脉 · 让每一次学习，都有迹可循</span></footer>
+          </article>
+        </section>
+
+        <!-- ================= PARENT TASKS ================= -->
+        <section class="screen" data-screen="parent-tasks">
+          <div class="page-head"><div><div class="date-badge"><i></i> 任务</div><h2>你为孩子安排的学习</h2><p>只安排“练什么”和“什么时候”，不替孩子答题。</p></div><button class="btn btn-primary" type="button" data-action="parent-assign"><svg class="icon"><use href="#i-plus"/></svg>安排练习</button></div>
+          <div class="parent-task-list" id="parentTaskPageList"></div>
+        </section>
+
+        <!-- ================= PARENT PROFILE ================= -->
+        <section class="screen" data-screen="parent-profile">
+          <div class="page-head"><div><div class="date-badge"><i></i> 我的</div><h2>账号与绑定</h2><p>管理孩子绑定、通知和周报频率。</p></div></div>
+          <div class="profile-grid">
+            <section class="panel profile-card"><div class="profile-row"><span class="avatar avatar-teal">林</span><div><h3>林妈妈</h3><p>家长账号 · 138****6721 · 已绑定 2 个孩子</p></div><span class="status-tag steady">已绑定</span></div><div class="profile-line"><span>绑定孩子</span><strong>林见夏、林见秋</strong><button class="mini-action" type="button" data-action="toast" data-message="绑定关系已确认">查看</button></div><div class="profile-line"><span>周报推送</span><strong>每周一 19:00 · 微信</strong><button class="mini-action" type="button" data-action="toast" data-message="通知设置已打开">修改</button></div></section>
+            <section class="panel profile-card"><h3>账号安全</h3><div class="profile-line"><span>登录密码</span><strong>上次修改：30 天前</strong><button class="mini-action" type="button" data-action="toast" data-message="重置密码链接已发送">重置</button></div><div class="profile-line"><span>登录设备</span><strong>iPhone · 上海</strong><button class="mini-action" type="button" data-action="toast" data-message="已退出其他设备">管理</button></div></section>
+          </div>
+        </section>
+
+        <!-- ================= ADMIN OVERVIEW ================= -->
+        <section class="screen" data-screen="admin-overview">
+          <div class="welcome-row"><div class="welcome-copy"><div class="date-badge"><i></i> 管理员 · 课脉后台</div><h2>下午好，周主任</h2><p>今天有 12 个新账号待处理，3 个家长绑定申请。</p></div><div class="welcome-actions"><button class="btn btn-primary" type="button" data-action="new-user"><svg class="icon"><use href="#i-plus"/></svg>新建账号</button><button class="btn btn-soft" type="button" data-action="toast" data-message="已打开批量导入模板"><svg class="icon"><use href="#i-download"/></svg>批量导入</button></div></div>
+          <div class="admin-stats"><div class="admin-stat"><span>学生账号</span><strong>426</strong><small>本周新增 12</small></div><div class="admin-stat"><span>家长账号</span><strong>318</strong><small>已绑定 286</small></div><div class="admin-stat"><span>本周活跃</span><strong>391</strong><small>活跃率 91.8%</small></div><div class="admin-stat"><span>题库总量</span><strong>2,244</strong><small>285 个知识点</small></div></div>
+          <div class="admin-grid">
+            <section class="panel admin-chart-panel"><div class="panel-head"><div><h3>近 7 天活跃</h3><p>学生 + 家长访问</p></div><span class="trend-up">+8.2%</span></div><div class="admin-bars"><div style="--h:58%"><i></i><span>五</span></div><div style="--h:72%"><i></i><span>六</span></div><div style="--h:40%"><i></i><span>日</span></div><div style="--h:88%"><i></i><span>一</span></div><div style="--h:64%"><i></i><span>二</span></div><div style="--h:92%"><i></i><span>三</span></div><div style="--h:76%"><i></i><span>四</span></div></div><div class="admin-legend"><span><i class="legend-dot teal"></i>活跃用户</span><span>共 1,284 次访问</span></div></section>
+            <section class="panel admin-quick"><div class="panel-head"><div><h3>待处理</h3><p>需要管理员动作</p></div><span class="soft-tag">3 项</span></div><div class="admin-todo"><span class="admin-todo-dot coral"></span><div><strong>12 个新账号待审核</strong><small>学生 8 · 家长 4</small></div><button class="mini-action primary" type="button" data-route="admin-users">处理</button></div><div class="admin-todo"><span class="admin-todo-dot yellow"></span><div><strong>3 个家长绑定申请</strong><small>等待确认孩子关系</small></div><button class="mini-action" type="button" data-route="admin-users">查看</button></div><div class="admin-todo"><span class="admin-todo-dot teal"></span><div><strong>题库更新：宋代单元</strong><small>24 道新题待发布</small></div><button class="mini-action" type="button" data-route="admin-bank">查看</button></div></section>
+          </div>
+          <section class="panel admin-recent"><div class="panel-head"><div><h3>最近创建账号</h3><p>学生与家长</p></div><button class="text-button" type="button" data-route="admin-users">用户管理<svg class="icon"><use href="#i-arrow"/></svg></button></div><div class="data-table-wrap"><table class="data-table"><thead><tr><th>姓名</th><th>角色</th><th>登录账号</th><th>班级 / 孩子</th><th>创建时间</th><th>状态</th></tr></thead><tbody id="recentUsersBody"></tbody></table></div></section>
+        </section>
+
+        <!-- ================= ADMIN USERS ================= -->
+        <section class="screen" data-screen="admin-users">
+          <div class="page-head"><div><div class="date-badge"><i></i> 用户管理</div><h2>学生与家长账号</h2><p>账号由管理员开通；手机号、用户名或姓名均可作为登录账号，提交时做唯一性校验。</p></div><div class="welcome-actions"><button class="btn btn-primary" type="button" data-action="new-user"><svg class="icon"><use href="#i-plus"/></svg>新建账号</button><button class="btn btn-soft" type="button" data-action="toast" data-message="已打开批量导入模板"><svg class="icon"><use href="#i-download"/></svg>批量导入</button></div></div>
+          <div class="admin-user-toolbar"><div class="segmented" id="userTabs"><button class="is-active" type="button" data-user-tab="student">学生 <span id="studentCount">426</span></button><button type="button" data-user-tab="parent">家长 <span id="parentCount">318</span></button><button type="button" data-user-tab="binding">绑定关系 <span id="bindingCount">6</span></button></div><label class="admin-search"><svg class="icon"><use href="#i-search"/></svg><input id="userSearch" placeholder="搜索姓名、登录账号、班级" aria-label="搜索用户"></label><button class="chip" type="button" data-action="toast" data-message="筛选：状态 / 班级 / 绑定关系">筛选</button></div>
+          <section class="panel admin-users-panel" id="userPanel"><div class="data-table-wrap"><table class="data-table user-table"><thead><tr><th>姓名</th><th>角色</th><th>登录账号</th><th>班级 / 孩子</th><th>最近登录</th><th>状态</th><th>操作</th></tr></thead><tbody id="userTableBody"></tbody></table></div>
+            <div class="user-cards" id="userCards"></div><div class="table-footer"><span id="userTableMeta">显示 6 / 426 个账号</span><div><button class="mini-action" type="button" data-action="toast" data-message="上一页">上一页</button><button class="mini-action" type="button" data-action="toast" data-message="下一页">下一页</button></div></div></section>
+          <section class="panel binding-panel" id="bindingPanel" hidden><div class="panel-head"><div><h3>家长与孩子绑定</h3><p>一个家长可绑定多个孩子；一个孩子可绑定父母双方。</p></div><button class="btn btn-soft small" type="button" data-action="new-binding"><svg class="icon"><use href="#i-plus"/></svg>新增绑定</button></div><div class="data-table-wrap"><table class="data-table binding-table"><thead><tr><th>家长</th><th>孩子</th><th>关系</th><th>绑定时间</th><th>操作</th></tr></thead><tbody id="bindingTableBody"></tbody></table></div><div class="table-footer"><span id="bindingMeta">共 6 条绑定</span></div></section>
+        </section>
+
+        <!-- ================= ADMIN CLASSES ================= -->
+        <section class="screen" data-screen="admin-classes">
+          <div class="page-head"><div><div class="date-badge"><i></i> 班级</div><h2>班级与学习概况</h2><p>学生归属、班级活跃、平均掌握度。</p></div><button class="btn btn-primary" type="button" data-action="toast" data-message="新建班级向导正在路上"><svg class="icon"><use href="#i-plus"/></svg>新建班级</button></div>
+          <div class="admin-class-grid" id="adminClassGrid"></div>
+        </section>
+
+        <!-- ================= ADMIN BANK ================= -->
+        <section class="screen" data-screen="admin-bank">
+          <div class="page-head"><div><div class="date-badge"><i></i> 题库资产</div><h2>题库与内容资产</h2><p>题目、知识点、地图和最近更新。</p></div><button class="btn btn-dark" type="button" data-action="toast" data-message="导入向导正在路上"><svg class="icon"><use href="#i-plus"/></svg>导入题目</button></div>
+          <div class="admin-stats"><div class="admin-stat"><span>正式题</span><strong>2,244</strong><small>全部有答案</small></div><div class="admin-stat"><span>知识点</span><strong>285</strong><small>10 个时代 / 37 模块</small></div><div class="admin-stat"><span>历史地图</span><strong>87</strong><small>22 个时期</small></div><div class="admin-stat"><span>待整理</span><strong>0</strong><small>最近更新 11.28</small></div></div>
+          <section class="panel admin-bank-panel"><div class="panel-head"><div><h3>最近更新</h3><p>题目的来源、状态和解析完整度</p></div><span class="soft-tag">全部 ready</span></div><div class="data-table-wrap"><table class="data-table"><thead><tr><th>知识点</th><th>题目</th><th>来源</th><th>解析</th><th>状态</th></tr></thead><tbody><tr><td>城市与商业</td><td>汴京虹桥「其桥无柱」</td><td>2025 · 江西</td><td><span class="status-tag steady">完整</span></td><td><span class="status-tag steady">已发布</span></td></tr><tr><td>坊市制</td><td>唐代坊市制到宋代街市</td><td>2025 · 江苏</td><td><span class="status-tag steady">完整</span></td><td><span class="status-tag steady">已发布</span></td></tr><tr><td>海外贸易</td><td>泉州、广州市舶司</td><td>2023 · 福建</td><td><span class="status-tag steady">完整</span></td><td><span class="status-tag steady">已发布</span></td></tr></tbody></table></div></section>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <nav class="mobile-nav" id="mobileNav" aria-label="移动端导航"></nav>
+
+  <div class="overlay" id="overlay" hidden><aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle"></aside></div>
+  <div class="modal-overlay" id="modalOverlay" hidden><div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"></div></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

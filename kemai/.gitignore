@@ -1,0 +1,25 @@
+# Java
+server/target/
+*.class
+*.jar
+*.log
+
+# Node
+web/node_modules/
+web/dist/
+web/.vite/
+web/coverage/
+
+# Env / IDE
+.env
+.env.local
+.idea/
+.vscode/
+*.iml
+
+# Local smoke / temp
+.tmp/
+
+# OS
+.DS_Store
+Thumbs.db

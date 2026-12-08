@@ -1,0 +1,3 @@
+-- V24: account expiry and device limit
+ALTER TABLE users ADD COLUMN IF NOT EXISTS expire_at TIMESTAMPTZ;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS max_devices INTEGER NOT NULL DEFAULT 1;
