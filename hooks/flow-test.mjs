@@ -53,8 +53,10 @@ try {
     page.on('pageerror', (e) => consoleErrors.push(e.message));
     page.on('console', (m) => { if (m.type() === 'error') consoleErrors.push(m.text()); });
     page.on('response', (r) => { if (r.status() >= 500) failedResponses.push(r.status() + ' ' + r.url()); });
+    let step = '登录';
     try {
       await login(ctx, studentUser, studentPass, '学生');
+      step = '今日计划接口';
       const today1 = await (await ctx.request.get(base + 'api/v1/student/today')).json();
       const today2 = await (await ctx.request.get(base + 'api/v1/student/today')).json();
       const ids1 = (today1.data?.questions || []).map((q) => q.id);
@@ -62,14 +64,21 @@ try {
       assert(ids1.length > 0, '今日计划没有题目');
       assert(JSON.stringify(ids1) === JSON.stringify(ids2), '今日计划两次加载不一致');
       record('今日计划稳定', 'PASS', ids1.join(','));
+      step = '知识点页';
       await page.goto(base + 'student/knowledge', { waitUntil: 'domcontentloaded' });
-      await page.waitForTimeout(800);
+      await page.waitForFunction(() => document.querySelectorAll('.knowledge-card').length > 1, null, { timeout: 60000 });
       const knowledge = await page.locator('.knowledge-card').count();
       assert(knowledge > 0, '知识点页没有知识点卡');
       const cards = page.locator('.knowledge-card');
       assert(await cards.count() > 1, '知识点卡不足两个');
       await cards.first().click();
-      await page.waitForTimeout(1000);
+      step = '知识点专项练习页';
+      await page.waitForURL((url) => url.pathname.includes('/student/practice'), { timeout: 30000 });
+      await page.waitForFunction(() => {
+        const h = document.querySelector('.page-head h2');
+        return h && h.innerText.includes('专练');
+      }, null, { timeout: 30000 });
+      await page.locator('.question-card').first().waitFor({ timeout: 30000 });
       const url1 = page.url();
       assert(url1.includes('/student/practice'), '知识点练习未进入 /student/practice');
       assert(url1.includes('mode=NODE'), '知识点练习 URL 缺少 mode=NODE');
@@ -79,17 +88,23 @@ try {
       assert(await page.locator('.today-stats').count() === 0, '知识点练习仍显示今日统计');
       record('知识点专项练习', 'PASS', title1 + ' · ' + url1);
       await page.locator('.option').first().click();
+      step = '提交答案反馈';
       await page.getByRole('button', { name: '提交答案' }).click();
-      await page.waitForTimeout(500);
+      await page.locator('.feedback').first().waitFor({ timeout: 30000 });
       assert(await page.locator('.feedback').count() > 0, '提交后没有反馈');
       assert(await page.locator('.explanation-text').count() > 0, '反馈没有结构化解析');
       record('练习作答与解析', 'PASS', '反馈和解析正常');
 
+      step = '知识点切换';
       await page.goto(base + 'student/knowledge', { waitUntil: 'domcontentloaded' });
-      await page.waitForTimeout(700);
       const cards2 = page.locator('.knowledge-card');
+      await cards2.nth(1).waitFor({ timeout: 60000 });
       await cards2.nth(1).click();
-      await page.waitForTimeout(1000);
+      await page.waitForURL((url) => url.pathname.includes('/student/practice'), { timeout: 30000 });
+      await page.waitForFunction((old) => {
+        const h = document.querySelector('.page-head h2');
+        return h && h.innerText.includes('专练') && h.innerText !== old;
+      }, title1, { timeout: 30000 });
       const url2 = page.url();
       const title2 = await page.locator('.page-head h2').innerText();
       assert(url2.includes('/student/practice'), '第二个知识点未进入专项练习');
@@ -97,12 +112,17 @@ try {
       assert(title2 !== title1, '第二个知识点标题未变化，疑似复用旧会话');
       record('知识点切换', 'PASS', title2);
 
+      step = '错题页';
       await page.goto(base + 'student/review', { waitUntil: 'domcontentloaded' });
-      await page.waitForTimeout(700);
+      await page.locator('.wrong-item, .el-empty').first().waitFor({ timeout: 60000 });
       const retry = page.getByRole('button', { name: '重练这题' }).first();
       if (await retry.count()) {
         await retry.click();
-        await page.waitForTimeout(800);
+        await page.waitForURL((url) => url.pathname.includes('/student/practice'), { timeout: 30000 });
+        await page.waitForFunction(() => {
+          const h = document.querySelector('.page-head h2');
+          return h && h.innerText.includes('单题练习');
+        }, null, { timeout: 30000 });
         assert(page.url().includes('/student/practice?questionId='), '错题重练未进入单题专项页');
         assert((await page.locator('.page-head h2').innerText()).includes('单题练习'), '错题重练标题错误');
         record('错题重练', 'PASS', page.url());
@@ -113,7 +133,7 @@ try {
       record('学生控制台', studentIssues.length === 0 ? 'PASS' : 'FAIL', studentIssues.slice(0, 5).join(' | '));
       if (studentIssues.length) failures.push({ name: '学生控制台', detail: studentIssues.slice(0, 5).join(' | ') });
     } catch (e) {
-      record('学生流程', 'FAIL', e.message);
+      record('学生流程', 'FAIL', step + '：' + e.message);
     } finally { await ctx.close(); }
   }
 
@@ -125,11 +145,11 @@ try {
     try {
       await login(ctx, adminUser, adminPass, '管理员');
       await page.goto(base + 'admin/questions', { waitUntil: 'domcontentloaded' });
-      await page.waitForTimeout(1500);
+      await page.waitForFunction(() => /共\s*\d+\s*题/.test(document.body.innerText), null, { timeout: 60000 });
       const totalText = await page.locator('body').innerText();
       assert(/共\s*\d+\s*题/.test(totalText), '题库总数未显示');
       await page.getByRole('button', { name: '新增题目' }).click();
-      await page.waitForTimeout(400);
+      await page.locator('.editor-dialog').waitFor({ state: 'visible', timeout: 30000 });
       const box = await page.locator('.editor-dialog').evaluate((el) => {
         const r = el.getBoundingClientRect();
         const body = el.querySelector('.el-dialog__body');
@@ -156,7 +176,7 @@ try {
     try {
       await login(ctx, parentUser, parentPass, '家长');
       await page.goto(base + 'parent/assignments', { waitUntil: 'domcontentloaded' });
-      await page.waitForTimeout(1500);
+      await page.waitForFunction(() => document.body.innerText.includes('家长空间'), null, { timeout: 60000 });
       const text = await page.locator('body').innerText();
       assert(text.includes('任务') && text.includes('家长空间'), '家长任务页内容异常: ' + text.slice(0, 120).replace(/\n/g, ' '));
       record('家长任务页', 'PASS', text.slice(0, 80).replace(/\n/g, ' '));

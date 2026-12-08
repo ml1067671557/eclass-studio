@@ -19,6 +19,8 @@
 - 数据库设计：[wiki/11-数据库设计.md](wiki/11-数据库设计.md)
 - 工程骨架：[kemai/README.md](kemai/README.md)
 - 服务器与 Docker 环境：[kemai/deploy/README.md](kemai/deploy/README.md)
+- 线上环境与部署手册：[wiki/28-服务器与部署手册.md](wiki/28-服务器与部署手册.md)
+- 新会话先读：ENVIRONMENT.local.md（本地机密，不提交）
 - 夜间推进总结：[wiki/13-夜间推进与部署总结.md](wiki/13-夜间推进与部署总结.md)
 
 ## 快速体验

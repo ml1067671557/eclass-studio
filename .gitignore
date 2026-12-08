@@ -32,6 +32,8 @@ _research/
 *.log
 
 # secrets and local env
+ENVIRONMENT.local.md
+*.local.md
 .env
 .env.*
 !.env.example
