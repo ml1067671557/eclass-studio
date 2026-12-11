@@ -1,9 +1,9 @@
-<template>
+﻿<template>
   <section class="bank-page">
     <header class="bank-head">
       <div>
         <span class="kicker">管理员 · 题库</span>
-        <h1>题目不是导入完就结束。</h1>
+        <h1>题目不是导入完就<span class="nowrap">结束。</span></h1>
         <p>在这里逐题维护、审核、打标签，让它成为可持续积累的数据资产。</p>
       </div>
       <div class="head-actions">
@@ -42,66 +42,98 @@
       <el-button link @click="resetFilters">重置</el-button>
     </div>
 
-    <div class="table-card">
-      <el-table :data="items" v-loading="loading" row-key="id" empty-text="还没有题目">
-        <el-table-column label="题目" min-width="420">
-          <template #default="{ row }">
-            <div class="stem-cell">
-              <span class="type-dot" :class="row.type.toLowerCase()"></span>
-              <div><strong>{{ row.stem }}</strong><small>{{ typeLabel(row.type) }} · {{ row.grade || '未设年级' }} · 难度 {{ row.difficulty }}</small></div>
+    <AsyncState v-if="loadError" state="error" title="题库加载失败" :detail="loadError" retry-label="重新加载" @retry="load()" />
+
+    <template v-else>
+      <div class="table-card">
+        <el-table :data="items" v-loading="loading" row-key="id">
+          <el-table-column label="题目" min-width="420">
+            <template #default="{ row }">
+              <div class="stem-cell">
+                <span class="type-dot" :class="row.type.toLowerCase()"></span>
+                <div><strong>{{ row.stem }}</strong><small>{{ typeLabel(row.type) }} · {{ row.grade || '未设年级' }} · 难度 {{ row.difficulty }}</small></div>
+              </div>
+            </template>
+          </el-table-column>
+          <el-table-column label="知识点" min-width="170">
+            <template #default="{ row }">
+              <el-tag v-for="kp in row.knowledgePoints" :key="kp.id" size="small" effect="plain" class="kp-tag">{{ kp.name }}</el-tag>
+              <span v-if="!row.knowledgePoints.length" class="muted">未关联</span>
+            </template>
+          </el-table-column>
+          <el-table-column label="作答 / 正确率" width="140">
+            <template #default="{ row }">
+              <div class="stat-cell"><strong>{{ (row.correctRate * 100).toFixed(0) }}%</strong><small>{{ row.attemptCount }} 次 · 区分度 {{ row.discrimination == null ? '—' : row.discrimination.toFixed(2) }}</small></div>
+            </template>
+          </el-table-column>
+          <el-table-column label="状态" width="115">
+            <template #default="{ row }"><el-tag :type="statusType(row.status)" size="small">{{ statusLabel(row.status) }}</el-tag><el-tag class="review-tag" size="small" effect="plain">{{ reviewLabel(row.reviewStatus) }}</el-tag></template>
+          </el-table-column>
+          <el-table-column label="操作" width="210" fixed="right">
+            <template #default="{ row }">
+              <el-button link type="primary" @click="openEdit(row)">编辑</el-button>
+              <el-button v-if="row.reviewStatus !== 'APPROVED'" link type="success" @click="review(row, 'APPROVE')">通过</el-button>
+              <el-dropdown trigger="click" popper-class="row-more-menu" @command="handleCommand($event, row)">
+                <el-button link class="more-trigger">更多</el-button>
+                <template #dropdown>
+                  <el-dropdown-menu>
+                    <el-dropdown-item command="versions">版本记录</el-dropdown-item>
+                    <el-dropdown-item v-if="row.reviewStatus !== 'REJECTED'" command="reject" class="menu-warn" divided>退回修改</el-dropdown-item>
+                    <el-dropdown-item v-if="row.status !== 'ARCHIVED'" command="archive" class="menu-danger" divided>归档（学生端隐藏）</el-dropdown-item>
+                  </el-dropdown-menu>
+                </template>
+              </el-dropdown>
+            </template>
+          </el-table-column>
+          <template #empty>
+            <div class="table-empty">
+              <p class="table-empty-title">{{ hasFilters ? '没有找到匹配的题目' : '还没有题目' }}</p>
+              <p class="table-empty-hint">{{ hasFilters ? '换个关键词或清空筛选再试。' : '新增第一道题，或从 Word/PDF 导入。' }}</p>
+              <el-button v-if="hasFilters" @click="resetFilters">清空筛选</el-button>
+              <el-button v-else type="primary" @click="openCreate">新增题目</el-button>
             </div>
           </template>
-        </el-table-column>
-        <el-table-column label="知识点" min-width="170">
-          <template #default="{ row }">
-            <el-tag v-for="kp in row.knowledgePoints" :key="kp.id" size="small" effect="plain" class="kp-tag">{{ kp.name }}</el-tag>
-            <span v-if="!row.knowledgePoints.length" class="muted">未关联</span>
-          </template>
-        </el-table-column>
-        <el-table-column label="作答 / 正确率" width="140">
-          <template #default="{ row }">
-            <div class="stat-cell"><strong>{{ (row.correctRate * 100).toFixed(0) }}%</strong><small>{{ row.attemptCount }} 次 · 区分度 {{ row.discrimination == null ? '—' : row.discrimination.toFixed(2) }}</small></div>
-          </template>
-        </el-table-column>
-        <el-table-column label="状态" width="115">
-          <template #default="{ row }"><el-tag :type="statusType(row.status)" size="small">{{ statusLabel(row.status) }}</el-tag><el-tag class="review-tag" size="small" effect="plain">{{ reviewLabel(row.reviewStatus) }}</el-tag></template>
-        </el-table-column>
-        <el-table-column label="操作" width="300" fixed="right">
-          <template #default="{ row }">
-            <el-button link type="primary" @click="openEdit(row)">编辑</el-button>
-            <el-button link @click="showVersions(row)">版本</el-button>
-            <el-button v-if="row.reviewStatus !== 'APPROVED'" link type="success" @click="review(row, 'APPROVE')">通过</el-button>
-            <el-button v-if="row.reviewStatus !== 'REJECTED'" link type="danger" @click="review(row, 'REJECT')">退回</el-button>
-            <el-button link type="danger" :disabled="row.status === 'ARCHIVED'" @click="archive(row)">归档</el-button>
-          </template>
-        </el-table-column>
-      </el-table>
-      <div class="pager"><span>共 {{ total }} 题</span><el-pagination v-model:current-page="page" :page-size="size" :total="total" layout="prev, pager, next" @current-change="load" /></div>
-    </div>
+        </el-table>
+        <div class="pager desktop-pager"><span>共 {{ total }} 题</span><el-pagination v-model:current-page="page" :page-size="size" :total="total" layout="prev, pager, next" @current-change="load" /></div>
+      </div>
 
-    <div class="mobile-q-list">
-      <article v-for="row in items" :key="row.id" class="mobile-q-card">
-        <div class="mobile-q-top">
-          <span class="type-dot" :class="row.type.toLowerCase()"></span>
-          <span class="mobile-type">{{ typeLabel(row.type) }} · 难度 {{ row.difficulty }}</span>
-          <el-tag :type="statusType(row.status)" size="small">{{ statusLabel(row.status) }}</el-tag>
-        </div>
-        <strong>{{ row.stem }}</strong>
-        <div class="mobile-kps">
-          <el-tag v-for="kp in row.knowledgePoints" :key="kp.id" size="small" effect="plain">{{ kp.name }}</el-tag>
-          <span v-if="!row.knowledgePoints.length" class="muted">未关联知识点</span>
-        </div>
-        <div class="mobile-stats">{{ (row.correctRate * 100).toFixed(0) }}% 正确率 · {{ row.attemptCount }} 次作答 · 区分度 {{ row.discrimination == null ? '—' : row.discrimination.toFixed(2) }} · {{ reviewLabel(row.reviewStatus) }}</div>
-        <div class="mobile-q-actions">
-          <el-button link type="primary" @click="openEdit(row)">编辑</el-button>
-          <el-button link @click="showVersions(row)">版本</el-button>
-          <el-button v-if="row.reviewStatus !== 'APPROVED'" link type="success" @click="review(row, 'APPROVE')">通过</el-button>
-          <el-button v-if="row.reviewStatus !== 'REJECTED'" link type="danger" @click="review(row, 'REJECT')">退回</el-button>
-          <el-button link type="danger" :disabled="row.status === 'ARCHIVED'" @click="archive(row)">归档</el-button>
-        </div>
-      </article>
-      <el-empty v-if="!loading && items.length === 0" description="还没有题目" />
-    </div>
+      <div class="mobile-q-list">
+        <article v-for="row in items" :key="row.id" class="mobile-q-card">
+          <div class="mobile-q-top">
+            <span class="type-dot" :class="row.type.toLowerCase()"></span>
+            <span class="mobile-type">{{ typeLabel(row.type) }} · 难度 {{ row.difficulty }}</span>
+            <el-tag :type="statusType(row.status)" size="small">{{ statusLabel(row.status) }}</el-tag>
+          </div>
+          <strong>{{ row.stem }}</strong>
+          <div class="mobile-kps">
+            <el-tag v-for="kp in row.knowledgePoints" :key="kp.id" size="small" effect="plain">{{ kp.name }}</el-tag>
+            <span v-if="!row.knowledgePoints.length" class="muted">未关联知识点</span>
+          </div>
+          <div class="mobile-stats">{{ (row.correctRate * 100).toFixed(0) }}% 正确率 · {{ row.attemptCount }} 次作答 · 区分度 {{ row.discrimination == null ? '—' : row.discrimination.toFixed(2) }} · {{ reviewLabel(row.reviewStatus) }}</div>
+          <div class="mobile-q-actions">
+            <el-button link type="primary" @click="openEdit(row)">编辑</el-button>
+            <el-button v-if="row.reviewStatus !== 'APPROVED'" link type="success" @click="review(row, 'APPROVE')">通过</el-button>
+            <el-dropdown trigger="click" popper-class="row-more-menu" @command="handleCommand($event, row)">
+              <el-button link class="more-trigger">更多</el-button>
+              <template #dropdown>
+                <el-dropdown-menu>
+                  <el-dropdown-item command="versions">版本记录</el-dropdown-item>
+                  <el-dropdown-item v-if="row.reviewStatus !== 'REJECTED'" command="reject" class="menu-warn" divided>退回修改</el-dropdown-item>
+                  <el-dropdown-item v-if="row.status !== 'ARCHIVED'" command="archive" class="menu-danger" divided>归档（学生端隐藏）</el-dropdown-item>
+                </el-dropdown-menu>
+              </template>
+            </el-dropdown>
+          </div>
+        </article>
+        <AsyncState v-if="!loading && items.length === 0" state="empty" :description="hasFilters ? '没有找到匹配的题目' : '还没有题目'">
+          <template #actions>
+            <el-button v-if="hasFilters" @click="resetFilters">清空筛选</el-button>
+            <el-button v-else type="primary" @click="openCreate">新增题目</el-button>
+          </template>
+        </AsyncState>
+        <div class="pager mobile-pager"><span>共 {{ total }} 题</span><el-pagination v-model:current-page="page" :page-size="size" :total="total" layout="prev, pager, next" small @current-change="load" /></div>
+      </div>
+    </template>
 
     <el-dialog v-model="versionsOpen" title="题目版本" width="480px">
       <el-table :data="versions" size="small" empty-text="还没有版本记录">
@@ -175,6 +207,7 @@
 import { computed, onMounted, reactive, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { ElMessage, ElMessageBox } from 'element-plus';
+import AsyncState from '@/components/AsyncState.vue';
 import {
   archiveAdminQuestion, createAdminQuestion, extractDocument, getAdminQuestion, listAdminKnowledgePoints,
   listAdminQuestions, listAdminQuestionVersions, reviewAdminQuestion, updateAdminQuestion,
@@ -209,10 +242,13 @@ const versionsOpen = ref(false);
 const documentLoading = ref(false);
 const versions = ref<{ id: number; version: number; editorId: number | null; createdAt: string }[]>([]);
 const publishedCount = ref(0);
+const loadError = ref('');
+const hasFilters = computed(() => !!(filters.q.trim() || filters.type || filters.status || filters.knowledgePointId));
 
 async function load(nextPage = page.value) {
   page.value = nextPage;
   loading.value = true;
+  loadError.value = '';
   try {
     const result = await listAdminQuestions({
       q: filters.q || undefined, type: filters.type || undefined, status: filters.status || undefined,
@@ -221,7 +257,10 @@ async function load(nextPage = page.value) {
     items.value = result.items;
     total.value = result.total;
     publishedCount.value = result.published;
-  } catch (e) { ElMessage.error(e instanceof Error ? e.message : '加载题库失败'); }
+  } catch (e) {
+    items.value = [];
+    loadError.value = e instanceof Error ? e.message : '加载题库失败';
+  }
   finally { loading.value = false; }
 }
 function resetFilters() { filters.q = ''; filters.type = ''; filters.status = ''; filters.knowledgePointId = undefined; void load(1); }
@@ -320,7 +359,11 @@ async function showVersions(row: AdminQuestionView) {
 async function review(row: AdminQuestionView, decision: 'APPROVE' | 'REJECT' | 'PENDING') {
   let comment = '';
   try {
-    if (decision === 'REJECT') {
+    if (decision === 'APPROVE') {
+      await ElMessageBox.confirm('通过后学生端立即可见，确认发布这道题？', '通过并发布', {
+        confirmButtonText: '通过并发布', cancelButtonText: '取消', type: 'warning'
+      });
+    } else if (decision === 'REJECT') {
       const result = await ElMessageBox.prompt('请填写退回原因，便于修改。', '退回题目', { confirmButtonText: '退回', cancelButtonText: '取消' });
       comment = result.value;
     }
@@ -328,6 +371,11 @@ async function review(row: AdminQuestionView, decision: 'APPROVE' | 'REJECT' | '
     ElMessage.success(decision === 'APPROVE' ? '已通过并发布' : '已退回');
     await load();
   } catch (e) { if (e !== 'cancel' && e !== 'close') ElMessage.error(e instanceof Error ? e.message : '审核失败'); }
+}
+function handleCommand(command: string, row: AdminQuestionView) {
+  if (command === 'versions') void showVersions(row);
+  else if (command === 'reject') void review(row, 'REJECT');
+  else if (command === 'archive') void archive(row);
 }
 async function archive(row: AdminQuestionView) {
   try {
@@ -350,11 +398,13 @@ onMounted(async () => {
 <style scoped>
 .bank-page { max-width: 1180px; margin: 0 auto; padding: 10px clamp(20px, 3vw, 40px) 70px; }
 .bank-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; padding: 18px 0 20px; }
-.kicker { font-family: var(--mono); font-size: var(--fs-2xs); color: var(--coral); letter-spacing: .1em; }
-.bank-head h1 { font-size: clamp(30px, 3.4vw, 44px); letter-spacing: -.06em; margin: 8px 0 8px; }
-.bank-head p { margin: 0; font-size: 11px; color: var(--muted); max-width: 620px; }
+.bank-head > div:first-child { flex: 1; min-width: 0; }
+.kicker { font-family: var(--mono); font-size: var(--fs-caption); color: var(--coral-text); letter-spacing: .1em; }
+.bank-head h1 { font-size: clamp(30px, 3.4vw, 44px); letter-spacing: -.06em; margin: 8px 0 8px; text-wrap: balance; }
+.nowrap { white-space: nowrap; }
+.bank-head p { margin: 0; font-size: var(--fs-helper); color: var(--muted); max-width: 620px; }
 .head-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; flex-shrink: 0; }
-.doc-upload { position: relative; display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 9px; padding: 8px 12px; font-size: 10px; color: var(--teal); font-weight: 700; cursor: pointer; background: #fff; }
+.doc-upload { position: relative; display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 9px; padding: 8px 12px; font-size: var(--fs-caption); color: var(--teal-text); font-weight: 700; cursor: pointer; background: #fff; }
 .doc-upload input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
 .bank-stats { display: flex; align-items: center; gap: 26px; background: var(--yellow-soft); border: 1px solid rgba(242,107,77,.14); border-radius: 16px; padding: 13px 18px; margin-bottom: 12px; }
 .bank-stats div { display: flex; flex-direction: column; gap: 2px; }
@@ -363,29 +413,34 @@ onMounted(async () => {
 .bank-stats .hint { margin-left: auto; font-size: var(--fs-2xs); color: var(--muted); max-width: 250px; line-height: 1.5; }
 .filter-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; }
 .table-card { background: #fff; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow-soft); }
+.table-empty { padding: 22px 10px; text-align: center; }
+.table-empty-title { margin: 0; font-size: var(--fs-body); color: var(--ink-2); }
+.table-empty-hint { margin: 4px 0 12px; font-size: var(--fs-helper); color: var(--muted); }
 .mobile-q-list { display: none; }
 :global(.editor-dialog) { max-width: 94vw; margin-top: 5vh; }
 :global(.editor-dialog .el-dialog__body) { max-height: 68vh; overflow-y: auto; padding-top: 4px; }
 :global(.editor-dialog .el-dialog__footer) { border-top: 1px solid var(--line); padding-top: 12px; }
 :global(.editor-dialog .el-dialog__header) { padding-bottom: 10px; border-bottom: 1px solid var(--line); margin-bottom: 4px; }
 .stem-cell { display: flex; gap: 9px; align-items: flex-start; }
-.stem-cell strong { display: block; font-size: 12px; font-weight: 600; line-height: 1.45; }
+.stem-cell strong { display: block; font-size: var(--fs-body); font-weight: 600; line-height: 1.45; }
 .stem-cell small { display: block; margin-top: 3px; font-size: var(--fs-2xs); color: var(--muted); }
 .type-dot { width: 7px; height: 7px; border-radius: 50%; margin-top: 5px; background: var(--teal); flex-shrink: 0; }
 .type-dot.multiple_choice { background: var(--coral); }
 .type-dot.true_false { background: #c9a227; }
 .type-dot.material { background: #7d6aa8; }
 .kp-tag { margin: 2px 3px 2px 0; }
-.stat-cell strong { display: block; font-family: var(--mono); font-size: 12px; }
+.stat-cell strong { display: block; font-family: var(--mono); font-size: var(--fs-helper); }
 .stat-cell small { display: block; margin-top: 2px; font-size: var(--fs-2xs); color: var(--muted); }
 .review-tag { margin-left: 3px; }
 .mobile-stats { font-size: var(--fs-2xs); color: var(--muted); margin-bottom: 5px; }
 .muted { color: var(--muted); font-size: var(--fs-2xs); }
-.pager { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; border-top: 1px solid var(--line); font-size: var(--fs-2xs); color: var(--muted); }
+.pager { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 14px; border-top: 1px solid var(--line); font-size: var(--fs-2xs); color: var(--muted); }
+.mobile-pager { display: none; }
+.more-trigger { padding: 4px 6px; }
 .editor-grid { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 26px; align-items: start; }
 .editor-dialog :deep(.el-dialog__body) { max-height: 70vh; overflow-y: auto; padding-top: 4px; }
 .editor-dialog :deep(.el-dialog__footer) { border-top: 1px solid var(--line); padding-top: 12px; }
-.editor-section-title { font-family: var(--mono); font-size: var(--fs-2xs); color: var(--coral); letter-spacing: .08em; margin: 2px 0 12px; padding-bottom: 7px; border-bottom: 1px solid var(--line); }
+.editor-section-title { font-family: var(--mono); font-size: var(--fs-2xs); color: var(--coral-text); letter-spacing: .08em; margin: 2px 0 12px; padding-bottom: 7px; border-bottom: 1px solid var(--line); }
 .editor-main :deep(.el-form-item), .editor-side :deep(.el-form-item) { margin-bottom: 14px; }
 .editor-main :deep(.el-textarea__inner) { line-height: 1.7; }
 .editor-side { border-left: 1px solid var(--line); padding-left: 20px; }
@@ -404,12 +459,13 @@ onMounted(async () => {
   .filter-bar .el-input, .filter-bar .el-select { width: 100% !important; }
   .filter-bar .el-button:first-of-type { grid-column: span 2; }
   .filter-bar .el-button:last-of-type { justify-self: start; }
-  .table-card .el-table { display: none; }
+  .table-card { display: none; }
   .mobile-q-list { display: flex; flex-direction: column; gap: 9px; }
+  .mobile-pager { display: flex; margin-top: 2px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
   .mobile-q-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 13px; box-shadow: var(--shadow-soft); }
   .mobile-q-top { display: flex; align-items: center; gap: 7px; margin-bottom: 7px; }
   .mobile-type { flex: 1; font-size: var(--fs-2xs); color: var(--muted); }
-  .mobile-q-card strong { display: block; font-size: 13px; line-height: 1.55; }
+  .mobile-q-card strong { display: block; font-size: var(--fs-helper); line-height: 1.55; }
   .mobile-kps { display: flex; flex-wrap: wrap; gap: 4px; margin: 8px 0; }
   .mobile-q-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 2px; border-top: 1px dashed var(--line); padding-top: 7px; }
   .editor-grid { grid-template-columns: 1fr; }

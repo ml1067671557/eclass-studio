@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <section class="files-page">
     <div class="page-head">
       <div>
@@ -138,10 +138,10 @@ onMounted(load);
 <style scoped>
 .files-page { max-width: 1000px; margin: 0 auto; padding: 10px clamp(20px, 3vw, 36px) 70px; }
 .page-head { display: flex; justify-content: space-between; align-items: flex-end; padding: 18px 0 22px; }
-.kicker { font-family: var(--mono); font-size: var(--fs-2xs); color: var(--coral); letter-spacing: .1em; }
+.kicker { font-family: var(--mono); font-size: var(--fs-2xs); color: var(--coral-text); letter-spacing: .1em; }
 .page-head h2 { font-size: clamp(28px, 3.3vw, 40px); letter-spacing: -.05em; margin: 8px 0 7px; }
-.page-head p { font-size: 11px; color: var(--muted); margin: 0; }
-.upload { position: relative; display: inline-flex; align-items: center; background: var(--coral); color: #fff; border-radius: 9px; padding: 9px 14px; font-size: 11px; font-weight: 700; cursor: pointer; }
+.page-head p { font-size: var(--fs-helper); color: var(--muted); margin: 0; }
+.upload { position: relative; display: inline-flex; align-items: center; background: var(--coral-text); color: #fff; border-radius: 9px; padding: 9px 14px; font-size: var(--fs-helper); font-weight: 700; cursor: pointer; }
 .upload input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
 .preview-shell { min-height: 320px; max-height: 68vh; overflow: auto; background: #faf8f5; border-radius: 10px; padding: 12px; }
 .preview-host { display: flex; flex-direction: column; align-items: center; gap: 12px; }

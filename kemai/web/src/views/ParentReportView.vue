@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <section class="report-page" v-loading="loading">
     <div class="page-head">
       <div>
@@ -175,9 +175,9 @@ onMounted(async () => {
 <style scoped>
 .report-page { max-width: 1000px; margin: 0 auto; padding: 10px clamp(20px, 3vw, 36px) 70px; }
 .page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; padding: 18px 0 24px; }
-.kicker { font-family: var(--mono); font-size: var(--fs-2xs); color: var(--coral); letter-spacing: .1em; }
+.kicker { font-family: var(--mono); font-size: var(--fs-2xs); color: var(--coral-text); letter-spacing: .1em; }
 .page-head h2 { font-size: clamp(30px, 3.5vw, 44px); letter-spacing: -.05em; margin: 8px 0 7px; }
-.page-head p { font-size: 11px; color: var(--muted); margin: 0; }
+.page-head p { font-size: var(--fs-helper); color: var(--muted); margin: 0; }
 .report-top { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; border-top: 1px solid var(--line); }
 .child-line { display: flex; align-items: center; gap: 10px; }
 .child-line > div { display: flex; flex-direction: column; gap: 2px; }
@@ -195,20 +195,20 @@ onMounted(async () => {
 .weak-list { display: grid; gap: 8px; margin-top: 10px; }
 .weak-list > div { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px dashed var(--line); }
 .weak-list > div:last-child { border-bottom: 0; }
-.weak-list span { width: 20px; height: 20px; display: grid; place-items: center; border-radius: 6px; background: var(--coral-soft); color: var(--coral-dark); font-family: var(--mono); font-size: 11px; }
+.weak-list span { width: 20px; height: 20px; display: grid; place-items: center; border-radius: 6px; background: var(--coral-soft); color: var(--coral-dark); font-family: var(--mono); font-size: var(--fs-helper); }
 .weak-list strong { font-size: 14px; }
 .weak-list small { margin-left: auto; color: var(--muted); font-size: 12px; }
 .next-action { background: var(--teal-soft); border-color: #cbe8e2; }
 .next-action h3 { margin: 6px 0 0; font-size: 16px; line-height: 1.6; }
 .sections { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
 .section-card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px; box-shadow: var(--shadow-soft); }
-.section-card h3 { font-size: 12px; margin: 0 0 7px; }
-.section-card p { font-size: 10px; line-height: 1.75; color: var(--muted); margin: 0; }
+.section-card h3 { font-size: var(--fs-body); margin: 0 0 7px; }
+.section-card p { font-size: var(--fs-caption); line-height: 1.75; color: var(--muted); margin: 0; }
 .action-card { margin-top: 16px; background: var(--yellow-soft); border: 1px solid #f5e5b8; border-radius: 18px; padding: 18px; }
-.action-card h3 { font-size: 12px; margin: 0 0 8px; }
+.action-card h3 { font-size: var(--fs-body); margin: 0 0 8px; }
 .action-card ul { list-style: none; margin: 0; padding: 0; }
-.action-card li { display: flex; gap: 8px; padding: 5px 0; border-top: 1px solid rgba(128,109,97,.12); font-size: 10px; color: #6d5f57; }
-.action-card li span { font-family: var(--mono); font-size: var(--fs-2xs); color: var(--coral); }
+.action-card li { display: flex; gap: 8px; padding: 5px 0; border-top: 1px solid rgba(128,109,97,.12); font-size: var(--fs-caption); color: #6d5f57; }
+.action-card li span { font-family: var(--mono); font-size: var(--fs-2xs); color: var(--coral-text); }
 @media (max-width: 760px) {
   .page-head { align-items: flex-start; flex-direction: column; }
   .head-actions { width: 100%; }

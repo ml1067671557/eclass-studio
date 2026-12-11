@@ -29,19 +29,19 @@ onMounted(async () => { loading.value = true; try { maps.value = await getMaps()
 <style scoped>
 .maps-page { max-width: 1000px; margin: 0 auto; padding: 10px clamp(20px, 3vw, 36px) 70px; }
 .page-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; padding: 18px 0 20px; }
-.kicker { font-family: var(--mono); font-size: var(--fs-2xs); color: var(--coral); }
+.kicker { font-family: var(--mono); font-size: var(--fs-2xs); color: var(--coral-text); }
 .page-head h1 { font-size: clamp(28px, 3.3vw, 40px); letter-spacing: -.05em; margin: 8px 0 5px; }
-.page-head p { font-size: 11px; color: var(--muted); margin: 0; }
+.page-head p { font-size: var(--fs-helper); color: var(--muted); margin: 0; }
 .periods { display: flex; gap: 5px; overflow-x: auto; padding-bottom: 8px; }
 .periods button { flex-shrink: 0; border: 1px solid var(--line); background: #fff; border-radius: 99px; padding: 5px 10px; font: inherit; font-size: var(--fs-2xs); color: var(--muted); }
-.periods button.active { color: var(--coral); border-color: var(--coral); background: var(--coral-soft); }
+.periods button.active { color: var(--coral-text); border-color: var(--coral); background: var(--coral-soft); }
 .map-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin-top: 8px; }
 .map-thumb { width: 100%; height: 120px; object-fit: cover; border-radius: 8px; margin-bottom: 8px; background: #f1e7d8; }
 .map-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 13px; cursor: pointer; box-shadow: var(--shadow-soft); }
 .map-card:hover { border-color: var(--coral); }
-.period { font-family: var(--mono); font-size: var(--fs-2xs); color: var(--teal); }
+.period { font-family: var(--mono); font-size: var(--fs-2xs); color: var(--teal-text); }
 .map-card h3 { font-size: 16px; margin: 5px 0; }
-.map-card p { font-size: 10px; color: var(--muted); line-height: 1.6; margin: 0 0 7px; }
-.map-card em { font-style: normal; font-size: var(--fs-2xs); color: var(--coral); }
-@media (max-width: 760px) { .page-head { flex-direction: column; align-items: flex-start; } .map-grid { grid-template-columns: 1fr; } }
+.map-card p { font-size: var(--fs-caption); color: var(--muted); line-height: 1.6; margin: 0 0 7px; }
+.map-card em { font-style: normal; font-size: var(--fs-2xs); color: var(--coral-text); }
+@media (max-width: 760px) { .page-head { flex-direction: column; align-items: flex-start; } .map-grid { grid-template-columns: 1fr; } .periods button { min-height: 36px; padding: 8px 12px; } }
 </style>

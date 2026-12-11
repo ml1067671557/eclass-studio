@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <section class="assign-page">
     <div class="page-head">
       <div>
@@ -64,16 +64,16 @@ onMounted(load);
 <style scoped>
 .assign-page { max-width: 980px; margin: 0 auto; padding: 10px clamp(20px, 3vw, 36px) 70px; }
 .page-head { display: flex; justify-content: space-between; align-items: flex-end; padding: 18px 0 22px; }
-.kicker { font-family: var(--mono); font-size: var(--fs-2xs); color: var(--coral); letter-spacing: .1em; }
+.kicker { font-family: var(--mono); font-size: var(--fs-2xs); color: var(--coral-text); letter-spacing: .1em; }
 .page-head h2 { font-size: clamp(28px, 3.3vw, 40px); letter-spacing: -.05em; margin: 8px 0 7px; }
-.page-head p { font-size: 11px; color: var(--muted); margin: 0; }
+.page-head p { font-size: var(--fs-helper); color: var(--muted); margin: 0; }
 .notices { background: var(--yellow-soft); border-radius: 14px; padding: 12px 14px; margin-bottom: 12px; }
-.notice { display: flex; gap: 8px; padding: 6px 0; cursor: pointer; font-size: 10px; border-top: 1px solid rgba(128,109,97,.12); }
+.notice { display: flex; gap: 8px; padding: 6px 0; cursor: pointer; font-size: var(--fs-caption); border-top: 1px solid rgba(128,109,97,.12); }
 .notice strong { color: var(--ink-2); white-space: nowrap; }
 .notice span { color: var(--muted); }
 .assignment-list { display: flex; flex-direction: column; gap: 8px; }
 .assignment { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; box-shadow: var(--shadow-soft); }
 .assignment h3 { font-size: 14px; margin: 4px 0; }
 .assignment p { font-size: var(--fs-2xs); color: var(--muted); margin: 0; }
-.status { font-family: var(--mono); font-size: var(--fs-2xs); color: var(--coral); }
+.status { font-family: var(--mono); font-size: var(--fs-2xs); color: var(--coral-text); }
 </style>

@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <section class="workspace">
     <div class="welcome">
       <div>
@@ -85,20 +85,20 @@ async function checkApi() {
 <style scoped>
 .workspace { max-width: 1180px; margin: 0 auto; padding: 10px clamp(20px, 3vw, 36px) 70px; }
 .welcome { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; padding: 18px 0 24px; }
-.kicker { font-family: var(--mono); font-size: var(--fs-2xs); letter-spacing: 0.1em; color: var(--coral); }
+.kicker { font-family: var(--mono); font-size: var(--fs-2xs); letter-spacing: 0.1em; color: var(--coral-text); }
 .welcome h2 { font-size: clamp(30px, 4vw, 46px); line-height: 1.1; letter-spacing: -0.05em; margin: 8px 0 8px; }
-.welcome p { font-size: 12px; color: var(--muted); margin: 0; }
+.welcome p { font-size: var(--fs-helper); color: var(--muted); margin: 0; }
 .card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 .card { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 20px; box-shadow: var(--shadow-soft); }
-.card-index { font-family: var(--mono); font-size: var(--fs-2xs); color: var(--coral); }
+.card-index { font-family: var(--mono); font-size: var(--fs-2xs); color: var(--coral-text); }
 .card h3 { font-size: 16px; margin: 14px 0 6px; letter-spacing: -0.02em; }
-.card p { font-size: 10px; line-height: 1.7; color: var(--muted); min-height: 36px; }
+.card p { font-size: var(--fs-caption); line-height: 1.7; color: var(--muted); min-height: 36px; }
 .card-tag { display: inline-flex; margin-top: 12px; padding: 3px 7px; border-radius: 99px; background: var(--surface-2); border: 1px solid var(--line); font-size: var(--fs-2xs); color: var(--muted); }
 .status-card { margin-top: 16px; padding: 22px; border-radius: 22px; background: var(--ink); color: #fff; display: grid; grid-template-columns: 1.2fr .8fr; gap: 22px; }
 .status-copy .kicker { color: var(--yellow); }
 .status-copy h3 { font-size: 20px; margin: 7px 0; letter-spacing: -0.03em; }
-.status-copy p { font-size: 10px; line-height: 1.8; color: #c7c9d1; margin: 0; max-width: 56ch; }
-.status-list { display: flex; flex-direction: column; gap: 10px; justify-content: center; font-size: 10px; color: #d8dae1; }
+.status-copy p { font-size: var(--fs-caption); line-height: 1.8; color: #c7c9d1; margin: 0; max-width: 56ch; }
+.status-list { display: flex; flex-direction: column; gap: 10px; justify-content: center; font-size: var(--fs-caption); color: #d8dae1; }
 .status-list span { display: flex; align-items: center; gap: 8px; }
 .status-list i { width: 6px; height: 6px; border-radius: 50%; background: var(--teal); }
 @media (max-width: 760px) {

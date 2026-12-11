@@ -4,64 +4,125 @@
   --surface-2: #fbf8f2;
   --ink: #242733;
   --ink-2: #3d404b;
-  --muted: #777a85;
-  --muted-2: #9699a2;
+  /* 5.20:1 on --bg, 5.75:1 on white (WCAG AA) */
+  --muted: #62666f;
+  /* 4.54:1 on --bg, 5.02:1 on white */
+  --muted-2: #6b6f7a;
   --line: #ece7de;
+  /* Decoration and large display accents only (3.01:1 on white) */
   --coral: #f26b4d;
-  --coral-dark: #d9583b;
+  /* Large display text on cream/white: 3.08:1 on --bg, 3.42:1 on white */
+  --coral-display: #e85f42;
+  /* Small coral text and primary fills: white text 5.42:1 */
+  --coral-text: #b8432a;
+  --coral-dark: #9c3522;
   --coral-soft: #ffe7de;
+  /* Keep the brand teal for fills; use --teal-text whenever teal is text */
   --teal: #2f8f86;
+  /* 5.38:1 on --bg, 5.96:1 on white */
+  --teal-text: #1f6f66;
   --teal-soft: #e1f4ef;
   --yellow: #f2c14e;
+  --yellow-text: #8a5b00;
   --yellow-soft: #fff3d2;
   --shadow-soft: 0 8px 24px rgba(36, 39, 51, .06);
-  --fs-2xs: 11px;
-  --fs-xs: 12px;
-  --fs-sm: 13px;
+  /* 4-step type scale: caption 12 / helper 13 / body 14 / display 22–44 */
+  --fs-caption: 12px;
+  --fs-helper: 13px;
+  --fs-body: 14px;
+  --fs-display: 22px;
+  /* Legacy names resolve to the scale so existing rules stay on it. */
+  --fs-2xs: var(--fs-caption);
+  --fs-xs: var(--fs-helper);
+  --fs-sm: var(--fs-body);
   --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   --sans: "MiSans", "HarmonyOS Sans", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
-  --el-color-primary: #f26b4d;
-  --el-color-primary-light-3: #f58f77;
-  --el-color-primary-light-5: #f8ad9b;
-  --el-color-primary-light-7: #fbd0c5;
-  --el-color-primary-light-8: #fde0d9;
-  --el-color-primary-light-9: #fff0eb;
-  --el-color-primary-dark-2: #d9583b;
+}
+
+/*
+ * Element Plus declares its :root variables in theme-chalk/base.css, which the
+ * component resolver injects after app.css. `:root:root` raises the
+ * specificity so the brand theme wins no matter the import order.
+ */
+:root:root {
+  --el-color-primary: #b8432a;
+  --el-color-primary-light-3: #cd7b6a;
+  --el-color-primary-light-5: #dba194;
+  --el-color-primary-light-7: #eac7bf;
+  --el-color-primary-light-8: #f1d9d4;
+  --el-color-primary-light-9: #f8ece9;
+  --el-color-primary-dark-2: #9c3522;
+  /* Semantic text colors readable at normal size on their light tints. */
+  --el-color-success: #1c7a43;
+  --el-color-success-light-9: #eef8f1;
+  --el-color-warning: #8a5b00;
+  --el-color-warning-light-9: #fdf6ec;
+  --el-color-danger: #b42318;
+  --el-color-danger-light-9: #fef0f0;
+  --el-color-error: #b42318;
+  --el-color-info: #4a4f5c;
+  --el-color-info-light-9: #f4f4f5;
   --el-border-radius-base: 10px;
   --el-font-family: var(--sans);
   --el-text-color-primary: var(--ink);
   --el-text-color-regular: var(--ink-2);
+  --el-text-color-secondary: var(--muted);
+  --el-text-color-placeholder: var(--muted-2);
+  --el-text-color-disabled: var(--muted-2);
+  --el-button-disabled-text-color: var(--muted-2);
   --el-border-color: var(--line);
+  --el-border-color-light: var(--line);
 }
 * { box-sizing: border-box; }
 html, body, #app { min-height: 100%; }
-body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 14px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: var(--fs-body); line-height: 1.65; -webkit-font-smoothing: antialiased; }
 button, input, textarea, select { font: inherit; }
 a { color: inherit; text-decoration: none; }
-.el-button--primary.is-link { color: var(--coral) !important; }
+.el-button--primary.is-link { color: var(--coral-text) !important; }
 .el-button--primary.is-link:hover { color: var(--coral-dark) !important; }
-.el-button--primary:not(.is-link) { background-color: var(--coral) !important; border-color: var(--coral) !important; }
-.el-button--primary:not(.is-link):hover, .el-button--primary:not(.is-link):focus { background-color: var(--coral-dark) !important; border-color: var(--coral-dark) !important; }
+.el-button--primary:not(.is-link):not(.is-plain) { background-color: var(--coral-text) !important; border-color: var(--coral-text) !important; }
+.el-button--primary:not(.is-link):not(.is-plain):hover, .el-button--primary:not(.is-link):not(.is-plain):focus { background-color: var(--coral-dark) !important; border-color: var(--coral-dark) !important; }
+.el-alert--error .el-alert__title { color: #a4261d; }
+.el-alert--error .el-alert__description { color: #7c2a22; }
 .el-dialog { max-width: 94vw; border-radius: 16px; overflow: hidden; }
 .el-dialog__header { padding: 18px 22px 12px; margin-right: 0; border-bottom: 1px solid var(--line); }
 .el-dialog__title { font-size: 16px; font-weight: 700; letter-spacing: -.02em; }
 .el-dialog__body { padding: 16px 22px; }
 .el-dialog__footer { padding: 12px 22px 18px; border-top: 1px solid var(--line); }
 .el-form-item { margin-bottom: 16px; }
-.el-form-item__label { font-size: 12px; font-weight: 600; color: var(--ink-2); line-height: 1.5; margin-bottom: 6px !important; }
-.el-input__wrapper, .el-select__wrapper { min-height: 36px; border-radius: 10px; padding: 1px 12px; box-shadow: 0 0 0 1px var(--line) inset; }
+.el-form-item__label { font-size: var(--fs-caption); font-weight: 600; color: var(--ink-2); line-height: 1.5; margin-bottom: 6px !important; }
+.el-form-item__error { font-size: var(--fs-caption); }
+.el-input__wrapper.el-input__wrapper, .el-select__wrapper.el-select__wrapper { min-height: 36px; border-radius: 10px; padding: 1px 12px; box-shadow: 0 0 0 1px var(--line) inset; }
 .el-input__wrapper.is-focus, .el-select__wrapper.is-focused { box-shadow: 0 0 0 1px var(--coral) inset; }
-.el-input__inner, .el-select__placeholder { font-size: 13px; }
-.el-textarea__inner { border-radius: 10px; padding: 10px 12px; font-size: 13px; line-height: 1.7; box-shadow: 0 0 0 1px var(--line) inset; }
+.el-input__inner, .el-select__placeholder { font-size: var(--fs-helper); }
+.el-textarea__inner { border-radius: 10px; padding: 10px 12px; font-size: var(--fs-helper); line-height: 1.7; box-shadow: 0 0 0 1px var(--line) inset; }
 .el-textarea__inner:focus { box-shadow: 0 0 0 1px var(--coral) inset; }
 .el-input-number { border-radius: 10px; }
 .el-button { border-radius: 9px; font-weight: 600; }
-.el-table { font-size: 12px; }
+.el-table { font-size: var(--fs-helper); }
 .el-table th.el-table__cell { background: var(--surface-2); color: var(--ink-2); font-weight: 600; }
 .el-table td.el-table__cell, .el-table th.el-table__cell { padding: 9px 0; }
+.el-tag { --el-tag-text-color: var(--coral-text); }
+.el-tag.el-tag--success { --el-tag-text-color: var(--el-color-success); }
+.el-tag.el-tag--warning { --el-tag-text-color: var(--el-color-warning); }
+.el-tag.el-tag--danger { --el-tag-text-color: var(--el-color-danger); }
+.el-tag.el-tag--info { --el-tag-text-color: var(--el-color-info); }
+.row-more-menu .el-dropdown-menu__item { font-size: var(--fs-helper); }
+.row-more-menu .menu-warn { color: var(--yellow-text); }
+.row-more-menu .menu-danger { color: var(--el-color-danger); }
 @media (max-width: 760px) {
-  .kicker { font-size: 11px !important; }
-  .route-station small, .wrong-meta, .answer-preview, .paper-option span, .paper-option em, .goal-copy p { font-size: 11px !important; }
+  .kicker { font-size: var(--fs-caption) !important; }
+  .route-station small, .wrong-meta, .answer-preview, .paper-option span, .paper-option em, .goal-copy p { font-size: var(--fs-caption) !important; }
+  /* Mobile hit areas: keep the visual density, enlarge the tappable box. */
+  .el-button { min-height: 36px; }
+  .el-button.is-link { min-width: 40px; padding: 6px 8px; }
+  .el-select__wrapper.el-select__wrapper, .el-input__wrapper.el-input__wrapper { min-height: 36px !important; }
+  .el-select.el-select--small .el-select__wrapper, .el-input.el-input--small .el-input__wrapper, .el-input-number--small .el-input__wrapper { min-height: 36px !important; }
+  .el-pagination button, .el-pagination .el-pager li { min-width: 40px; height: 36px; line-height: 36px; }
+  .el-pagination button.btn-prev, .el-pagination button.btn-next, .el-pagination--small button.btn-prev, .el-pagination--small button.btn-next { min-width: 40px !important; height: 36px !important; }
+  .el-pagination--small .el-pager li { min-width: 40px !important; height: 36px !important; line-height: 36px !important; }
+  .el-tabs__item { min-height: 40px; }
+  .el-dropdown-menu__item { min-height: 40px; }
 }
 ::selection { background: var(--coral); color: #fff; }
 :focus-visible { outline: 2px solid var(--coral); outline-offset: 3px; }

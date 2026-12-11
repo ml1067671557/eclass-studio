@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <section class="admin-page">
     <header class="page-head"><div><span class="kicker">管理员 · 内容待整理</span><h1>缺答案，不混进正式题。</h1><p>先补齐答案与解析，再转为正式内容。</p></div><el-button @click="load">刷新</el-button></header>
     <div class="filter-row"><el-radio-group v-model="state" @change="load"><el-radio-button value="ALL">待整理</el-radio-button><el-radio-button value="MISSING_ANSWER">缺答案</el-radio-button><el-radio-button value="READY">已就绪</el-radio-button></el-radio-group></div>
@@ -24,11 +24,11 @@ onMounted(load);
 <style scoped>
 .admin-page { max-width: 1100px; margin: 0 auto; padding: 10px clamp(20px, 3vw, 40px) 70px; }
 .page-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; padding: 18px 0 20px; }
-.kicker { font-family: var(--mono); font-size: var(--fs-2xs); color: var(--coral); }
+.kicker { font-family: var(--mono); font-size: var(--fs-2xs); color: var(--coral-text); }
 .page-head h1 { font-size: clamp(28px, 3.3vw, 42px); letter-spacing: -.05em; margin: 8px 0 5px; }
-.page-head p { font-size: 11px; color: var(--muted); margin: 0; }
+.page-head p { font-size: var(--fs-helper); color: var(--muted); margin: 0; }
 .filter-row { margin-bottom: 10px; }
 .table-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow-soft); }
-.done { font-size: var(--fs-2xs); color: var(--teal); }
+.done { font-size: var(--fs-2xs); color: var(--teal-text); }
 @media (max-width: 760px) { .page-head { flex-direction: column; align-items: flex-start; } }
 </style>

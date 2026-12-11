@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <section class="report-page" v-loading="loading">
     <header class="report-head">
       <div>
@@ -104,15 +104,15 @@ onMounted(async () => {
 <style scoped>
 .report-page { max-width: 1040px; margin: 0 auto; padding: 10px clamp(20px, 3vw, 40px) 70px; }
 .report-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; padding: 18px 0 22px; }
-.kicker { font-family: var(--mono); font-size: var(--fs-2xs); color: var(--coral); letter-spacing: .1em; }
+.kicker { font-family: var(--mono); font-size: var(--fs-2xs); color: var(--coral-text); letter-spacing: .1em; }
 .report-head h1 { font-size: clamp(30px, 3.4vw, 44px); letter-spacing: -.06em; margin: 8px 0 8px; }
-.report-head p { margin: 0; font-size: 11px; color: var(--muted); }
+.report-head p { margin: 0; font-size: var(--fs-helper); color: var(--muted); }
 .report-hero { display: flex; justify-content: space-between; gap: 20px; background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 22px; box-shadow: var(--shadow-soft); }
 .hero-main { min-width: 220px; }
 .hero-main > span { font-size: var(--fs-2xs); color: var(--muted); letter-spacing: .08em; }
-.hero-main strong { display: block; font-family: var(--mono); font-size: clamp(52px, 7vw, 78px); line-height: 1; letter-spacing: -.08em; margin: 8px 0; color: var(--coral); }
+.hero-main strong { display: block; font-family: var(--mono); font-size: clamp(52px, 7vw, 78px); line-height: 1; letter-spacing: -.08em; margin: 8px 0; color: var(--coral-text); }
 .hero-main strong small { font-size: 24px; margin-left: 2px; }
-.hero-main p { font-size: 10px; color: var(--muted); margin: 0; }
+.hero-main p { font-size: var(--fs-caption); color: var(--muted); margin: 0; }
 .hero-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 22px; align-content: center; flex: 1; max-width: 370px; }
 .hero-stats div { display: flex; flex-direction: column; gap: 3px; border-left: 1px solid var(--line); padding-left: 12px; }
 .hero-stats strong { font-family: var(--mono); font-size: 22px; }
@@ -120,7 +120,7 @@ onMounted(async () => {
 .goal-report { display: grid; grid-template-columns: auto 1fr auto; gap: 10px 14px; align-items: center; background: #fff7f2; border: 1px solid rgba(242,107,77,.18); border-radius: 13px; padding: 11px 14px; margin-top: 12px; }
 .goal-report strong { display: block; font-size: 15px; margin-top: 2px; }
 .goal-report small { display: block; font-size: var(--fs-2xs); color: var(--muted); }
-.retry-note { font-size: var(--fs-2xs); color: var(--teal); white-space: nowrap; }
+.retry-note { font-size: var(--fs-2xs); color: var(--teal-text); white-space: nowrap; }
 .coverage-strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 12px; padding: 10px 14px; background: #fff; border: 1px solid var(--line); border-radius: 13px; box-shadow: var(--shadow-soft); }
 .coverage-strip div { border-left: 1px solid var(--line); padding-left: 10px; }
 .coverage-strip div:first-child { border-left: 0; padding-left: 0; }
@@ -128,7 +128,7 @@ onMounted(async () => {
 .coverage-strip span { font-size: var(--fs-2xs); color: var(--muted); }
 .report-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 12px; margin-top: 12px; }
 .river-card, .actions-card, .points-card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px; box-shadow: var(--shadow-soft); }
-.card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-family: var(--mono); font-size: 11px; }
+.card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-family: var(--mono); font-size: var(--fs-helper); }
 .card-head small { font-family: inherit; font-size: var(--fs-2xs); color: var(--muted); }
 .river { height: 160px; display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; padding-top: 15px; }
 .river-col { flex: 1; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 5px; }
@@ -142,20 +142,20 @@ onMounted(async () => {
 .actions-card .card-head { margin-bottom: 3px; }
 .action { display: flex; justify-content: space-between; align-items: center; gap: 8px; text-align: left; border: 1px solid var(--line); background: #fcfaf7; border-radius: 11px; padding: 10px; cursor: pointer; font: inherit; color: var(--ink); transition: border-color .2s, transform .2s; }
 .action:hover { border-color: var(--coral); transform: translateX(2px); }
-.action strong { display: block; font-size: 11px; }
+.action strong { display: block; font-size: var(--fs-helper); }
 .action span { display: block; margin-top: 3px; font-size: var(--fs-2xs); color: var(--muted); }
-.action em { font-style: normal; color: var(--coral); }
+.action em { font-style: normal; color: var(--coral-text); }
 .points-card { margin-top: 12px; }
 .point-note { font-size: var(--fs-2xs); color: var(--muted); margin: -4px 0 10px; }
 .point-list { display: flex; flex-direction: column; gap: 11px; margin-top: 14px; }
 .point-row { display: grid; grid-template-columns: 190px 1fr 52px; align-items: center; gap: 10px; }
-.point-label strong { display: block; font-size: 11px; }
+.point-label strong { display: block; font-size: var(--fs-helper); }
 .point-label span { display: block; margin-top: 2px; font-size: var(--fs-2xs); color: var(--muted); }
 .point-track { height: 6px; border-radius: 99px; background: #f1ece5; overflow: hidden; }
 .point-track i { display: block; height: 100%; border-radius: 99px; background: var(--teal); }
 .point-track i.mid { background: var(--coral); }
 .point-track i.weak { background: #c04842; }
-.point-rate { font-family: var(--mono); font-size: 10px; text-align: right; color: var(--muted); }
+.point-rate { font-family: var(--mono); font-size: var(--fs-caption); text-align: right; color: var(--muted); }
 @media (max-width: 760px) {
   .report-head { flex-direction: column; align-items: flex-start; }
   .report-hero { flex-direction: column; gap: 16px; }

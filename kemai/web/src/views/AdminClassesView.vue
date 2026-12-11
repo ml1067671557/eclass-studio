@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <section class="admin-page">
     <header class="page-head">
       <div><span class="kicker">管理员 · 班级</span><h1>班级概览</h1><p>看每个班的人数、本周活跃和整体正确率。</p></div>
@@ -87,13 +87,13 @@ onMounted(load);
 <style scoped>
 .admin-page { max-width: 1100px; margin: 0 auto; padding: 10px clamp(20px, 3vw, 40px) 70px; }
 .page-head { padding: 18px 0 22px; }
-.kicker { font-family: var(--mono); font-size: var(--fs-2xs); color: var(--coral); letter-spacing: .1em; }
+.kicker { font-family: var(--mono); font-size: var(--fs-2xs); color: var(--coral-text); letter-spacing: .1em; }
 .page-head h1 { font-size: clamp(30px, 3.4vw, 44px); letter-spacing: -.06em; margin: 8px 0 7px; }
-.page-head p { font-size: 11px; color: var(--muted); margin: 0; }
+.page-head p { font-size: var(--fs-helper); color: var(--muted); margin: 0; }
 .head-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .class-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .class-card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 17px; box-shadow: var(--shadow-soft); }
-.class-grade { font-family: var(--mono); font-size: var(--fs-2xs); color: var(--coral); }
+.class-grade { font-family: var(--mono); font-size: var(--fs-2xs); color: var(--coral-text); }
 .class-card h2 { font-size: 20px; letter-spacing: -.04em; margin: 7px 0 14px; }
 .class-metrics { display: flex; gap: 22px; }
 .class-metrics div { display: flex; flex-direction: column; gap: 2px; }

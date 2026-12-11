@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <section class="records-page">
     <header class="page-head">
       <div><span class="kicker">学生空间 · 学习记录</span><h1>按知识点，看自己练过什么。</h1><p>作答次数、正确率、错题和最近一次练习。</p></div>
@@ -57,13 +57,13 @@ onMounted(load);
 <style scoped>
 .records-page { max-width: 960px; margin: 0 auto; padding: 10px clamp(20px, 3vw, 36px) 70px; }
 .page-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; padding: 18px 0 22px; }
-.kicker { font-family: var(--mono); font-size: var(--fs-2xs); color: var(--coral); letter-spacing: .1em; }
+.kicker { font-family: var(--mono); font-size: var(--fs-2xs); color: var(--coral-text); letter-spacing: .1em; }
 .page-head h1 { font-size: clamp(27px, 3.3vw, 40px); letter-spacing: -.05em; margin: 8px 0 5px; }
-.page-head p { font-size: 11px; color: var(--muted); margin: 0; }
+.page-head p { font-size: var(--fs-helper); color: var(--muted); margin: 0; }
 .record-list { display: flex; flex-direction: column; gap: 8px; }
 .record-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; box-shadow: var(--shadow-soft); }
 .record-top { display: flex; justify-content: space-between; gap: 12px; }
-.period { font-family: var(--mono); font-size: var(--fs-2xs); color: var(--coral); }
+.period { font-family: var(--mono); font-size: var(--fs-2xs); color: var(--coral-text); }
 .record-top h3 { font-size: 14px; margin: 3px 0; }
 .record-top p { font-size: var(--fs-2xs); color: var(--muted); margin: 0; }
 .record-stats { text-align: right; flex-shrink: 0; }
@@ -75,10 +75,10 @@ onMounted(load);
 .answers { border-top: 1px dashed var(--line); margin-top: 8px; padding-top: 8px; }
 .answer-row { display: flex; gap: 8px; padding: 7px 0; border-top: 1px solid var(--line); }
 .answer-row:first-child { border-top: 0; }
-.answer-mark { flex-shrink: 0; width: 20px; height: 20px; border-radius: 6px; display: grid; place-items: center; font-size: var(--fs-2xs); background: var(--teal-soft); color: var(--teal); }
+.answer-mark { flex-shrink: 0; width: 20px; height: 20px; border-radius: 6px; display: grid; place-items: center; font-size: var(--fs-2xs); background: var(--teal-soft); color: var(--teal-text); }
 .answer-mark.no { background: var(--coral-soft); color: var(--coral-dark); }
 .answer-row > div { min-width: 0; }
-.answer-row strong { display: block; font-size: 10px; line-height: 1.5; }
+.answer-row strong { display: block; font-size: var(--fs-caption); line-height: 1.5; }
 .answer-row small { display: block; font-size: var(--fs-2xs); color: var(--muted); margin-top: 2px; }
 @media (max-width: 760px) { .page-head { flex-direction: column; align-items: flex-start; } .record-top { flex-direction: column; } .record-stats { text-align: left; } }
 </style>

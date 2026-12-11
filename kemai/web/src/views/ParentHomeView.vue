@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <section class="parent-page">
     <div class="page-head">
       <div>
@@ -183,7 +183,7 @@ onMounted(refresh);
 .summary-head { display: flex; justify-content: space-between; gap: 14px; align-items: flex-start; }
 .summary-head-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .summary-head h3 { margin: 6px 0 0; font-size: 18px; line-height: 1.5; }
-.summary-stats { display: flex; gap: 18px; flex-wrap: wrap; margin: 14px 0; padding: 10px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+.summary-stats { display: flex; gap: 18px; flex-wrap: wrap; margin: 14px 0; padding: 10px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); color: var(--muted); font-size: var(--fs-helper); }
 .summary-stats strong { color: var(--ink); font-size: 20px; margin-right: 3px; }
 .summary-body { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
 .summary-body ol { margin: 7px 0 0; padding-left: 20px; font-size: 13px; line-height: 1.9; }
@@ -192,9 +192,9 @@ onMounted(refresh);
 .summary-actions { display: flex; gap: 8px; margin-top: 12px; }
 @media (max-width: 760px) { .summary-body { grid-template-columns: 1fr; gap: 12px; } .summary-head { flex-direction: column; } }
 .page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; padding: 18px 0 24px; }
-.kicker { font-family: var(--mono); font-size: var(--fs-2xs); color: var(--coral); letter-spacing: .1em; }
+.kicker { font-family: var(--mono); font-size: var(--fs-2xs); color: var(--coral-text); letter-spacing: .1em; }
 .page-head h2 { font-size: clamp(30px, 3.5vw, 44px); letter-spacing: -.05em; margin: 8px 0 7px; }
-.page-head p { font-size: 11px; color: var(--muted); margin: 0; }
+.page-head p { font-size: var(--fs-helper); color: var(--muted); margin: 0; }
 .child-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .child-card { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 18px; box-shadow: var(--shadow-soft); }
 .child-top { display: flex; align-items: center; gap: 10px; }
@@ -207,12 +207,12 @@ onMounted(refresh);
 .receipt-list { max-height: 55vh; overflow: auto; }
 .receipt { padding: 10px 0; border-top: 1px solid var(--line); }
 .receipt .kicker { font-size: var(--fs-2xs); }
-.receipt strong { display: block; font-size: 11px; margin: 4px 0; }
-.receipt p { font-size: 10px; color: var(--ink-2); line-height: 1.7; margin: 0; }
+.receipt strong { display: block; font-size: var(--fs-helper); margin: 4px 0; }
+.receipt p { font-size: var(--fs-caption); color: var(--ink-2); line-height: 1.7; margin: 0; }
 .goal-current { background: var(--yellow-soft); border-radius: 12px; padding: 12px; margin-bottom: 12px; }
 .goal-current span, .goal-current small { display: block; font-size: var(--fs-2xs); color: var(--muted); }
 .goal-current strong { display: block; font-family: var(--mono); font-size: 24px; margin: 4px 0; }
-.goal-current p { font-size: 10px; color: var(--ink-2); margin: 6px 0 0; }
+.goal-current p { font-size: var(--fs-caption); color: var(--ink-2); margin: 6px 0 0; }
 .child-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; }
 .archive-note { font-size: var(--fs-2xs); color: var(--muted-2); }
 @media (max-width: 760px) {

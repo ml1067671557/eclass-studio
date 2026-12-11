@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <section class="timeline-page">
     <div class="page-head">
       <div>
@@ -95,9 +95,9 @@ onMounted(async () => {
 <style scoped>
 .timeline-page { max-width: 1080px; margin: 0 auto; padding: 10px clamp(20px, 3vw, 36px) 70px; }
 .page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; padding: 18px 0 22px; }
-.kicker { font-family: var(--mono); font-size: var(--fs-2xs); color: var(--coral); letter-spacing: .1em; }
+.kicker { font-family: var(--mono); font-size: var(--fs-2xs); color: var(--coral-text); letter-spacing: .1em; }
 .page-head h2 { font-size: clamp(28px, 3.4vw, 42px); letter-spacing: -.05em; margin: 8px 0 7px; }
-.page-head p { font-size: 11px; color: var(--muted); margin: 0; }
+.page-head p { font-size: var(--fs-helper); color: var(--muted); margin: 0; }
 .rail-actions { display: flex; align-items: center; gap: 8px; }
 .rail-count { font-family: var(--mono); font-size: var(--fs-2xs); color: var(--muted); }
 .timeline-wrap { border-top: 1px solid var(--line); padding-top: 14px; }
@@ -105,28 +105,28 @@ onMounted(async () => {
 .rail-item { position: relative; min-width: 82px; padding: 10px 8px; border: 0; background: none; color: var(--muted); display: flex; flex-direction: column; align-items: flex-start; gap: 2px; border-radius: 10px; }
 .rail-item:hover { background: #fff; }
 .rail-item.active { color: var(--ink); background: #fff; box-shadow: var(--shadow-soft); }
-.rail-item.done { color: var(--teal); }
+.rail-item.done { color: var(--teal-text); }
 .rail-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; margin-bottom: 4px; }
-.rail-item strong { font-size: 12px; }
+.rail-item strong { font-size: var(--fs-helper); }
 .rail-item small { font-family: var(--mono); font-size: var(--fs-2xs); opacity: .7; }
 .period-card { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: clamp(18px, 3vw, 28px); box-shadow: var(--shadow-soft); }
 .period-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .period-top h3 { font-size: clamp(28px, 4vw, 46px); letter-spacing: -.06em; margin: 6px 0 0; }
 .order { font-family: var(--mono); font-size: var(--fs-2xs); color: var(--muted); padding-top: 4px; }
-.summary { max-width: 45em; font-size: 12px; line-height: 1.8; color: var(--ink-2); margin: 14px 0; }
-.capital { display: flex; align-items: center; gap: 8px; background: var(--bg); border-radius: 10px; padding: 8px 11px; font-size: 10px; color: var(--muted); }
+.summary { max-width: 45em; font-size: var(--fs-body); line-height: 1.8; color: var(--ink-2); margin: 14px 0; }
+.capital { display: flex; align-items: center; gap: 8px; background: var(--bg); border-radius: 10px; padding: 8px 11px; font-size: var(--fs-caption); color: var(--muted); }
 .capital strong { color: var(--ink-2); font-weight: 600; }
 .map-link { margin-left: auto; padding: 0; }
 .period-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 18px; margin-top: 18px; }
-.period-grid h4 { font-size: 10px; color: var(--muted); margin: 0 0 7px; }
-.period-grid ul { margin: 0; padding-left: 16px; color: var(--muted); font-size: 10px; line-height: 1.8; }
+.period-grid h4 { font-size: var(--fs-caption); color: var(--muted); margin: 0 0 7px; }
+.period-grid ul { margin: 0; padding-left: 16px; color: var(--muted); font-size: var(--fs-caption); line-height: 1.8; }
 .people { display: flex; flex-wrap: wrap; gap: 5px; }
-.people span { font-size: var(--fs-2xs); color: var(--teal); background: var(--teal-soft, #e7f1ee); border-radius: 99px; padding: 4px 8px; }
+.people span { font-size: var(--fs-2xs); color: var(--teal-text); background: var(--teal-soft, #e7f1ee); border-radius: 99px; padding: 4px 8px; }
 .influence { margin-top: 18px; border-left: 2px solid var(--coral); padding: 1px 0 1px 12px; }
-.influence span { font-family: var(--mono); font-size: var(--fs-2xs); color: var(--coral); }
-.influence p { font-size: 10px; line-height: 1.7; color: #6d5f57; margin: 4px 0 0; }
+.influence span { font-family: var(--mono); font-size: var(--fs-2xs); color: var(--coral-text); }
+.influence p { font-size: var(--fs-caption); line-height: 1.7; color: #6d5f57; margin: 4px 0 0; }
 .sources { margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap; align-items: baseline; font-size: var(--fs-2xs); color: var(--muted); }
-.sources span { font-family: var(--mono); color: var(--coral); }
+.sources span { font-family: var(--mono); color: var(--coral-text); }
 .sources p { margin: 0; }
 @media (max-width: 760px) {
   .page-head { align-items: flex-start; flex-direction: column; }

@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <section class="admin-page">
     <div class="page-head">
       <div>
@@ -544,11 +544,11 @@ onMounted(async () => {
 .admin-page { max-width: 1180px; margin: 0 auto; padding: 10px clamp(20px, 3vw, 36px) 70px; }
 .page-head { display: flex; justify-content: space-between; gap: 18px; align-items: flex-end; padding: 18px 0 22px; }
 .head-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-.kicker { font-family: var(--mono); font-size: var(--fs-2xs); color: var(--coral); letter-spacing: .1em; }
+.kicker { font-family: var(--mono); font-size: var(--fs-2xs); color: var(--coral-text); letter-spacing: .1em; }
 .page-head h2 { font-size: clamp(28px, 3.3vw, 40px); letter-spacing: -.05em; margin: 8px 0 7px; }
-.page-head p { font-size: 11px; color: var(--muted); margin: 0; }
+.page-head p { font-size: var(--fs-helper); color: var(--muted); margin: 0; }
 .tabs { display: flex; gap: 6px; margin-bottom: 12px; }
-.tab { padding: 8px 13px; border-radius: 99px; background: transparent; color: var(--muted); font-size: 11px; }
+.tab { padding: 8px 13px; border-radius: 99px; background: transparent; color: var(--muted); font-size: var(--fs-helper); }
 .tab span { font-family: var(--mono); font-size: var(--fs-2xs); opacity: .65; }
 .tab.active { background: var(--ink); color: #fff; }
 .panel { background: #fff; border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow-soft); overflow: hidden; }
@@ -561,16 +561,16 @@ onMounted(async () => {
 .user-table { width: 100%; }
 .user-cell { display: flex; align-items: center; gap: 8px; }
 .user-cell > span:last-child { display: flex; flex-direction: column; line-height: 1.3; }
-.user-cell strong { font-size: 11px; }
+.user-cell strong { font-size: var(--fs-helper); }
 .user-cell small { font-size: var(--fs-2xs); color: var(--muted); }
-.avatar { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--coral-soft); color: var(--coral-dark); font-weight: 800; font-size: 10px; }
+.avatar { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--coral-soft); color: var(--coral-dark); font-weight: 800; font-size: var(--fs-caption); }
 .actions { display: flex; gap: 3px; flex-wrap: wrap; }
 .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
 .batch-result-head { display: flex; justify-content: space-between; align-items: center; margin: 14px 0 8px; }
 .renew-hint { color: var(--muted); font-size: 13px; margin: 0 0 12px; }
 @media (max-width: 760px) { .form-grid { grid-template-columns: 1fr; } }
 .pager { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-top: 1px solid var(--line); font-size: var(--fs-2xs); color: var(--muted); }
-.dialog-form :deep(.el-form-item__label) { font-size: 11px; }
+.dialog-form :deep(.el-form-item__label) { font-size: var(--fs-helper); }
 .expiry { font-size: var(--fs-2xs); color: var(--muted); }
 .field-hint { font-size: var(--fs-2xs); color: var(--muted); margin-top: 4px; }
 .binding-panel .toolbar { align-items: center; }
