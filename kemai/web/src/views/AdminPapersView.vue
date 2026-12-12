@@ -1,7 +1,7 @@
 <template>
   <section class="admin-page">
     <header class="page-head">
-      <div><span class="kicker">管理员 · 试卷资产</span><h1>周测卷，不再临时拼。</h1><p>一套卷就是一份可复用资产：题量、时长、满分、及格线固定下来。</p></div>
+      <div><span class="kicker">管理员 · 试卷资产</span><h2>周测卷，不再临时拼。</h2><p>一套卷就是一份可复用资产：题量、时长、满分、及格线固定下来。</p></div>
       <el-button type="primary" @click="openCreate">生成一套周测</el-button>
     </header>
     <div class="paper-grid" v-loading="loading">
@@ -58,14 +58,14 @@ onMounted(load);
 <style scoped>
 .admin-page { max-width: 1060px; margin: 0 auto; padding: 10px clamp(20px, 3vw, 40px) 70px; }
 .page-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; padding: 18px 0 22px; }
-.kicker { font-family: var(--mono); font-size: var(--fs-2xs); color: var(--coral); letter-spacing: .1em; }
-.page-head h1 { font-size: clamp(30px, 3.4vw, 44px); letter-spacing: -.06em; margin: 8px 0 7px; }
-.page-head p { font-size: 11px; color: var(--muted); margin: 0; }
+.kicker { font-family: var(--mono); font-size: var(--fs-2xs); color: var(--coral-text); letter-spacing: .1em; }
+.page-head h2 { font-size: clamp(30px, 3.4vw, 44px); letter-spacing: -.06em; margin: 8px 0 7px; }
+.page-head p { font-size: var(--fs-helper); color: var(--muted); margin: 0; }
 .paper-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
 .paper-card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px; box-shadow: var(--shadow-soft); }
-.paper-kicker { font-family: var(--mono); font-size: var(--fs-2xs); color: var(--teal); }
+.paper-kicker { font-family: var(--mono); font-size: var(--fs-2xs); color: var(--teal-text); }
 .paper-card h2 { font-size: 17px; margin: 6px 0; }
-.paper-card p { font-size: 10px; color: var(--muted); margin: 0; }
-.dialog-hint { font-size: 10px; color: var(--muted); }
+.paper-card p { font-size: var(--fs-caption); color: var(--muted); margin: 0; }
+.dialog-hint { font-size: var(--fs-caption); color: var(--muted); }
 @media (max-width: 760px) { .page-head { flex-direction: column; align-items: flex-start; } .paper-grid { grid-template-columns: 1fr; } }
 </style>

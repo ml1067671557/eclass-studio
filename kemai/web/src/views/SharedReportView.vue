@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <main class="share-page" v-loading="loading">
     <header class="share-head">
       <div class="brand"><span>课</span><strong>课脉 KEMAI</strong></div>
@@ -46,24 +46,24 @@ onMounted(async () => {
 .share-page { max-width: 780px; margin: 0 auto; padding: 26px clamp(20px, 5vw, 48px) 60px; background: #f6f3ee; min-height: 100vh; }
 .share-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 42px; }
 .brand { display: flex; align-items: center; gap: 8px; }
-.brand span { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 10px; background: var(--coral); color: #fff; font-weight: 800; }
+.brand span { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 10px; background: var(--coral-text); color: #fff; font-weight: 800; }
 .brand strong { font-size: 14px; letter-spacing: -.03em; }
-.eyebrow { font-family: var(--mono); font-size: var(--fs-2xs); color: var(--coral); letter-spacing: .08em; }
+.eyebrow { font-family: var(--mono); font-size: var(--fs-2xs); color: var(--coral-text); letter-spacing: .08em; }
 h1 { font-size: clamp(32px, 6vw, 54px); letter-spacing: -.06em; line-height: 1.1; margin: 10px 0 8px; }
-.lead { font-size: 11px; color: var(--muted); margin: 0 0 26px; }
+.lead { font-size: var(--fs-helper); color: var(--muted); margin: 0 0 26px; }
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 16px 0; }
 .stats div { display: flex; flex-direction: column; gap: 3px; }
 .stats strong { font-family: var(--mono); font-size: 25px; }
 .stats span { font-size: var(--fs-2xs); color: var(--muted); }
 .diagnosis { margin-top: 22px; background: var(--yellow-soft); border-radius: 14px; padding: 18px; }
-.diagnosis span { font-family: var(--mono); font-size: var(--fs-2xs); color: var(--coral); }
+.diagnosis span { font-family: var(--mono); font-size: var(--fs-2xs); color: var(--coral-text); }
 .diagnosis h2 { font-size: 18px; line-height: 1.6; letter-spacing: -.03em; margin: 8px 0 0; }
 .sections { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-top: 12px; }
 .sections article, .actions { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px; box-shadow: var(--shadow-soft); }
-.sections h3, .actions h3 { font-size: 12px; margin: 0 0 7px; }
-.sections p { font-size: 10px; line-height: 1.7; color: var(--muted); margin: 0; }
+.sections h3, .actions h3 { font-size: var(--fs-body); margin: 0 0 7px; }
+.sections p { font-size: var(--fs-caption); line-height: 1.7; color: var(--muted); margin: 0; }
 .actions { margin-top: 12px; }
-.actions ol { margin: 0; padding-left: 18px; font-size: 10px; line-height: 1.8; color: var(--ink-2); }
+.actions ol { margin: 0; padding-left: 18px; font-size: var(--fs-caption); line-height: 1.8; color: var(--ink-2); }
 .foot { font-size: var(--fs-2xs); color: var(--muted); margin-top: 24px; text-align: center; }
 @media (max-width: 640px) { .stats { grid-template-columns: 1fr 1fr; } .sections { grid-template-columns: 1fr; } .share-head { margin-bottom: 26px; } }
 @media print { .share-head .el-button { display: none; } .share-page { max-width: none; } }

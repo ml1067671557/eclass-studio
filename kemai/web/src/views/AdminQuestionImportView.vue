@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <section class="import-page">
     <div class="page-head">
       <div>
@@ -235,45 +235,45 @@ onMounted(loadBatches);
 <style scoped>
 .import-page { max-width: 1080px; margin: 0 auto; padding: 10px clamp(20px, 3vw, 40px) 70px; }
 .page-head { display: flex; justify-content: space-between; align-items: flex-end; padding: 18px 0 20px; }
-.kicker { font-family: var(--mono); font-size: var(--fs-2xs); color: var(--coral); letter-spacing: .1em; }
+.kicker { font-family: var(--mono); font-size: var(--fs-2xs); color: var(--coral-text); letter-spacing: .1em; }
 .page-head h2 { font-size: clamp(30px, 3.4vw, 44px); letter-spacing: -.06em; margin: 8px 0 7px; }
-.page-head p { font-size: 11px; color: var(--muted); margin: 0; }
+.page-head p { font-size: var(--fs-helper); color: var(--muted); margin: 0; }
 .format-card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; margin-bottom: 10px; box-shadow: var(--shadow-soft); }
 .format-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
 .format-head strong { font-size: 13px; }
 .format-head span { font-size: var(--fs-2xs); color: var(--muted); }
 .format-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 16px; font-size: var(--fs-2xs); color: var(--muted); line-height: 1.6; }
-.format-grid b { color: var(--coral); margin-right: 4px; }
+.format-grid b { color: var(--coral-text); margin-right: 4px; }
 .format-actions { display: flex; gap: 14px; margin-top: 10px; }
 .import-card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 16px; box-shadow: var(--shadow-soft); }
 .source-tabs { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; font-size: var(--fs-2xs); color: var(--muted); }
-.source-tabs .active { font-family: var(--mono); color: var(--coral); }
+.source-tabs .active { font-family: var(--mono); color: var(--coral-text); }
 .foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 10px; font-size: var(--fs-2xs); color: var(--muted); }
 .foot-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
-.template { color: var(--coral); font-weight: 700; }
-.upload { position: relative; color: var(--teal); font-weight: 700; cursor: pointer; }
+.template { color: var(--coral-text); font-weight: 700; }
+.upload { position: relative; color: var(--teal-text); font-weight: 700; cursor: pointer; }
 .upload input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
 .preview-stats { display: flex; align-items: center; gap: 24px; background: var(--yellow-soft); border: 1px solid rgba(242,107,77,.14); border-radius: 14px; padding: 12px 16px; margin-top: 12px; }
 .preview-stats div { display: flex; flex-direction: column; gap: 2px; }
 .preview-stats span { font-size: var(--fs-2xs); color: var(--muted); }
 .preview-stats strong { font-family: var(--mono); font-size: 18px; }
-.preview-stats .ok strong { color: var(--teal); }
+.preview-stats .ok strong { color: var(--teal-text); }
 .preview-stats .bad strong { color: #c04842; }
 .preview-stats .warn strong { color: #b0831d; }
 .preview-stats .commit { margin-left: auto; }
-.error-panel { background: #fff5f2; border: 1px solid rgba(192,72,66,.2); border-radius: 12px; padding: 10px 12px; margin-top: 10px; font-size: 10px; color: #8b3f39; }
+.error-panel { background: #fff5f2; border: 1px solid rgba(192,72,66,.2); border-radius: 12px; padding: 10px 12px; margin-top: 10px; font-size: var(--fs-caption); color: #8b3f39; }
 .error-line { margin-top: 4px; }
 .preview-table { margin-top: 10px; background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow-x: auto; }
 .preview-table :deep(.el-table) { min-width: 620px; }
 .batch-table { overflow-x: auto; }
 .batch-table :deep(.el-table) { min-width: 620px; }
 .mobile-batches { display: none; }
-.history-head { display: flex; justify-content: space-between; align-items: center; margin: 22px 0 8px; font-family: var(--mono); font-size: 10px; color: var(--muted); }
-.map-tip { font-size: 10px; color: var(--muted); margin: 0 0 12px; }
+.history-head { display: flex; justify-content: space-between; align-items: center; margin: 22px 0 8px; font-family: var(--mono); font-size: var(--fs-caption); color: var(--muted); }
+.map-tip { font-size: var(--fs-caption); color: var(--muted); margin: 0 0 12px; }
 .map-grid { display: flex; flex-direction: column; gap: 8px; }
-.map-row { display: flex; align-items: center; gap: 12px; font-size: 11px; }
+.map-row { display: flex; align-items: center; gap: 12px; font-size: var(--fs-helper); }
 .map-row span { width: 92px; flex-shrink: 0; color: var(--ink-2); }
-.map-row b { color: var(--coral); margin-left: 2px; }
+.map-row b { color: var(--coral-text); margin-left: 2px; }
 :global(.el-dialog) { max-width: 94vw; }
 @media (max-width: 760px) {
   .page-head { flex-direction: column; align-items: flex-start; gap: 8px; }
@@ -285,14 +285,14 @@ onMounted(loadBatches);
   .foot { flex-direction: column; align-items: flex-start; }
   .foot-actions { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
   .foot-actions .template, .foot-actions .upload { text-align: center; border: 1px solid var(--line); border-radius: 8px; padding: 7px 4px; color: var(--ink-2); }
-  .foot-actions .template { color: var(--coral); }
-  .foot-actions .upload { color: var(--teal); }
+  .foot-actions .template { color: var(--coral-text); }
+  .foot-actions .upload { color: var(--teal-text); }
   .foot-actions .el-button { grid-column: span 2; width: 100%; margin-left: 0; }
   .batch-table { display: none; }
   .mobile-batches { display: flex; flex-direction: column; gap: 8px; }
   .batch-card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 11px 13px; box-shadow: var(--shadow-soft); }
   .batch-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .batch-card strong { font-size: 11px; font-weight: 600; }
+  .batch-card strong { font-size: var(--fs-helper); font-weight: 600; }
   .batch-card span, .batch-card small { display: block; margin-top: 4px; font-size: var(--fs-2xs); color: var(--muted); }
   .batch-card .el-button { margin-top: 4px; padding: 0; }
 }
