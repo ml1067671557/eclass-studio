@@ -1,4 +1,4 @@
-﻿<template>
+<template>
   <section class="admin-page">
     <div class="page-head">
       <div>
@@ -31,10 +31,10 @@
 
     <section v-if="activeTab !== 'BINDING'" class="panel users-panel">
       <div class="toolbar">
-        <el-input v-model="keyword" class="search" placeholder="搜索姓名、登录账号、班级" clearable @keyup.enter="loadUsers">
+        <el-input v-model="keyword" class="search" aria-label="搜索账号" placeholder="搜索姓名、登录账号、班级" clearable @keyup.enter="loadUsers">
           <template #prefix><el-icon><Search /></el-icon></template>
         </el-input>
-        <el-select v-model="statusFilter" placeholder="全部状态" clearable class="status-select" @change="loadUsers">
+        <el-select v-model="statusFilter" aria-label="按账号状态筛选" placeholder="全部状态" clearable class="status-select" @change="loadUsers">
           <el-option label="全部状态" value="" />
           <el-option label="正常" value="ACTIVE" />
           <el-option label="待激活" value="PENDING" />
@@ -44,7 +44,10 @@
         <el-button @click="loadUsers">刷新</el-button>
       </div>
 
-      <el-table :data="users" v-loading="loading" class="user-table" row-key="id" @selection-change="onSelectionChange">
+      <AsyncState v-if="userError" state="error" title="账号列表加载失败" :detail="userError" retry-label="重新加载" @retry="loadUsers" />
+
+      <template v-else>
+        <el-table :data="users" v-loading="loading" class="user-table" row-key="id" @selection-change="onSelectionChange">
         <el-table-column type="selection" width="42" />
         <el-table-column label="姓名" min-width="140">
           <template #default="{ row }">
@@ -73,34 +76,76 @@
             <el-tag :type="statusType(row.status)" effect="light">{{ statusText(row.status) }}</el-tag>
           </template>
         </el-table-column>
-        <el-table-column label="操作" min-width="230" fixed="right">
+        <el-table-column label="操作" width="170" fixed="right">
           <template #default="{ row }">
-            <div class="actions">
-              <el-button link type="primary" @click="openBind(row)">绑定</el-button>
-              <el-button v-if="row.role === 'STUDENT'" link type="primary" @click="openArchive(row)">
-                {{ row.status === 'ARCHIVED' ? '恢复' : '归档' }}
-              </el-button>
-              <el-button v-if="row.status !== 'ARCHIVED'" link :type="row.status === 'DISABLED' ? 'success' : 'warning'" @click="toggleUser(row)">
-                {{ row.status === 'DISABLED' ? '恢复' : '停用' }}
-              </el-button>
-              <el-button link @click="openSettings(row)">设置</el-button>
-              <el-button link @click="promptReset(row)">重置</el-button>
-            </div>
+            <el-button link type="primary" @click="openSettings(row)">设置</el-button>
+            <el-dropdown trigger="click" popper-class="row-more-menu" @command="handleUserCommand($event, row)">
+              <el-button link class="more-trigger" :aria-label="'更多操作：' + row.displayName">更多</el-button>
+              <template #dropdown>
+                <el-dropdown-menu>
+                  <el-dropdown-item command="bind">绑定家长 / 孩子</el-dropdown-item>
+                  <el-dropdown-item v-if="row.role === 'STUDENT'" command="archive" divided>{{ row.status === 'ARCHIVED' ? '恢复归档' : '归档学生' }}</el-dropdown-item>
+                  <el-dropdown-item v-if="row.status !== 'ARCHIVED'" command="toggle" divided :class="row.status === 'DISABLED' ? '' : 'menu-warn'">{{ row.status === 'DISABLED' ? '恢复账号' : '停用账号' }}</el-dropdown-item>
+                  <el-dropdown-item command="reset" divided>重置密码</el-dropdown-item>
+                </el-dropdown-menu>
+              </template>
+            </el-dropdown>
           </template>
         </el-table-column>
+        <template #empty>
+          <div class="table-empty">
+            <p>{{ hasUserFilters ? '没有找到匹配的账号' : '还没有账号' }}</p>
+            <el-button v-if="hasUserFilters" @click="clearUserFilters">清空筛选</el-button>
+            <el-button v-else type="primary" @click="openCreate">新建账号</el-button>
+          </div>
+        </template>
       </el-table>
 
-      <el-empty v-if="!loading && users.length === 0" description="没有匹配的账号" />
-      <div class="pager">
-        <span>共 {{ total }} 个账号</span>
-        <el-pagination
-          v-model:current-page="page"
-          :page-size="pageSize"
-          :total="total"
-          layout="prev, pager, next"
-          @current-change="loadUsers"
-        />
-      </div>
+        <div class="mobile-user-list">
+          <article v-for="row in users" :key="row.id" class="mobile-user-card">
+            <div class="mobile-user-top">
+              <span class="avatar">{{ row.displayName?.charAt(0) }}</span>
+              <div class="mobile-user-name"><strong>{{ row.displayName }}</strong><small>{{ row.loginName }}</small></div>
+              <el-tag :type="statusType(row.status)" effect="light">{{ statusText(row.status) }}</el-tag>
+            </div>
+            <div class="mobile-user-meta">
+              <span>{{ row.role === 'STUDENT' ? (row.className || '未分班') : (row.relatedNames?.join('、') || '未绑定') }}</span>
+              <span>{{ row.expireAt ? formatTime(row.expireAt) : '长期' }} · {{ row.maxDevices }} 台</span>
+            </div>
+            <div class="mobile-user-actions">
+              <el-button link type="primary" @click="openSettings(row)">设置</el-button>
+              <el-dropdown trigger="click" popper-class="row-more-menu" @command="handleUserCommand($event, row)">
+                <el-button link class="more-trigger" :aria-label="'更多操作：' + row.displayName">更多</el-button>
+                <template #dropdown>
+                  <el-dropdown-menu>
+                    <el-dropdown-item command="bind">绑定家长 / 孩子</el-dropdown-item>
+                    <el-dropdown-item v-if="row.role === 'STUDENT'" command="archive" divided>{{ row.status === 'ARCHIVED' ? '恢复归档' : '归档学生' }}</el-dropdown-item>
+                    <el-dropdown-item v-if="row.status !== 'ARCHIVED'" command="toggle" divided :class="row.status === 'DISABLED' ? '' : 'menu-warn'">{{ row.status === 'DISABLED' ? '恢复账号' : '停用账号' }}</el-dropdown-item>
+                    <el-dropdown-item command="reset" divided>重置密码</el-dropdown-item>
+                  </el-dropdown-menu>
+                </template>
+              </el-dropdown>
+            </div>
+          </article>
+          <AsyncState v-if="!loading && users.length === 0" state="empty" :description="hasUserFilters ? '没有找到匹配的账号' : '还没有账号'">
+            <template #actions>
+              <el-button v-if="hasUserFilters" @click="clearUserFilters">清空筛选</el-button>
+              <el-button v-else type="primary" @click="openCreate">新建账号</el-button>
+            </template>
+          </AsyncState>
+        </div>
+
+        <div class="pager">
+          <span>共 {{ total }} 个账号</span>
+          <el-pagination
+            v-model:current-page="page"
+            :page-size="pageSize"
+            :total="total"
+            layout="prev, pager, next"
+            @current-change="loadUsers"
+          />
+        </div>
+      </template>
     </section>
 
     <section v-else class="panel binding-panel">
@@ -108,22 +153,25 @@
         <div><strong>家长与孩子绑定</strong><small>同一对家长-孩子只允许一条有效关系</small></div>
         <el-button type="primary" @click="openBindingCreate">新增绑定</el-button>
       </div>
-      <el-table :data="bindings" v-loading="loading" row-key="id">
-        <el-table-column prop="parentName" label="家长" min-width="140" />
-        <el-table-column prop="studentName" label="孩子" min-width="140" />
-        <el-table-column label="关系" width="110">
-          <template #default="{ row }">{{ relationText(row.relation) }}</template>
-        </el-table-column>
-        <el-table-column label="绑定时间" width="170">
-          <template #default="{ row }">{{ formatTime(row.boundAt) }}</template>
-        </el-table-column>
-        <el-table-column label="操作" width="120">
-          <template #default="{ row }">
-            <el-button link type="danger" @click="removeBinding(row)">解除绑定</el-button>
-          </template>
-        </el-table-column>
-      </el-table>
-      <el-empty v-if="!loading && bindings.length === 0" description="还没有绑定关系" />
+      <AsyncState v-if="bindingError" state="error" title="绑定关系加载失败" :detail="bindingError" retry-label="重新加载" @retry="loadBindings" />
+      <template v-else>
+        <el-table :data="bindings" v-loading="loading" row-key="id">
+          <el-table-column prop="parentName" label="家长" min-width="140" />
+          <el-table-column prop="studentName" label="孩子" min-width="140" />
+          <el-table-column label="关系" width="110">
+            <template #default="{ row }">{{ relationText(row.relation) }}</template>
+          </el-table-column>
+          <el-table-column label="绑定时间" width="170">
+            <template #default="{ row }">{{ formatTime(row.boundAt) }}</template>
+          </el-table-column>
+          <el-table-column label="操作" width="120">
+            <template #default="{ row }">
+              <el-button link type="danger" @click="removeBinding(row)">解除绑定</el-button>
+            </template>
+          </el-table-column>
+        </el-table>
+        <AsyncState v-if="!loading && bindings.length === 0" state="empty" description="还没有绑定关系。" />
+      </template>
     </section>
 
     <el-dialog v-model="createOpen" title="新建账号" width="480px" destroy-on-close>
@@ -224,6 +272,7 @@
 import { computed, onMounted, reactive, ref } from 'vue';
 import { ElMessage, ElMessageBox } from 'element-plus';
 import { Plus, Search } from '@element-plus/icons-vue';
+import AsyncState from '@/components/AsyncState.vue';
 import {
   archiveUser, createBatchUsers, createBinding, createUser, disableUser, enableUser,
   listBindings, listClasses, listUsers, renewBatchUsers, resetPassword, unarchiveUser, unbind, updateUserSettings,
@@ -241,6 +290,8 @@ const loading = ref(false);
 const saving = ref(false);
 const keyword = ref('');
 const statusFilter = ref('');
+const userError = ref('');
+const bindingError = ref('');
 const page = ref(1);
 const pageSize = 20;
 const total = ref(0);
@@ -297,10 +348,13 @@ const bindingForm = reactive({
 });
 
 const currentRole = computed(() => activeTab.value === 'BINDING' ? 'STUDENT' : activeTab.value);
+const hasUserFilters = computed(() => !!keyword.value.trim() || !!statusFilter.value);
+function clearUserFilters() { keyword.value = ''; statusFilter.value = ''; page.value = 1; void loadUsers(); }
 
 async function loadUsers() {
   if (activeTab.value === 'BINDING') return;
   loading.value = true;
+  userError.value = '';
   try {
     const result = await listUsers({
       role: currentRole.value,
@@ -314,7 +368,8 @@ async function loadUsers() {
     if (activeTab.value === 'STUDENT') studentTotal.value = result.total;
     if (activeTab.value === 'PARENT') parentTotal.value = result.total;
   } catch (e) {
-    ElMessage.error(e instanceof Error ? e.message : '加载账号失败');
+    users.value = [];
+    userError.value = e instanceof Error ? e.message : '加载账号失败';
   } finally {
     loading.value = false;
   }
@@ -322,10 +377,12 @@ async function loadUsers() {
 
 async function loadBindings() {
   loading.value = true;
+  bindingError.value = '';
   try {
     bindings.value = await listBindings();
   } catch (e) {
-    ElMessage.error(e instanceof Error ? e.message : '加载绑定失败');
+    bindings.value = [];
+    bindingError.value = e instanceof Error ? e.message : '加载绑定失败';
   } finally {
     loading.value = false;
   }
@@ -334,6 +391,8 @@ async function loadBindings() {
 async function switchTab(tab: 'STUDENT' | 'PARENT' | 'BINDING') {
   activeTab.value = tab;
   page.value = 1;
+  userError.value = '';
+  bindingError.value = '';
   if (tab === 'BINDING') await loadBindings();
   else await loadUsers();
 }
@@ -394,13 +453,29 @@ async function submitCreate() {
 
 async function toggleUser(row: UserView) {
   try {
-    if (row.status === 'DISABLED') await enableUser(row.id);
-    else await disableUser(row.id);
-    ElMessage.success(row.status === 'DISABLED' ? '账号已恢复' : '账号已停用');
+    if (row.status === 'DISABLED') {
+      await enableUser(row.id);
+      ElMessage.success('账号已恢复');
+    } else {
+      await ElMessageBox.confirm('停用后该账号立即无法登录；历史学习记录保留，可随时恢复。', '停用账号', {
+        confirmButtonText: '确认停用', cancelButtonText: '取消', type: 'warning'
+      });
+      await disableUser(row.id);
+      ElMessage.success('账号已停用');
+    }
     await loadUsers();
   } catch (e) {
-    ElMessage.error(e instanceof Error ? e.message : '操作失败');
+    if (e !== 'cancel' && e !== 'close') {
+      ElMessage.error(e instanceof Error ? e.message : '操作失败');
+    }
   }
+}
+
+function handleUserCommand(command: string, row: UserView) {
+  if (command === 'bind') void openBind(row);
+  else if (command === 'archive') void openArchive(row);
+  else if (command === 'toggle') void toggleUser(row);
+  else if (command === 'reset') void promptReset(row);
 }
 
 async function openArchive(row: UserView) {
@@ -565,6 +640,10 @@ onMounted(async () => {
 .user-cell small { font-size: var(--fs-2xs); color: var(--muted); }
 .avatar { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--coral-soft); color: var(--coral-dark); font-weight: 800; font-size: var(--fs-caption); }
 .actions { display: flex; gap: 3px; flex-wrap: wrap; }
+.more-trigger { padding: 4px 6px; }
+.mobile-user-list { display: none; }
+.table-empty { padding: 22px 10px; text-align: center; }
+.table-empty p { margin: 0 0 10px; font-size: var(--fs-body); color: var(--ink-2); }
 .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
 .batch-result-head { display: flex; justify-content: space-between; align-items: center; margin: 14px 0 8px; }
 .renew-hint { color: var(--muted); font-size: 13px; margin: 0 0 12px; }
@@ -579,5 +658,17 @@ onMounted(async () => {
   .toolbar { flex-wrap: wrap; }
   .search { max-width: none; flex: 1 1 100%; }
   .status-select { flex: 1; }
+  .tabs { flex-wrap: wrap; }
+  .tab { min-height: 44px; }
+  .user-table { display: none; }
+  .mobile-user-list { display: flex; flex-direction: column; gap: 9px; padding: 12px; }
+  .mobile-user-card { border: 1px solid var(--line); border-radius: 14px; padding: 12px; background: #fff; }
+  .mobile-user-top { display: flex; align-items: center; gap: 9px; }
+  .mobile-user-name { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .mobile-user-name strong { font-size: var(--fs-helper); }
+  .mobile-user-name small { font-size: var(--fs-2xs); color: var(--muted); }
+  .mobile-user-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 10px; margin: 9px 0 0; font-size: var(--fs-2xs); color: var(--muted); }
+  .mobile-user-actions { display: flex; justify-content: flex-end; gap: 4px; margin-top: 8px; padding-top: 7px; border-top: 1px dashed var(--line); }
+  .pager { flex-wrap: wrap; gap: 8px; }
 }
 </style>

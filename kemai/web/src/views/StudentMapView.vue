@@ -141,7 +141,7 @@ onMounted(load);
   .page-head { align-items: flex-start; flex-direction: column; }
   .map-layout { grid-template-columns: 1fr; }
   .map-canvas { min-height: 360px; }
-  .map-zoom button { min-width: 40px; min-height: 40px; }
-  .node { min-width: 40px; min-height: 36px; justify-content: center; }
+  .map-zoom button { min-width: 44px; min-height: 44px; }
+  .node { min-width: 44px; min-height: 44px; justify-content: center; }
 }
 </style>

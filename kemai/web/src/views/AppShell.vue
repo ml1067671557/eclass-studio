@@ -40,13 +40,13 @@
       <router-link v-for="item in mobileMenu" :key="item.path" :to="item.path" class="mobile-tab" :class="{ active: route.path.startsWith(item.path) }">
         <span class="mobile-tab-icon">{{ tabIcon(item.path) }}</span>{{ item.label }}
       </router-link>
-      <button class="mobile-tab" :class="{ active: mobileMoreOpen }" @click="mobileMoreOpen = true"><span class="mobile-tab-icon">⋯</span>更多</button>
+      <button ref="moreTrigger" class="mobile-tab" :class="{ active: mobileMoreOpen }" @click="openMore"><span class="mobile-tab-icon">⋯</span>更多</button>
     </nav>
 
-    <div v-if="mobileMoreOpen" class="mobile-more" @click.self="mobileMoreOpen = false">
-      <div class="mobile-more-sheet">
-        <div class="more-head"><strong>全部功能</strong><button @click="mobileMoreOpen = false">关闭</button></div>
-        <router-link v-for="item in menu" :key="item.path" :to="item.path" class="more-link" @click="mobileMoreOpen = false">{{ item.label }}</router-link>
+    <div v-if="mobileMoreOpen" class="mobile-more" @click.self="closeMore">
+      <div class="mobile-more-sheet" role="dialog" aria-modal="true" aria-labelledby="mobile-more-title">
+        <div class="more-head"><strong id="mobile-more-title">全部功能</strong><button ref="moreClose" @click="closeMore">关闭</button></div>
+        <router-link v-for="item in menu" :key="item.path" :to="item.path" class="more-link" @click="closeMore">{{ item.label }}</router-link>
         <button class="more-logout" @click="logout">退出登录</button>
       </div>
     </div>
@@ -54,7 +54,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { useAuthStore } from '@/stores/auth';
 
@@ -106,6 +106,24 @@ const menu = computed(() => {
 });
 
 const mobileMoreOpen = ref(false);
+const moreTrigger = ref<HTMLButtonElement | null>(null);
+const moreClose = ref<HTMLButtonElement | null>(null);
+function openMore() { mobileMoreOpen.value = true; }
+function closeMore() { mobileMoreOpen.value = false; }
+function onMoreKeydown(event: KeyboardEvent) {
+  if (event.key === 'Escape') { event.preventDefault(); closeMore(); }
+}
+watch(mobileMoreOpen, async (open) => {
+  if (open) {
+    await nextTick();
+    moreClose.value?.focus();
+    document.addEventListener('keydown', onMoreKeydown);
+  } else {
+    document.removeEventListener('keydown', onMoreKeydown);
+    moreTrigger.value?.focus();
+  }
+});
+onBeforeUnmount(() => document.removeEventListener('keydown', onMoreKeydown));
 const mobileMenu = computed(() => {
   if (auth.user?.role === 'PARENT') return menu.value.slice(0, 4);
   if (auth.user?.role === 'ADMIN') return menu.value.slice(0, 4);
@@ -170,16 +188,16 @@ async function logout() {
   .mobile-logout { display: none; }
   .top-user .avatar { display: grid; }
   .mobile-tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; display: flex; justify-content: space-around; background: rgba(251,248,243,.96); border-top: 1px solid var(--line); padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); backdrop-filter: blur(12px); }
-  .mobile-tab { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 52px; min-height: 40px; border: 0; background: transparent; color: var(--muted); font: inherit; font-size: var(--fs-caption); text-decoration: none; }
-  .mobile-tab-icon { width: 18px; height: 18px; display: grid; place-items: center; border-radius: 6px; font-size: 15px; line-height: 1; }
+  .mobile-tab { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 56px; min-height: 44px; border: 0; background: transparent; color: var(--muted); font: inherit; font-size: var(--fs-caption); text-decoration: none; }
+  .mobile-tab-icon { width: 20px; height: 20px; display: grid; place-items: center; border-radius: 6px; font-size: 16px; line-height: 1; }
   .mobile-tab.active { color: var(--coral-text); font-weight: 700; }
   .mobile-tab.active .mobile-tab-icon { background: var(--coral-soft); }
   .mobile-more { position: fixed; inset: 0; z-index: 80; display: flex; align-items: flex-end; background: rgba(36,39,51,.35); }
   .mobile-more-sheet { width: 100%; background: #fbf8f3; border-radius: 20px 20px 0 0; padding: 16px 20px calc(24px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 4px; max-height: 80vh; overflow: auto; }
   .more-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
   .more-head strong { font-size: 16px; }
-  .more-head button { border: 0; background: transparent; color: var(--muted); font: inherit; font-size: var(--fs-helper); }
-  .more-link { padding: 11px 4px; border-bottom: 1px solid var(--line); font-size: 13px; }
-  .more-logout { margin-top: 12px; border: 0; background: transparent; color: var(--coral-dark); text-align: left; font: inherit; font-size: 12px; padding: 10px 4px; }
+  .more-head button { border: 0; background: transparent; color: var(--muted); font: inherit; font-size: var(--fs-helper); min-height: 44px; padding: 0 8px; }
+  .more-link { display: flex; align-items: center; min-height: 44px; padding: 11px 4px; border-bottom: 1px solid var(--line); font-size: var(--fs-helper); }
+  .more-logout { margin-top: 12px; border: 0; background: transparent; color: var(--coral-dark); text-align: left; font: inherit; font-size: var(--fs-helper); padding: 12px 4px; min-height: 44px; }
 }
 </style>

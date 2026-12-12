@@ -1,10 +1,10 @@
 <template>
   <section class="search-page">
     <header class="page-head">
-      <div><span class="kicker">学生空间 · 搜索</span><h1>找一道题，或一个概念。</h1><p>搜索题干、来源和知识点。</p></div>
+      <div><span class="kicker">学生空间 · 搜索</span><h2>找一道题，或一个概念。</h2><p>搜索题干、来源和知识点。</p></div>
     </header>
     <div class="search-bar">
-      <el-input v-model="q" size="large" clearable placeholder="例如：夜市、瓦子、坊市制" @input="emptyHint = ''" @keyup.enter="doSearch" />
+      <el-input v-model="q" size="large" clearable aria-label="搜索题目或知识点" placeholder="例如：夜市、瓦子、坊市制" @input="emptyHint = ''" @keyup.enter="doSearch" />
       <el-button type="primary" size="large" :loading="loading" @click="doSearch">搜索</el-button>
     </div>
     <p v-if="emptyHint" class="search-hint" role="alert">{{ emptyHint }}</p>
@@ -91,7 +91,7 @@ function typeLabel(type: string) { return { SINGLE_CHOICE: '单选', MULTIPLE_CH
 .search-page { max-width: 900px; margin: 0 auto; padding: 10px clamp(20px, 3vw, 40px) 70px; }
 .page-head { padding: 18px 0 22px; }
 .kicker { font-family: var(--mono); font-size: var(--fs-caption); color: var(--coral-text); letter-spacing: .1em; }
-.page-head h1 { font-size: clamp(30px, 3.4vw, 44px); letter-spacing: -.06em; margin: 8px 0 7px; }
+.page-head h2 { font-size: clamp(30px, 3.4vw, 44px); letter-spacing: -.06em; margin: 8px 0 7px; }
 .page-head p { font-size: var(--fs-helper); color: var(--muted); margin: 0; }
 .search-bar { display: flex; gap: 8px; margin-bottom: 8px; }
 .search-hint { margin: 0 0 10px; font-size: var(--fs-helper); color: #a4261d; }
@@ -111,5 +111,5 @@ function typeLabel(type: string) { return { SINGLE_CHOICE: '单选', MULTIPLE_CH
 .result-item strong { display: block; font-size: var(--fs-body); line-height: 1.5; }
 .result-item small { display: block; font-size: var(--fs-2xs); color: var(--muted); margin-top: 2px; }
 .result-item em { font-style: normal; font-size: var(--fs-2xs); color: var(--teal-text); white-space: nowrap; }
-@media (max-width: 760px) { .search-bar { flex-direction: column; } .search-bar .el-button { width: 100%; } .quick-list button { min-height: 36px; } }
+@media (max-width: 760px) { .search-bar { flex-direction: column; } .search-bar .el-button { width: 100%; } .quick-list button { min-height: 44px; } }
 </style>

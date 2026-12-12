@@ -1,7 +1,7 @@
 <template>
   <section class="editor-page">
     <header class="editor-head">
-      <div><span class="kicker">管理员 · 试卷编辑</span><h1>把一套卷，真正选出来。</h1><p>先定卷面，再选题；保存后学生端立即可用。</p></div>
+      <div><span class="kicker">管理员 · 试卷编辑</span><h2>把一套卷，真正选出来。</h2><p>先定卷面，再选题；保存后学生端立即可用。</p></div>
       <div class="head-actions"><el-button @click="goBack">返回</el-button><el-button type="primary" :loading="saving" :disabled="pageState !== 'ready'" @click="save">保存试卷</el-button></div>
     </header>
 
@@ -47,14 +47,14 @@
               <strong>{{ questionInfo(id).stem || '题目 ' + id }}</strong>
               <small>{{ typeText(questionInfo(id).type) }} · {{ questionInfo(id).kp || '未关联知识点' }}</small>
             </div>
-            <div class="score-field"><el-input-number v-model="scores[id]" :min="1" :max="100" size="small" class="score-input" /><span class="score-unit">分</span></div>
+            <div class="score-field"><el-input-number v-model="scores[id]" :min="1" :max="100" size="small" class="score-input" :aria-label="'第 ' + (i + 1) + ' 题分值'" /><span class="score-unit">分</span></div>
             <div class="row-actions"><el-button link :disabled="i === 0" @click="move(i, -1)">上移</el-button><el-button link :disabled="i === selectedIds.length - 1" @click="move(i, 1)">下移</el-button><el-button link type="danger" @click="remove(id)">移除</el-button></div>
           </article>
           <el-empty v-if="selectedIds.length === 0" description="从右侧题库加入题目" :image-size="60" />
         </section>
 
         <section class="bank-card">
-          <div class="section-head"><h2>题库</h2><el-input v-model="keyword" size="small" clearable placeholder="搜索题干" /></div>
+          <div class="section-head"><h2>题库</h2><el-input v-model="keyword" size="small" clearable aria-label="搜索题库题目" placeholder="搜索题干" /></div>
           <div class="bank-list">
             <article v-for="q in filteredQuestions" :key="q.id" class="bank-row">
               <div><strong>{{ q.stem }}</strong><small>{{ typeText(q.type) }} · {{ reviewText(q.reviewStatus) }}</small></div>
@@ -181,7 +181,7 @@ onBeforeUnmount(() => window.removeEventListener('beforeunload', onBeforeUnload)
 .editor-page { max-width: 1180px; margin: 0 auto; padding: 10px clamp(20px, 3vw, 40px) 140px; }
 .editor-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; padding: 18px 0 20px; }
 .kicker { font-family: var(--mono); font-size: var(--fs-caption); color: var(--coral-text); letter-spacing: .1em; }
-.editor-head h1 { font-size: clamp(28px, 3.3vw, 42px); letter-spacing: -.06em; margin: 8px 0 5px; }
+.editor-head h2 { font-size: clamp(28px, 3.3vw, 42px); letter-spacing: -.06em; margin: 8px 0 5px; }
 .editor-head p { font-size: var(--fs-helper); color: var(--muted); margin: 0; }
 .head-actions { display: flex; gap: 6px; flex-shrink: 0; }
 .editor-grid { display: grid; grid-template-columns: .8fr 1.1fr 1.1fr; gap: 12px; align-items: start; }

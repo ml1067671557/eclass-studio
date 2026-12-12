@@ -1,7 +1,7 @@
 <template>
   <section class="settings-page">
     <header class="page-head">
-      <div><span class="kicker">家长空间 · 设置</span><h1>你的陪伴方式。</h1><p>绑定关系由管理员维护，通知频率可以自己调。</p></div>
+      <div><span class="kicker">家长空间 · 设置</span><h2>你的陪伴方式。</h2><p>绑定关系由管理员维护，通知频率可以自己调。</p></div>
     </header>
 
     <AsyncState
@@ -24,15 +24,15 @@
           <h2>通知偏好</h2>
           <div class="setting-row"><div><strong>每周简报</strong><span>每周生成周报时提醒我</span></div><el-switch v-model="notificationWeekly" aria-label="每周简报提醒" /></div>
           <div class="setting-row"><div><strong>站内通知</strong><span>用于接收任务、周报等提醒，固定开启</span></div><el-tag type="success" size="small" effect="plain">固定开启</el-tag></div>
-          <div class="setting-row"><div><strong>额外通知渠道</strong><span>在站内通知之外，是否再加一个渠道提醒我</span></div><el-select v-model="notificationChannel" style="width:150px"><el-option label="仅站内（默认）" value="IN_APP" /><el-option label="再加微信提醒" value="WECHAT" /></el-select></div>
+          <div class="setting-row"><div><strong>额外通知渠道</strong><span>在站内通知之外，是否再加一个渠道提醒我</span></div><el-select v-model="notificationChannel" aria-label="额外通知渠道" style="width:150px"><el-option label="仅站内（默认）" value="IN_APP" /><el-option label="再加微信提醒" value="WECHAT" /></el-select></div>
           <div class="setting-row"><div><strong>当前设备</strong><span>{{ deviceText }}</span></div></div>
           <el-button type="primary" :loading="saving" @click="save">保存设置</el-button>
         </section>
         <section class="card password-card">
           <h2>修改密码</h2>
-          <el-input v-model="currentPassword" type="password" show-password placeholder="当前密码" autocomplete="current-password" />
-          <el-input v-model="newPassword" type="password" show-password placeholder="新密码，至少 8 位" autocomplete="new-password" @input="clearPasswordError" />
-          <el-input v-model="confirmPassword" type="password" show-password placeholder="再次输入新密码" autocomplete="new-password" @input="clearPasswordError" @keyup.enter="changePassword" />
+          <el-input v-model="currentPassword" type="password" show-password aria-label="当前密码" placeholder="当前密码" autocomplete="current-password" />
+          <el-input v-model="newPassword" type="password" show-password aria-label="新密码" placeholder="新密码，至少 8 位" autocomplete="new-password" @input="clearPasswordError" />
+          <el-input v-model="confirmPassword" type="password" show-password aria-label="确认新密码" placeholder="再次输入新密码" autocomplete="new-password" @input="clearPasswordError" @keyup.enter="changePassword" />
           <p class="pwd-hint">至少 8 位；两次输入需一致。</p>
           <p v-if="pwdError" class="pwd-error" role="alert">{{ pwdError }}</p>
           <el-button :loading="changingPassword" @click="changePassword">更新密码</el-button>
@@ -105,7 +105,7 @@ onMounted(load);
 .settings-page { max-width: 900px; margin: 0 auto; padding: 10px clamp(20px, 3vw, 40px) 70px; }
 .page-head { padding: 18px 0 22px; }
 .kicker { font-family: var(--mono); font-size: var(--fs-caption); color: var(--coral-text); letter-spacing: .1em; }
-.page-head h1 { font-size: clamp(30px, 3.4vw, 44px); letter-spacing: -.06em; margin: 8px 0 7px; }
+.page-head h2 { font-size: clamp(30px, 3.4vw, 44px); letter-spacing: -.06em; margin: 8px 0 7px; }
 .page-head p { font-size: var(--fs-helper); color: var(--muted); margin: 0; }
 .settings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 17px; box-shadow: var(--shadow-soft); }

@@ -1,9 +1,9 @@
-﻿<template>
+<template>
   <section class="report-page" v-loading="loading">
     <header class="report-head">
       <div>
         <span class="kicker">学生空间 · 学情</span>
-        <h1>这一周，你的学习有迹可循。</h1>
+        <h2>这一周，你的学习有迹可循。</h2>
         <p>{{ report?.displayName || '同学' }} · {{ report?.className || '历史学习' }}</p>
       </div>
       <el-button @click="router.push('/student/history')">看练习历史</el-button>
@@ -105,7 +105,7 @@ onMounted(async () => {
 .report-page { max-width: 1040px; margin: 0 auto; padding: 10px clamp(20px, 3vw, 40px) 70px; }
 .report-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; padding: 18px 0 22px; }
 .kicker { font-family: var(--mono); font-size: var(--fs-2xs); color: var(--coral-text); letter-spacing: .1em; }
-.report-head h1 { font-size: clamp(30px, 3.4vw, 44px); letter-spacing: -.06em; margin: 8px 0 8px; }
+.report-head h2 { font-size: clamp(30px, 3.4vw, 44px); letter-spacing: -.06em; margin: 8px 0 8px; }
 .report-head p { margin: 0; font-size: var(--fs-helper); color: var(--muted); }
 .report-hero { display: flex; justify-content: space-between; gap: 20px; background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 22px; box-shadow: var(--shadow-soft); }
 .hero-main { min-width: 220px; }

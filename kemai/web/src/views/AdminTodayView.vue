@@ -1,6 +1,6 @@
-﻿<template>
+<template>
   <section class="admin-page">
-    <header class="page-head"><div><span class="kicker">管理员 · 今日待办</span><h1>先处理这几件。</h1><p>待审、未绑定、到期任务和停用账号，集中在一个清单里。</p></div><el-button @click="load">刷新</el-button></header>
+    <header class="page-head"><div><span class="kicker">管理员 · 今日待办</span><h2>先处理这几件。</h2><p>待审、未绑定、到期任务和停用账号，集中在一个清单里。</p></div><el-button @click="load">刷新</el-button></header>
     <div class="todo-grid" v-loading="loading">
       <button v-for="item in items" :key="item.key" class="todo-card" :class="item.severity" @click="router.push(item.route)">
         <span>{{ item.label }}</span><strong>{{ item.count }}</strong><em>去处理 →</em>
@@ -30,7 +30,7 @@ onMounted(load);
 .admin-page { max-width: 980px; margin: 0 auto; padding: 10px clamp(20px, 3vw, 40px) 70px; }
 .page-head { display: flex; justify-content: space-between; align-items: flex-end; padding: 18px 0 22px; gap: 12px; }
 .kicker { font-family: var(--mono); font-size: var(--fs-2xs); color: var(--coral-text); letter-spacing: .1em; }
-.page-head h1 { font-size: clamp(30px, 3.4vw, 44px); letter-spacing: -.06em; margin: 8px 0 7px; }
+.page-head h2 { font-size: clamp(30px, 3.4vw, 44px); letter-spacing: -.06em; margin: 8px 0 7px; }
 .page-head p { font-size: var(--fs-helper); color: var(--muted); margin: 0; }
 .todo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
 .todo-card { text-align: left; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 17px; box-shadow: var(--shadow-soft); cursor: pointer; font: inherit; color: var(--ink); transition: transform .2s, border-color .2s; }

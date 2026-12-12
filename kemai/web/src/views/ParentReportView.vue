@@ -1,4 +1,4 @@
-﻿<template>
+<template>
   <section class="report-page" v-loading="loading">
     <div class="page-head">
       <div>
@@ -7,10 +7,10 @@
         <p>这周发生了什么、还差什么、您可以怎么陪。</p>
       </div>
       <div class="head-actions">
-        <el-select v-model="selectedChildId" placeholder="选择孩子" style="width: 160px" @change="changeChild">
+        <el-select v-model="selectedChildId" aria-label="选择孩子" placeholder="选择孩子" style="width: 160px" @change="changeChild">
           <el-option v-for="c in children" :key="c.id" :label="c.displayName" :value="c.id" />
         </el-select>
-        <el-select v-if="historyReports.length" v-model="selectedHistory" placeholder="历史周报" style="width: 150px" @change="showHistory">
+        <el-select v-if="historyReports.length" v-model="selectedHistory" aria-label="选择历史周报" placeholder="历史周报" style="width: 150px" @change="showHistory">
           <el-option label="本周实时" value="" />
           <el-option v-for="h in historyReports" :key="h.periodStart" :label="historyLabel(h)" :value="h.periodStart" />
         </el-select>
@@ -21,9 +21,12 @@
       </div>
     </div>
 
-    <el-empty v-if="!loading && !report" description="还没有可查看的周报" />
+    <AsyncState v-if="loadError" state="error" title="周报加载失败" :detail="loadError" retry-label="重新加载" @retry="loadReport" />
+    <p v-else-if="historyError" class="history-error">{{ historyError }}</p>
 
-    <template v-if="report">
+    <el-empty v-else-if="!loading && !report" description="还没有可查看的周报" />
+
+    <template v-else-if="report">
       <div class="report-top">
         <div class="child-line">
           <span class="avatar">{{ report.payload.child.displayName?.charAt(0) }}</span>
@@ -84,6 +87,7 @@
 import { computed, onMounted, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { ElMessage, ElMessageBox } from 'element-plus';
+import AsyncState from '@/components/AsyncState.vue';
 import { createReportShare, getWeeklyReport, getWeeklyReportHistory, listChildren, revokeReportShare, type ChildView, type WeeklyReportView } from '@/api/parent';
 
 const route = useRoute();
@@ -94,6 +98,8 @@ const report = ref<WeeklyReportView | null>(null);
 const historyReports = ref<WeeklyReportView[]>([]);
 const selectedHistory = ref('');
 const loading = ref(false);
+const loadError = ref('');
+const historyError = ref('');
 
 const periodText = computed(() => {
   if (!report.value) return '';
@@ -102,18 +108,26 @@ const periodText = computed(() => {
 
 async function loadReport() {
   const childId = Number(route.query.childId) || selectedChildId.value || children.value[0]?.id;
-  if (!childId) return;
+  if (!childId) { loadError.value = '没有可查看的孩子，请联系管理员绑定。'; return; }
   selectedChildId.value = childId;
   loading.value = true;
+  loadError.value = '';
+  historyError.value = '';
   try {
     selectedHistory.value = '';
     report.value = await getWeeklyReport(childId);
-    historyReports.value = await getWeeklyReportHistory(childId);
   } catch (e) {
     report.value = null;
-    ElMessage.error(e instanceof Error ? e.message : '加载周报失败');
+    loadError.value = e instanceof Error ? e.message : '加载周报失败';
   } finally {
     loading.value = false;
+  }
+  // History is secondary: a failure here must not blank a report that loaded.
+  try {
+    historyReports.value = await getWeeklyReportHistory(childId);
+  } catch {
+    historyReports.value = [];
+    historyError.value = '历史周报暂时没有加载出来';
   }
 }
 
@@ -167,7 +181,7 @@ onMounted(async () => {
     children.value = await listChildren();
     await loadReport();
   } catch (e) {
-    ElMessage.error(e instanceof Error ? e.message : '加载孩子失败');
+    loadError.value = e instanceof Error ? e.message : '加载孩子失败';
   }
 });
 </script>
@@ -178,6 +192,7 @@ onMounted(async () => {
 .kicker { font-family: var(--mono); font-size: var(--fs-2xs); color: var(--coral-text); letter-spacing: .1em; }
 .page-head h2 { font-size: clamp(30px, 3.5vw, 44px); letter-spacing: -.05em; margin: 8px 0 7px; }
 .page-head p { font-size: var(--fs-helper); color: var(--muted); margin: 0; }
+.history-error { margin: 0 0 10px; font-size: var(--fs-caption); color: var(--yellow-text); }
 .report-top { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; border-top: 1px solid var(--line); }
 .child-line { display: flex; align-items: center; gap: 10px; }
 .child-line > div { display: flex; flex-direction: column; gap: 2px; }
@@ -203,11 +218,11 @@ onMounted(async () => {
 .sections { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
 .section-card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px; box-shadow: var(--shadow-soft); }
 .section-card h3 { font-size: var(--fs-body); margin: 0 0 7px; }
-.section-card p { font-size: var(--fs-caption); line-height: 1.75; color: var(--muted); margin: 0; }
+.section-card p { font-size: var(--fs-helper); line-height: 1.75; color: var(--muted); margin: 0; }
 .action-card { margin-top: 16px; background: var(--yellow-soft); border: 1px solid #f5e5b8; border-radius: 18px; padding: 18px; }
 .action-card h3 { font-size: var(--fs-body); margin: 0 0 8px; }
 .action-card ul { list-style: none; margin: 0; padding: 0; }
-.action-card li { display: flex; gap: 8px; padding: 5px 0; border-top: 1px solid rgba(128,109,97,.12); font-size: var(--fs-caption); color: #6d5f57; }
+.action-card li { display: flex; gap: 8px; padding: 5px 0; border-top: 1px solid rgba(128,109,97,.12); font-size: var(--fs-helper); color: #6d5f57; }
 .action-card li span { font-family: var(--mono); font-size: var(--fs-2xs); color: var(--coral-text); }
 @media (max-width: 760px) {
   .page-head { align-items: flex-start; flex-direction: column; }

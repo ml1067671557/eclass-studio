@@ -113,16 +113,17 @@ a { color: inherit; text-decoration: none; }
 @media (max-width: 760px) {
   .kicker { font-size: var(--fs-caption) !important; }
   .route-station small, .wrong-meta, .answer-preview, .paper-option span, .paper-option em, .goal-copy p { font-size: var(--fs-caption) !important; }
-  /* Mobile hit areas: keep the visual density, enlarge the tappable box. */
-  .el-button { min-height: 36px; }
-  .el-button.is-link { min-width: 40px; padding: 6px 8px; }
-  .el-select__wrapper.el-select__wrapper, .el-input__wrapper.el-input__wrapper { min-height: 36px !important; }
-  .el-select.el-select--small .el-select__wrapper, .el-input.el-input--small .el-input__wrapper, .el-input-number--small .el-input__wrapper { min-height: 36px !important; }
-  .el-pagination button, .el-pagination .el-pager li { min-width: 40px; height: 36px; line-height: 36px; }
-  .el-pagination button.btn-prev, .el-pagination button.btn-next, .el-pagination--small button.btn-prev, .el-pagination--small button.btn-next { min-width: 40px !important; height: 36px !important; }
-  .el-pagination--small .el-pager li { min-width: 40px !important; height: 36px !important; line-height: 36px !important; }
-  .el-tabs__item { min-height: 40px; }
-  .el-dropdown-menu__item { min-height: 40px; }
+  /* Mobile hit areas: 44×44 effective target, visual density preserved. */
+  .el-button { min-height: 44px; }
+  .el-button.is-link { min-width: 44px; min-height: 44px; padding: 10px 8px; }
+  .el-select__wrapper.el-select__wrapper, .el-input__wrapper.el-input__wrapper { min-height: 44px !important; }
+  .el-select.el-select--small .el-select__wrapper, .el-input.el-input--small .el-input__wrapper, .el-input-number--small .el-input__wrapper { min-height: 44px !important; }
+  .el-switch { min-height: 44px; }
+  .el-pagination button, .el-pagination .el-pager li { min-width: 44px; height: 44px; line-height: 44px; }
+  .el-pagination button.btn-prev, .el-pagination button.btn-next, .el-pagination--small button.btn-prev, .el-pagination--small button.btn-next { min-width: 44px !important; height: 44px !important; }
+  .el-pagination--small .el-pager li { min-width: 44px !important; height: 44px !important; line-height: 44px !important; }
+  .el-tabs__item { min-height: 44px; }
+  .el-dropdown-menu__item { min-height: 44px; }
 }
 ::selection { background: var(--coral); color: #fff; }
 :focus-visible { outline: 2px solid var(--coral); outline-offset: 3px; }

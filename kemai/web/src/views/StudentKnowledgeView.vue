@@ -1,4 +1,4 @@
-﻿<template>
+<template>
   <section class="knowledge-page">
     <div class="page-head">
       <div><span class="kicker">学生空间 · 知识点</span><h2>从时代，到考点。</h2><p>按时代和模块找到现在最想弄懂的知识点。</p></div>
@@ -8,7 +8,7 @@
       <el-button type="primary" @click="practice(lastPoint)">继续练习</el-button>
     </section>
     <div class="tree-tools">
-      <el-input v-model="keyword" clearable placeholder="搜索知识点，例如：宋代商业" />
+      <el-input v-model="keyword" clearable aria-label="搜索知识点" placeholder="搜索知识点，例如：宋代商业" />
       <span>{{ totalPoints }} 个知识点 · {{ visibleTree.length }} 个时代</span>
     </div>
     <div v-loading="loading" class="tree">
@@ -17,7 +17,7 @@
         <details v-for="(module, moduleIndex) in era.modules" :key="module.module" class="module-block" :open="!!keyword || (eraIndex === 0 && moduleIndex === 0)">
           <summary class="module-head"><strong>{{ module.module }}</strong><span>{{ module.questionCount }} 道题</span></summary>
           <div class="knowledge-grid">
-            <article v-for="kp in module.points" :key="kp.id" :class="['knowledge-card', { disabled: kp.questionCount === 0 }]" @click="practice(kp)">
+            <article v-for="kp in module.points" :key="kp.id" :class="['knowledge-card', { disabled: kp.questionCount === 0 }]" role="button" :tabindex="kp.questionCount === 0 ? -1 : 0" :aria-disabled="kp.questionCount === 0" @click="practice(kp)" @keydown.enter.self.prevent="practice(kp)" @keydown.space.self.prevent="practice(kp)">
               <div class="knowledge-top"><span class="module">{{ kp.period }}</span><span class="period">{{ kp.questionCount }} 题</span></div>
               <h3>{{ kp.name }}</h3>
               <small v-if="kp.attempts" class="mastery-line">已练 {{ kp.attempts }} 次 · 正确率 {{ kp.accuracy }}%</small>

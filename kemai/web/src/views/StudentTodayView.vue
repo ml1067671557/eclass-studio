@@ -1,4 +1,4 @@
-﻿<template>
+<template>
   <section class="student-page">
     <div class="page-head">
       <div>
@@ -345,7 +345,7 @@ onMounted(async () => {
 .preview-item span { font-family: var(--mono); font-size: var(--fs-2xs); color: var(--coral-text); padding-top: 2px; }
 .preview-item p { font-size: var(--fs-caption); line-height: 1.5; color: var(--muted); margin: 0; }
 .plan-blocks { display: flex; align-items: center; gap: 18px; margin-top: 14px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
-.plan-block { display: flex; align-items: baseline; gap: 5px; border: 0; background: transparent; padding: 4px 6px; border-radius: 8px; cursor: pointer; color: var(--ink); }
+.plan-block { display: flex; align-items: baseline; gap: 5px; min-height: 44px; border: 0; background: transparent; padding: 8px 6px; border-radius: 8px; cursor: pointer; color: var(--ink); }
 .plan-block:hover { background: var(--surface-2); }
 .plan-block:disabled { cursor: default; opacity: .45; }
 .plan-blocks strong { font-size: 20px; letter-spacing: -.03em; }

@@ -1,7 +1,7 @@
-﻿<template>
+<template>
   <main class="sheet-page" v-loading="loading">
     <header class="sheet-head">
-      <div><span class="eyebrow">课脉 · 离线练习单</span><h1>{{ childName || '本周练习' }}</h1><p>把会的写下来，把不会的留一个标记。</p></div>
+      <div><span class="eyebrow">课脉 · 离线练习单</span><h2>{{ childName || '本周练习' }}</h2><p>把会的写下来，把不会的留一个标记。</p></div>
       <el-button @click="printPage">打印</el-button>
     </header>
     <section v-if="questions.length" class="sheet">
@@ -52,7 +52,7 @@ onMounted(async () => {
 .sheet-page { max-width: 820px; margin: 0 auto; padding: 26px clamp(20px, 5vw, 48px) 60px; background: #f6f3ee; min-height: 100vh; }
 .sheet-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 24px; }
 .eyebrow { font-family: var(--mono); font-size: var(--fs-2xs); color: var(--coral-text); letter-spacing: .08em; }
-.sheet-head h1 { font-size: clamp(28px, 5vw, 42px); letter-spacing: -.06em; margin: 8px 0 5px; }
+.sheet-head h2 { font-size: clamp(28px, 5vw, 42px); letter-spacing: -.06em; margin: 8px 0 5px; }
 .sheet-head p { font-size: var(--fs-caption); color: var(--muted); margin: 0; }
 .sheet { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 24px; box-shadow: var(--shadow-soft); }
 .sheet-question { padding: 18px 0; border-bottom: 1px dashed var(--line); }

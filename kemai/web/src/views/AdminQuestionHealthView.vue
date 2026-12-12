@@ -1,6 +1,6 @@
-﻿<template>
+<template>
   <section class="admin-page">
-    <header class="page-head"><div><span class="kicker">管理员 · 题库健康</span><h1>内容健康度</h1><p>看覆盖、待审、0 作答和正确率，先补最薄的一块。</p></div><el-button @click="load">刷新</el-button></header>
+    <header class="page-head"><div><span class="kicker">管理员 · 题库健康</span><h2>内容健康度</h2><p>看覆盖、待审、0 作答和正确率，先补最薄的一块。</p></div><el-button @click="load">刷新</el-button></header>
     <div class="health-cards" v-if="health">
       <div><span>总题量</span><strong>{{ health.overall.total }}</strong></div>
       <div><span>已发布</span><strong>{{ health.overall.published }}</strong></div>
@@ -45,7 +45,7 @@ onMounted(load);
 .admin-page { max-width: 1100px; margin: 0 auto; padding: 10px clamp(20px, 3vw, 40px) 70px; }
 .page-head { display: flex; justify-content: space-between; align-items: flex-end; padding: 18px 0 22px; gap: 12px; }
 .kicker { font-family: var(--mono); font-size: var(--fs-2xs); color: var(--coral-text); letter-spacing: .1em; }
-.page-head h1 { font-size: clamp(30px, 3.4vw, 44px); letter-spacing: -.06em; margin: 8px 0 7px; }
+.page-head h2 { font-size: clamp(30px, 3.4vw, 44px); letter-spacing: -.06em; margin: 8px 0 7px; }
 .page-head p { font-size: var(--fs-helper); color: var(--muted); margin: 0; }
 .health-cards { display: grid; grid-template-columns: repeat(7, 1fr); gap: 9px; margin-bottom: 12px; }
 .health-cards > div { background: #fff; border: 1px solid var(--line); border-radius: 13px; padding: 13px; box-shadow: var(--shadow-soft); }

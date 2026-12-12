@@ -1,4 +1,4 @@
-﻿<template>
+<template>
   <section class="assign-page">
     <div class="page-head">
       <div>
@@ -9,47 +9,64 @@
       <el-button @click="load">刷新</el-button>
     </div>
 
-    <div class="notices" v-if="unread.length">
-      <span class="kicker">新通知</span>
-      <article v-for="n in unread" :key="n.id" class="notice" @click="read(n.id)">
-        <strong>{{ n.title }}</strong><span>{{ n.body }}</span>
-      </article>
-    </div>
+    <AsyncState
+      v-if="loadError"
+      state="error"
+      title="任务加载失败"
+      :detail="loadError"
+      retry-label="重新加载"
+      @retry="load"
+    />
+    <template v-else>
+      <div class="notices" v-if="unread.length">
+        <span class="kicker">新通知</span>
+        <button v-for="n in unread" :key="n.id" type="button" class="notice" @click="read(n.id)">
+          <strong>{{ n.title }}</strong><span>{{ n.body }}</span>
+        </button>
+      </div>
 
-    <div v-loading="loading" class="assignment-list">
-      <article v-for="a in assignments" :key="a.id" class="assignment">
-        <div class="assignment-main">
-          <span class="status">{{ statusText(a.status) }}</span>
-          <h3>{{ a.title }}</h3>
-          <p>{{ a.paperTitle ? '试卷：' + a.paperTitle + ' · ' : '' }}{{ a.questionCount }} 题 · {{ a.dueAt ? '截止 ' + formatTime(a.dueAt) : '不设截止' }}</p>
-        </div>
-        <el-button type="primary" plain @click="practice(a.id)">去练习</el-button>
-      </article>
-    </div>
-    <el-empty v-if="!loading && assignments.length === 0" description="暂时没有任务" />
+      <div v-loading="loading" class="assignment-list">
+        <article v-for="a in assignments" :key="a.id" class="assignment">
+          <div class="assignment-main">
+            <span class="status">{{ statusText(a.status) }}</span>
+            <h3>{{ a.title }}</h3>
+            <p>{{ a.paperTitle ? '试卷：' + a.paperTitle + ' · ' : '' }}{{ a.questionCount }} 题 · {{ a.dueAt ? '截止 ' + formatTime(a.dueAt) : '不设截止' }}</p>
+          </div>
+          <el-button type="primary" plain @click="practice(a.id)">去练习</el-button>
+        </article>
+      </div>
+      <AsyncState v-if="!loading && assignments.length === 0" state="empty" description="暂时没有任务。家长或老师布置后会出现在这里。" />
+    </template>
   </section>
 </template>
 
 <script setup lang="ts">
 import { onMounted, ref } from 'vue';
 import { useRouter } from 'vue-router';
-import { ElMessage } from 'element-plus';
+import AsyncState from '@/components/AsyncState.vue';
 import { getAssignments, getNotifications, readNotification, type NotificationView, type StudentAssignmentView } from '@/api/student';
 
 const router = useRouter();
 const assignments = ref<StudentAssignmentView[]>([]);
 const notifications = ref<NotificationView[]>([]);
 const loading = ref(false);
+const loadError = ref('');
 const unread = ref<NotificationView[]>([]);
 
 async function load() {
   loading.value = true;
+  loadError.value = '';
   try {
     const [a, n] = await Promise.all([getAssignments(), getNotifications()]);
     assignments.value = a;
     notifications.value = n;
     unread.value = n.filter(x => !x.readAt);
-  } catch (e) { ElMessage.error(e instanceof Error ? e.message : '加载任务失败'); }
+  } catch (e) {
+    assignments.value = [];
+    notifications.value = [];
+    unread.value = [];
+    loadError.value = e instanceof Error ? e.message : '加载任务失败';
+  }
   finally { loading.value = false; }
 }
 async function read(id: number) {
@@ -68,7 +85,7 @@ onMounted(load);
 .page-head h2 { font-size: clamp(28px, 3.3vw, 40px); letter-spacing: -.05em; margin: 8px 0 7px; }
 .page-head p { font-size: var(--fs-helper); color: var(--muted); margin: 0; }
 .notices { background: var(--yellow-soft); border-radius: 14px; padding: 12px 14px; margin-bottom: 12px; }
-.notice { display: flex; gap: 8px; padding: 6px 0; cursor: pointer; font-size: var(--fs-caption); border-top: 1px solid rgba(128,109,97,.12); }
+.notice { display: flex; gap: 8px; width: 100%; text-align: left; font: inherit; color: var(--ink); padding: 8px 0; cursor: pointer; font-size: var(--fs-caption); border: 0; border-top: 1px solid rgba(128,109,97,.12); background: transparent; }
 .notice strong { color: var(--ink-2); white-space: nowrap; }
 .notice span { color: var(--muted); }
 .assignment-list { display: flex; flex-direction: column; gap: 8px; }

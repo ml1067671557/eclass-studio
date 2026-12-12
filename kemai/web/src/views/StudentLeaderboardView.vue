@@ -1,6 +1,6 @@
-﻿<template>
+<template>
   <section class="leader-page">
-    <header class="page-head"><div><span class="kicker">学生空间 · 班级榜</span><h1>和同班同学，一起往前走。</h1><p>只显示本班；同一题多次答对只计 1 题。</p></div><el-button @click="load">刷新</el-button></header>
+    <header class="page-head"><div><span class="kicker">学生空间 · 班级榜</span><h2>和同班同学，一起往前走。</h2><p>只显示本班；同一题多次答对只计 1 题。</p></div><el-button @click="load">刷新</el-button></header>
     <div class="controls"><el-radio-group v-model="type" @change="load"><el-radio-button value="correct">答对题数</el-radio-button><el-radio-button value="accuracy">正确率</el-radio-button><el-radio-button value="volume">作答量</el-radio-button><el-radio-button value="progress">进步值</el-radio-button></el-radio-group><el-select v-model="days" style="width:110px" @change="load"><el-option label="近 7 天" :value="7" /><el-option label="近 30 天" :value="30" /></el-select></div>
     <div class="board" v-loading="loading">
       <article v-for="e in entries" :key="e.rank" :class="['board-row', { me: e.me }]">
@@ -25,7 +25,7 @@ onMounted(load);
 .leader-page { max-width: 760px; margin: 0 auto; padding: 10px clamp(20px, 3vw, 36px) 70px; }
 .page-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; padding: 18px 0 20px; }
 .kicker { font-family: var(--mono); font-size: var(--fs-2xs); color: var(--coral-text); }
-.page-head h1 { font-size: clamp(28px, 3.3vw, 40px); letter-spacing: -.05em; margin: 8px 0 5px; }
+.page-head h2 { font-size: clamp(28px, 3.3vw, 40px); letter-spacing: -.05em; margin: 8px 0 5px; }
 .page-head p { font-size: var(--fs-helper); color: var(--muted); margin: 0; }
 .controls { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
 .board { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 6px 14px; box-shadow: var(--shadow-soft); }

@@ -1,9 +1,9 @@
-﻿<template>
+<template>
   <section class="bank-page">
     <header class="bank-head">
       <div>
         <span class="kicker">管理员 · 题库</span>
-        <h1>题目不是导入完就<span class="nowrap">结束。</span></h1>
+        <h2>题目不是导入完就<span class="nowrap">结束。</span></h2>
         <p>在这里逐题维护、审核、打标签，让它成为可持续积累的数据资产。</p>
       </div>
       <div class="head-actions">
@@ -27,15 +27,15 @@
     </div>
 
     <div class="filter-bar">
-      <el-input v-model="filters.q" clearable placeholder="搜索题干或来源" style="width:260px" @keyup.enter="load(1)" />
-      <el-select v-model="filters.type" clearable placeholder="题型" style="width:130px">
+      <el-input v-model="filters.q" clearable aria-label="搜索题干或来源" placeholder="搜索题干或来源" style="width:260px" @keyup.enter="load(1)" />
+      <el-select v-model="filters.type" clearable aria-label="按题型筛选" placeholder="题型" style="width:130px">
         <el-option label="单选" value="SINGLE_CHOICE" /><el-option label="多选" value="MULTIPLE_CHOICE" />
         <el-option label="判断" value="TRUE_FALSE" /><el-option label="材料" value="MATERIAL" />
       </el-select>
-      <el-select v-model="filters.status" clearable placeholder="状态" style="width:120px">
+      <el-select v-model="filters.status" clearable aria-label="按状态筛选" placeholder="状态" style="width:120px">
         <el-option label="草稿" value="DRAFT" /><el-option label="已发布" value="PUBLISHED" /><el-option label="已归档" value="ARCHIVED" />
       </el-select>
-      <el-select v-model="filters.knowledgePointId" clearable filterable placeholder="知识点" style="width:170px">
+      <el-select v-model="filters.knowledgePointId" clearable filterable aria-label="按知识点筛选" placeholder="知识点" style="width:170px">
         <el-option v-for="kp in knowledgePoints" :key="kp.id" :label="kp.name" :value="kp.id" />
       </el-select>
       <el-button @click="load(1)">筛选</el-button>
@@ -400,7 +400,7 @@ onMounted(async () => {
 .bank-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; padding: 18px 0 20px; }
 .bank-head > div:first-child { flex: 1; min-width: 0; }
 .kicker { font-family: var(--mono); font-size: var(--fs-caption); color: var(--coral-text); letter-spacing: .1em; }
-.bank-head h1 { font-size: clamp(30px, 3.4vw, 44px); letter-spacing: -.06em; margin: 8px 0 8px; text-wrap: balance; }
+.bank-head h2 { font-size: clamp(30px, 3.4vw, 44px); letter-spacing: -.06em; margin: 8px 0 8px; text-wrap: balance; }
 .nowrap { white-space: nowrap; }
 .bank-head p { margin: 0; font-size: var(--fs-helper); color: var(--muted); max-width: 620px; }
 .head-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; flex-shrink: 0; }

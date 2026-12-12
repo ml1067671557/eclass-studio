@@ -1,7 +1,7 @@
-﻿<template>
+<template>
   <section class="records-page">
     <header class="page-head">
-      <div><span class="kicker">学生空间 · 学习记录</span><h1>按知识点，看自己练过什么。</h1><p>作答次数、正确率、错题和最近一次练习。</p></div>
+      <div><span class="kicker">学生空间 · 学习记录</span><h2>按知识点，看自己练过什么。</h2><p>作答次数、正确率、错题和最近一次练习。</p></div>
       <el-button @click="load">刷新</el-button>
     </header>
     <div class="record-list" v-loading="loading">
@@ -58,7 +58,7 @@ onMounted(load);
 .records-page { max-width: 960px; margin: 0 auto; padding: 10px clamp(20px, 3vw, 36px) 70px; }
 .page-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; padding: 18px 0 22px; }
 .kicker { font-family: var(--mono); font-size: var(--fs-2xs); color: var(--coral-text); letter-spacing: .1em; }
-.page-head h1 { font-size: clamp(27px, 3.3vw, 40px); letter-spacing: -.05em; margin: 8px 0 5px; }
+.page-head h2 { font-size: clamp(27px, 3.3vw, 40px); letter-spacing: -.05em; margin: 8px 0 5px; }
 .page-head p { font-size: var(--fs-helper); color: var(--muted); margin: 0; }
 .record-list { display: flex; flex-direction: column; gap: 8px; }
 .record-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; box-shadow: var(--shadow-soft); }

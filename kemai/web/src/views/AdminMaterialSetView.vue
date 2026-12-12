@@ -1,7 +1,7 @@
-﻿<template>
+<template>
   <section class="material-page">
     <header class="page-head">
-      <div><span class="kicker">管理员 · 材料题组</span><h1>一段材料，几问连答。</h1><p>材料只录一次，子题各自选项和解析；学生练习时会看到同一段材料。</p></div>
+      <div><span class="kicker">管理员 · 材料题组</span><h2>一段材料，几问连答。</h2><p>材料只录一次，子题各自选项和解析；学生练习时会看到同一段材料。</p></div>
       <div><el-button @click="router.push('/admin/questions')">返回题库</el-button><el-button type="primary" :loading="saving" @click="save">保存题组</el-button></div>
     </header>
     <el-form label-position="top" class="form-card">
@@ -54,7 +54,7 @@ async function save() {
 .material-page { max-width: 900px; margin: 0 auto; padding: 10px clamp(20px, 3vw, 40px) 70px; }
 .page-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; padding: 18px 0 20px; }
 .kicker { font-family: var(--mono); font-size: var(--fs-2xs); color: var(--coral-text); }
-.page-head h1 { font-size: clamp(28px, 3.3vw, 40px); letter-spacing: -.05em; margin: 8px 0 5px; }
+.page-head h2 { font-size: clamp(28px, 3.3vw, 40px); letter-spacing: -.05em; margin: 8px 0 5px; }
 .page-head p { font-size: var(--fs-helper); color: var(--muted); margin: 0; }
 .form-card, .child-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px; box-shadow: var(--shadow-soft); margin-bottom: 10px; }
 .meta-row { display: flex; gap: 10px; }

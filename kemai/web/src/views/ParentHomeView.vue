@@ -1,4 +1,4 @@
-﻿<template>
+<template>
   <section class="parent-page">
     <div class="page-head">
       <div>
@@ -13,7 +13,7 @@
       <div class="summary-head">
         <div><span class="kicker">本周一页纸 · {{ summaryChild.displayName }}</span><h3>{{ summary.payload.diagnosis }}</h3></div>
         <div class="summary-head-actions">
-          <el-select v-if="children.length > 1" v-model="summaryChildId" size="small" style="width: 130px" @change="changeSummaryChild">
+          <el-select v-if="children.length > 1" v-model="summaryChildId" aria-label="选择孩子" size="small" style="width: 130px" @change="changeSummaryChild">
             <el-option v-for="c in children" :key="c.id" :label="c.displayName" :value="c.id" />
           </el-select>
           <el-button type="primary" size="small" @click="openReport(summaryChild)">查看完整周报</el-button>

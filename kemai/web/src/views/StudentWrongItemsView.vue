@@ -22,7 +22,7 @@
           {{ tabItem.label }} <span>{{ tabCount(tabItem.key) }}</span>
         </button>
       </div>
-      <el-select v-model="kpFilter" clearable placeholder="按知识点筛选" size="small" class="kp-filter">
+      <el-select v-model="kpFilter" clearable aria-label="按知识点筛选" placeholder="按知识点筛选" size="small" class="kp-filter">
         <el-option v-for="kp in knowledgePoints" :key="kp" :label="kp" :value="kp" />
       </el-select>
     </div>
@@ -192,5 +192,5 @@ onMounted(load);
 .wrong-foot .el-button { margin-left: 0; }
 .explain-tip { font-size: var(--fs-helper); color: var(--muted); line-height: 1.7; margin: 0 0 8px; }
 .explain-stem { font-size: var(--fs-helper); font-weight: 600; background: var(--yellow-soft); border-radius: 8px; padding: 8px; }
-@media (max-width: 760px) { .page-head { flex-direction: column; align-items: flex-start; } .wrong-stats strong { font-size: 21px; } .wrong-foot > span:first-child { flex-basis: 100%; } .options { grid-template-columns: 1fr; } .wrong-tab { min-height: 36px; padding: 8px 12px; } }
+@media (max-width: 760px) { .page-head { flex-direction: column; align-items: flex-start; } .wrong-stats strong { font-size: 21px; } .wrong-foot > span:first-child { flex-basis: 100%; } .options { grid-template-columns: 1fr; } .wrong-tab { min-height: 44px; padding: 10px 14px; } }
 </style>

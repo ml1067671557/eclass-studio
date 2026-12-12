@@ -1,6 +1,6 @@
 <template>
   <div class="login-page">
-    <div class="login-art">
+    <aside class="login-art">
       <div class="brand-lockup">
         <span class="brand-mark">课</span>
         <span><strong>课脉</strong><small>KEMAI</small></span>
@@ -15,9 +15,9 @@
         <span class="orbit-chip teal">错题复习</span>
         <span class="orbit-chip yellow">本周简报</span>
       </div>
-    </div>
+    </aside>
 
-    <div class="login-panel">
+    <main class="login-panel">
       <div class="login-box">
         <span class="login-kicker">课脉 · 登录</span>
         <h2>回到你的学习现场</h2>
@@ -27,10 +27,10 @@
 
         <el-form class="login-form" @submit.prevent="submit">
           <el-form-item label="登录账号" :error="fieldErrors.loginName">
-            <el-input ref="loginInput" v-model="form.loginName" size="large" placeholder="手机号 / 用户名 / 姓名" autocomplete="username" @input="clearFieldError('loginName')" @keyup.enter="submit" />
+            <el-input ref="loginInput" v-model="form.loginName" size="large" aria-label="登录账号" placeholder="手机号 / 用户名 / 姓名" autocomplete="username" @input="clearFieldError('loginName')" @keyup.enter="submit" />
           </el-form-item>
           <el-form-item label="密码" :error="fieldErrors.password">
-            <el-input ref="passwordInput" v-model="form.password" size="large" type="password" show-password placeholder="请输入密码" autocomplete="current-password" @input="clearFieldError('password')" @keyup.enter="submit" />
+            <el-input ref="passwordInput" v-model="form.password" size="large" aria-label="密码" type="password" show-password placeholder="请输入密码" autocomplete="current-password" @input="clearFieldError('password')" @keyup.enter="submit" />
           </el-form-item>
           <el-button type="primary" size="large" class="login-submit" :loading="auth.loading" @click="submit">
             进入课脉
@@ -42,7 +42,7 @@
           <span>历史学习 · 学生 / 家长 / 管理员</span>
         </div>
       </div>
-    </div>
+    </main>
   </div>
 </template>
 

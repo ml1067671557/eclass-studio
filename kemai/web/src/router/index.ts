@@ -78,6 +78,11 @@ router.beforeEach(async (to) => {
   return true;
 });
 
+router.afterEach((to) => {
+  const title = to.meta.title as string | undefined;
+  document.title = title ? title + ' · 课脉 KEMAI' : '课脉 KEMAI';
+});
+
 if (typeof window !== 'undefined') {
   window.addEventListener('kemai:unauthorized', () => {
     const auth = useAuthStore();

@@ -1,4 +1,4 @@
-﻿<template>
+<template>
   <section class="assign-page">
     <div class="page-head">
       <div>
@@ -9,7 +9,9 @@
       <el-button type="primary" @click="openCreate">布置任务</el-button>
     </div>
 
-    <el-table :data="assignments" v-loading="loading" empty-text="还没有布置任务">
+    <AsyncState v-if="loadError" state="error" title="任务加载失败" :detail="loadError" retry-label="重新加载" @retry="load" />
+
+    <el-table v-else :data="assignments" v-loading="loading">
       <el-table-column prop="title" label="任务" min-width="180" />
       <el-table-column label="孩子" min-width="130">
         <template #default="{ row }">{{ row.targets.map((t: AssignmentTarget) => t.studentName).join('、') }}</template>
@@ -24,6 +26,12 @@
       <el-table-column label="状态" width="100">
         <template #default="{ row }"><el-tag type="info">{{ statusText(aggregateStatus(row)) }}</el-tag></template>
       </el-table-column>
+      <template #empty>
+        <div class="table-empty">
+          <p>还没有布置任务</p>
+          <el-button type="primary" @click="openCreate">布置第一组练习</el-button>
+        </div>
+      </template>
     </el-table>
 
     <el-dialog v-model="createOpen" title="布置练习" width="480px" destroy-on-close>
@@ -53,7 +61,7 @@
       </el-form>
       <template #footer>
         <el-button @click="createOpen = false">取消</el-button>
-        <el-button type="primary" :loading="saving" @click="save">布置给 {{ form.studentIds.length }} 个孩子</el-button>
+        <el-button type="primary" :loading="saving" :disabled="form.studentIds.length === 0" @click="save">布置给 {{ form.studentIds.length }} 个孩子</el-button>
       </template>
     </el-dialog>
   </section>
@@ -62,6 +70,7 @@
 <script setup lang="ts">
 import { onMounted, reactive, ref } from 'vue';
 import { ElMessage } from 'element-plus';
+import AsyncState from '@/components/AsyncState.vue';
 import { createAssignment, listAssignments, listChildren, listParentKnowledgePoints, listParentPapers, type AssignmentTarget, type AssignmentView, type ChildView, type ParentKnowledgePoint, type ParentPaper } from '@/api/parent';
 
 const assignments = ref<AssignmentView[]>([]);
@@ -69,19 +78,24 @@ const children = ref<ChildView[]>([]);
 const papers = ref<ParentPaper[]>([]);
 const knowledgePoints = ref<ParentKnowledgePoint[]>([]);
 const loading = ref(false);
+const loadError = ref('');
 const saving = ref(false);
 const createOpen = ref(false);
 const form = reactive({ title: '', questionCount: 5, dueAt: '' as string | null, studentIds: [] as number[], paperId: null as number | null, knowledgePointId: null as number | null });
 
 async function load() {
   loading.value = true;
+  loadError.value = '';
   try {
     const [a, c, p, k] = await Promise.all([listAssignments(), listChildren(), listParentPapers(), listParentKnowledgePoints()]);
     assignments.value = a;
     papers.value = p;
     children.value = c;
     knowledgePoints.value = k;
-  } catch (e) { ElMessage.error(e instanceof Error ? e.message : '加载任务失败'); }
+  } catch (e) {
+    assignments.value = [];
+    loadError.value = e instanceof Error ? e.message : '加载任务失败';
+  }
   finally { loading.value = false; }
 }
 function openCreate() {
