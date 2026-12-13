@@ -17,10 +17,26 @@
             <template #default="{ row }"><el-tag :type="row.content_state === 'READY' ? 'success' : 'warning'" size="small">{{ statusText(row.content_state) }}</el-tag></template>
           </el-table-column>
           <el-table-column label="操作" width="150">
-            <template #default="{ row }"><el-button v-if="row.content_state !== 'READY'" link type="success" @click="markReady(row)">转为正式</el-button><span v-else class="done">已就绪</span></template>
+            <template #default="{ row }"><el-button v-if="row.content_state !== 'READY'" link type="success" @click="markReady(row)">转为正式</el-button></template>
           </el-table-column>
           <template #empty><div class="table-empty">当前范围没有待整理内容</div></template>
         </el-table>
+      </div>
+      <div class="mobile-triage-list">
+        <article v-for="row in pagedItems" :key="row.id" class="mobile-triage-card">
+          <div class="mobile-triage-top">
+            <span class="mobile-triage-stem">{{ row.stem }}</span>
+            <el-tag :type="row.content_state === 'READY' ? 'success' : 'warning'" size="small">{{ statusText(row.content_state) }}</el-tag>
+          </div>
+          <div class="mobile-triage-meta">
+            <span>{{ typeText(row.question_type) }}</span>
+            <span>{{ row.source || '来源未填' }}</span>
+          </div>
+          <div v-if="row.content_state !== 'READY'" class="mobile-triage-actions">
+            <el-button link type="success" @click="markReady(row)">转为正式</el-button>
+          </div>
+        </article>
+        <div v-if="!loading && pagedItems.length === 0" class="table-empty">当前范围没有待整理内容</div>
       </div>
       <div class="pager"><span>共 {{ items.length }} 条</span><el-pagination v-model:current-page="page" :page-size="pageSize" :total="items.length" layout="prev, pager, next" @current-change="() => {}" /></div>
     </template>
@@ -78,7 +94,17 @@ onMounted(load);
 .table-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow-soft); }
 .table-empty { padding: 22px 10px; text-align: center; font-size: var(--fs-helper); color: var(--muted); }
 .pager { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 4px; font-size: var(--fs-2xs); color: var(--muted); }
-.done { font-size: var(--fs-2xs); color: var(--teal-text); }
 .nowrap { white-space: nowrap; }
-@media (max-width: 760px) { .page-head { flex-direction: column; align-items: flex-start; } }
+.mobile-triage-list { display: none; }
+@media (max-width: 760px) {
+  .page-head { flex-direction: column; align-items: flex-start; }
+  .table-card { display: none; }
+  .mobile-triage-list { display: flex; flex-direction: column; gap: 9px; }
+  .mobile-triage-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px; box-shadow: var(--shadow-soft); }
+  .mobile-triage-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  .mobile-triage-stem { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: var(--fs-helper); line-height: 1.55; }
+  .mobile-triage-meta { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 8px; font-size: var(--fs-2xs); color: var(--muted); }
+  .mobile-triage-actions { display: flex; justify-content: flex-end; margin-top: 8px; padding-top: 7px; border-top: 1px dashed var(--line); }
+  .mobile-triage-actions .el-button { margin-left: 0; }
+}
 </style>

@@ -10,15 +10,19 @@
     </div>
 
     <AsyncState
-      v-if="loadError"
+      v-if="assignmentError"
       state="error"
       title="任务加载失败"
-      :detail="loadError"
+      :detail="assignmentError"
       retry-label="重新加载"
       @retry="load"
     />
     <template v-else>
-      <div class="notices" v-if="unread.length">
+      <div class="notice-error" v-if="notificationError">
+        <span>通知加载失败：{{ notificationError }}</span>
+        <el-button link type="primary" @click="loadNotifications">重试通知</el-button>
+      </div>
+      <div class="notices" v-else-if="unread.length">
         <span class="kicker">新通知</span>
         <button v-for="n in unread" :key="n.id" type="button" class="notice" @click="read(n.id)">
           <strong>{{ n.title }}</strong><span>{{ n.body }}</span>
@@ -35,7 +39,11 @@
           <el-button type="primary" plain @click="practice(a.id)">去练习</el-button>
         </article>
       </div>
-      <AsyncState v-if="!loading && assignments.length === 0" state="empty" description="暂时没有任务。家长或老师布置后会出现在这里。" />
+      <AsyncState v-if="!loading && assignments.length === 0" state="empty" description="暂时没有任务。家长或老师布置后会出现在这里。">
+        <template #actions>
+          <el-button type="primary" @click="router.push('/student/today')">去今日练习</el-button>
+        </template>
+      </AsyncState>
     </template>
   </section>
 </template>
@@ -50,27 +58,37 @@ const router = useRouter();
 const assignments = ref<StudentAssignmentView[]>([]);
 const notifications = ref<NotificationView[]>([]);
 const loading = ref(false);
-const loadError = ref('');
+const assignmentError = ref('');
+const notificationError = ref('');
 const unread = ref<NotificationView[]>([]);
 
 async function load() {
   loading.value = true;
-  loadError.value = '';
+  await Promise.all([loadAssignments(), loadNotifications()]);
+  loading.value = false;
+}
+async function loadAssignments() {
+  assignmentError.value = '';
+  try { assignments.value = await getAssignments(); }
+  catch (e) {
+    assignments.value = [];
+    assignmentError.value = e instanceof Error ? e.message : '加载任务失败';
+  }
+}
+async function loadNotifications() {
+  notificationError.value = '';
   try {
-    const [a, n] = await Promise.all([getAssignments(), getNotifications()]);
-    assignments.value = a;
+    const n = await getNotifications();
     notifications.value = n;
     unread.value = n.filter(x => !x.readAt);
   } catch (e) {
-    assignments.value = [];
     notifications.value = [];
     unread.value = [];
-    loadError.value = e instanceof Error ? e.message : '加载任务失败';
+    notificationError.value = e instanceof Error ? e.message : '加载通知失败';
   }
-  finally { loading.value = false; }
 }
 async function read(id: number) {
-  try { await readNotification(id); await load(); } catch { /* ignore */ }
+  try { await readNotification(id); await loadNotifications(); } catch { /* ignore */ }
 }
 function practice(assignmentId: number) { void router.push({ name: 'student-today', query: { assignmentId } }); }
 function statusText(s: string) { return { ASSIGNED: '待开始', IN_PROGRESS: '进行中', COMPLETED: '已完成', EXPIRED: '已过期' }[s] || s; }
@@ -85,6 +103,7 @@ onMounted(load);
 .page-head h2 { font-size: clamp(28px, 3.3vw, 40px); letter-spacing: -.05em; margin: 8px 0 7px; }
 .page-head p { font-size: var(--fs-helper); color: var(--muted); margin: 0; }
 .notices { background: var(--yellow-soft); border-radius: 14px; padding: 12px 14px; margin-bottom: 12px; }
+.notice-error { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #fff7f4; border: 1px solid #f0c6bd; border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; font-size: var(--fs-caption); color: #8b3f39; }
 .notice { display: flex; gap: 8px; width: 100%; text-align: left; font: inherit; color: var(--ink); padding: 8px 0; cursor: pointer; font-size: var(--fs-caption); border: 0; border-top: 1px solid rgba(128,109,97,.12); background: transparent; }
 .notice strong { color: var(--ink-2); white-space: nowrap; }
 .notice span { color: var(--muted); }

@@ -127,3 +127,7 @@ a { color: inherit; text-decoration: none; }
 }
 ::selection { background: var(--coral); color: #fff; }
 :focus-visible { outline: 2px solid var(--coral); outline-offset: 3px; }
+/* Element Plus paints its own low-contrast focus ring on buttons; raise specificity so the brand ring wins. */
+:root .el-button:focus-visible { outline: 2px solid var(--coral-text); outline-offset: 2px; }
+/* Keep the inset focus shadow from .is-focus but add a visible outer ring for keyboard users. */
+.el-input__wrapper:focus-within { outline: 2px solid var(--coral-text); outline-offset: 2px; }

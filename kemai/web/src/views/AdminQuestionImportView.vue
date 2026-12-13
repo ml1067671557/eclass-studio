@@ -22,10 +22,7 @@
     </div>
 
     <div class="import-card">
-      <div class="source-tabs">
-        <span class="active">JSON / CSV / Excel</span>
-        <span>支持单选、多选、判断；材料题请用编辑器维护</span>
-      </div>
+      <p class="source-note">粘贴 JSON，或上传 CSV / Excel 文件预览。支持单选、多选、判断；材料题请用编辑器维护。</p>
       <el-input v-model="text" type="textarea" :rows="9" placeholder='[{"type":"SINGLE_CHOICE","stem":"...","options":{"A":"...","B":"..."},"correctAnswers":["A"],"knowledgePointIds":[1]}]' />
       <div class="foot">
         <span>字段：type / stem / options / correctAnswers / knowledgePointIds / source</span>
@@ -83,33 +80,37 @@
     </el-dialog>
 
     <div class="history-head"><span>导入批次</span><el-button link @click="loadBatches">刷新</el-button></div>
-    <div class="batch-table">
-    <el-table :data="batches" v-loading="loadingBatches" size="small" empty-text="还没有导入批次">
-      <el-table-column prop="fileName" label="文件" min-width="180" />
-      <el-table-column prop="totalRows" label="总数" width="70" />
-      <el-table-column prop="importedRows" label="入库" width="70" />
-      <el-table-column prop="failedRows" label="失败" width="70" />
-      <el-table-column label="状态" width="110"><template #default="{ row }"><el-tag size="small">{{ batchStatus(row.status) }}</el-tag></template></el-table-column>
-      <el-table-column label="时间" width="170"><template #default="{ row }">{{ formatTime(row.createdAt) }}</template></el-table-column>
-      <el-table-column label="操作" width="90"><template #default="{ row }"><el-button v-if="row.status === 'COMPLETED'" link type="danger" @click="rollback(row)">回滚</el-button></template></el-table-column>
-    </el-table>
-    </div>
-    <div class="mobile-batches">
-      <article v-for="row in batches" :key="row.id" class="batch-card">
-        <div class="batch-top"><strong>{{ row.fileName }}</strong><el-tag size="small">{{ batchStatus(row.status) }}</el-tag></div>
-        <span>总数 {{ row.totalRows }} · 入库 {{ row.importedRows }} · 失败 {{ row.failedRows }}</span>
-        <small>{{ formatTime(row.createdAt) }}</small>
-        <el-button v-if="row.status === 'COMPLETED'" link type="danger" @click="rollback(row)">回滚</el-button>
-      </article>
-      <el-empty v-if="!loadingBatches && batches.length === 0" description="还没有导入批次" />
-    </div>
+    <AsyncState v-if="batchesError" state="error" title="导入批次加载失败" :detail="batchesError" retry-label="重新加载" @retry="loadBatches" />
+    <template v-else>
+      <div class="batch-table">
+      <el-table :data="batches" v-loading="loadingBatches" size="small" empty-text="还没有导入批次">
+        <el-table-column prop="fileName" label="文件" min-width="180" />
+        <el-table-column prop="totalRows" label="总数" width="70" />
+        <el-table-column prop="importedRows" label="入库" width="70" />
+        <el-table-column prop="failedRows" label="失败" width="70" />
+        <el-table-column label="状态" width="110"><template #default="{ row }"><el-tag size="small">{{ batchStatus(row.status) }}</el-tag></template></el-table-column>
+        <el-table-column label="时间" width="170"><template #default="{ row }">{{ formatTime(row.createdAt) }}</template></el-table-column>
+        <el-table-column label="操作" width="90"><template #default="{ row }"><el-button v-if="row.status === 'COMPLETED'" link type="danger" @click="rollback(row)">回滚</el-button></template></el-table-column>
+      </el-table>
+      </div>
+      <div class="mobile-batches">
+        <article v-for="row in batches" :key="row.id" class="batch-card">
+          <div class="batch-top"><strong>{{ row.fileName }}</strong><el-tag size="small">{{ batchStatus(row.status) }}</el-tag></div>
+          <span>总数 {{ row.totalRows }} · 入库 {{ row.importedRows }} · 失败 {{ row.failedRows }}</span>
+          <small>{{ formatTime(row.createdAt) }}</small>
+          <el-button v-if="row.status === 'COMPLETED'" link type="danger" @click="rollback(row)">回滚</el-button>
+        </article>
+        <el-empty v-if="!loadingBatches && batches.length === 0" description="还没有导入批次" />
+      </div>
+    </template>
   </section>
 </template>
 
 <script setup lang="ts">
 import { onMounted, ref } from 'vue';
-import { useRouter } from 'vue-router';
+import { onBeforeRouteLeave, useRouter } from 'vue-router';
 import { ElMessage, ElMessageBox } from 'element-plus';
+import AsyncState from '@/components/AsyncState.vue';
 import {
   commitImport, getCsvHeaders, getExcelHeaders, listImportBatches, previewQuestions, previewQuestionsCsv, previewQuestionsExcel,
   rollbackImportBatch, type ImportBatch, type ImportPreview, type QuestionImportRow,
@@ -120,6 +121,7 @@ const text = ref('');
 const saving = ref(false);
 const committing = ref(false);
 const loadingBatches = ref(false);
+const batchesError = ref('');
 const preview = ref<ImportPreview | null>(null);
 const batches = ref<ImportBatch[]>([]);
 const fileName = ref('json-paste');
@@ -213,8 +215,12 @@ async function commit() {
 }
 async function loadBatches() {
   loadingBatches.value = true;
+  batchesError.value = '';
   try { batches.value = await listImportBatches(); }
-  catch (e) { ElMessage.error(e instanceof Error ? e.message : '加载批次失败'); }
+  catch (e) {
+    batches.value = [];
+    batchesError.value = e instanceof Error ? e.message : '加载批次失败';
+  }
   finally { loadingBatches.value = false; }
 }
 async function rollback(row: ImportBatch) {
@@ -230,6 +236,17 @@ function typeLabel(type?: string) { return { SINGLE_CHOICE: '单选', MULTIPLE_C
 function batchStatus(status: string) { return { IMPORTING: '导入中', COMPLETED: '已完成', FAILED: '失败', ROLLED_BACK: '已回滚' }[status] || status; }
 function formatTime(v: string) { return new Date(v).toLocaleString('zh-CN'); }
 onMounted(loadBatches);
+onBeforeRouteLeave(async () => {
+  if (!text.value.trim()) return true;
+  try {
+    await ElMessageBox.confirm('粘贴的内容还没有导入，离开后会丢失。', '离开导入页', {
+      confirmButtonText: '确认离开', cancelButtonText: '继续编辑', type: 'warning'
+    });
+    return true;
+  } catch {
+    return false;
+  }
+});
 </script>
 
 <style scoped>
@@ -246,8 +263,7 @@ onMounted(loadBatches);
 .format-grid b { color: var(--coral-text); margin-right: 4px; }
 .format-actions { display: flex; gap: 14px; margin-top: 10px; }
 .import-card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 16px; box-shadow: var(--shadow-soft); }
-.source-tabs { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; font-size: var(--fs-2xs); color: var(--muted); }
-.source-tabs .active { font-family: var(--mono); color: var(--coral-text); }
+.source-note { margin: 0 0 10px; font-size: var(--fs-2xs); color: var(--muted); }
 .foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 10px; font-size: var(--fs-2xs); color: var(--muted); }
 .foot-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
 .template { color: var(--coral-text); font-weight: 700; }
@@ -279,12 +295,13 @@ onMounted(loadBatches);
   .page-head { flex-direction: column; align-items: flex-start; gap: 8px; }
   .format-grid { grid-template-columns: 1fr; }
   .format-head { flex-direction: column; gap: 4px; }
-  .source-tabs { flex-direction: column; align-items: flex-start; }
+  .format-actions { flex-wrap: wrap; gap: 8px; }
+  .format-actions .template { flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px; }
   .preview-stats { flex-wrap: wrap; gap: 14px; }
   .preview-stats .commit { margin-left: 0; width: 100%; }
   .foot { flex-direction: column; align-items: flex-start; }
   .foot-actions { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-  .foot-actions .template, .foot-actions .upload { text-align: center; border: 1px solid var(--line); border-radius: 8px; padding: 7px 4px; color: var(--ink-2); }
+  .foot-actions .template, .foot-actions .upload { display: flex; align-items: center; justify-content: center; min-height: 44px; text-align: center; border: 1px solid var(--line); border-radius: 8px; padding: 7px 4px; color: var(--ink-2); }
   .foot-actions .template { color: var(--coral-text); }
   .foot-actions .upload { color: var(--teal-text); }
   .foot-actions .el-button { grid-column: span 2; width: 100%; margin-left: 0; }
