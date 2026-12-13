@@ -15,7 +15,7 @@
         <img v-if="m.imageFileId" class="map-thumb" :src="fileUrl(m.imageFileId)" alt="历史地图" loading="lazy" />
         <span class="period">{{ m.period }}</span><h3>{{ m.name }}</h3><p>{{ m.description }}</p><em>{{ m.nodeCount ? m.nodeCount + ' 个节点 · ' : '' }}查看地图 →</em>
       </button>
-      <AsyncState v-if="!loading && filtered.length === 0" state="empty" description="这个时期还没有地图。" />
+      <AsyncState v-if="!loading && filtered.length === 0" state="empty" :description="emptyText" />
     </div>
   </section>
 </template>
@@ -27,8 +27,15 @@ import AsyncState from '@/components/AsyncState.vue';
 import { getMaps, type MapGalleryItem } from '@/api/student';
 const router = useRouter();
 const maps = ref<MapGalleryItem[]>([]); const loading = ref(false); const loadError = ref(''); const period = ref('全部');
-const periods = computed(() => ['全部', ...new Set(maps.value.map(m => m.period))]);
+const PERIOD_ORDER = ['全部', '秦', '西汉', '隋唐', '宋', '元', '明', '世界近代', '世界现代'];
+const periods = computed(() => {
+  const present = new Set(maps.value.map(m => m.period).filter(Boolean));
+  const known = PERIOD_ORDER.filter(p => p === '全部' || present.has(p));
+  const extra = [...present].filter(p => !PERIOD_ORDER.includes(p));
+  return [...known, ...extra];
+});
 const filtered = computed(() => period.value === '全部' ? maps.value : maps.value.filter(m => m.period === period.value));
+const emptyText = computed(() => maps.value.length === 0 ? '还没有历史地图' : '这个时期还没有地图');
 function fileUrl(id: number) { return '/kemai/api/v1/files/public/' + id; }
 function open(m: MapGalleryItem) { void router.push({ name: 'student-map', params: { id: m.id } }); }
 async function load() {

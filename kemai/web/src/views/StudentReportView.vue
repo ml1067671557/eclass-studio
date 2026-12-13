@@ -4,16 +4,26 @@
       <div>
         <span class="kicker">学生空间 · 学情</span>
         <h2>这一周，你的学习有迹可循。</h2>
-        <p>{{ report?.displayName || '同学' }} · {{ report?.className || '历史学习' }}</p>
+        <p v-if="report">{{ report.displayName || '同学' }} · {{ report.className || '历史学习' }}</p>
       </div>
-      <el-button @click="router.push('/student/history')">看练习历史</el-button>
-      <el-button @click="router.push('/student/records')">按知识点记录</el-button>
-      <el-button @click="exportReport">导出报告</el-button>
+      <template v-if="!loadError">
+        <el-button @click="router.push('/student/history')">看练习历史</el-button>
+        <el-button @click="router.push('/student/records')">按知识点记录</el-button>
+        <el-button @click="exportReport">导出报告</el-button>
+      </template>
     </header>
+
+    <AsyncState v-if="loadError" state="error" title="学情报告加载失败" :detail="loadError" retry-label="重新加载" @retry="load" />
 
     <template v-if="report">
       <div class="report-hero">
-        <div class="hero-main">
+        <div v-if="report.totalAnswered === 0" class="hero-main empty">
+          <span>还没有作答记录</span>
+          <strong>今天先做一组</strong>
+          <p>完成一组练习后，这里会出现正确率和知识掌握情况。</p>
+          <el-button type="primary" @click="router.push('/student/today')">去今日练习</el-button>
+        </div>
+        <div v-else class="hero-main">
           <span>总正确率</span>
           <strong>{{ report.accuracy }}<small>%</small></strong>
           <p>共作答 {{ report.totalAnswered }} 题，答对 {{ report.totalCorrect }} 题。</p>
@@ -81,11 +91,12 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue';
 import { useRouter } from 'vue-router';
-import { ElMessage } from 'element-plus';
+import AsyncState from '@/components/AsyncState.vue';
 import { getStudentReport, type StudentReport } from '@/api/student';
 
 const router = useRouter();
 const loading = ref(false);
+const loadError = ref('');
 const report = ref<StudentReport | null>(null);
 
 function weekday(date: string) {
@@ -93,12 +104,17 @@ function weekday(date: string) {
 }
 
 function exportReport() { window.open('/kemai/api/v1/student/report/export.csv', '_blank'); }
-onMounted(async () => {
+async function load() {
   loading.value = true;
+  loadError.value = '';
   try { report.value = await getStudentReport(); }
-  catch (e) { ElMessage.error(e instanceof Error ? e.message : '加载学情报告失败'); }
+  catch (e) {
+    report.value = null;
+    loadError.value = e instanceof Error ? e.message : '加载学情报告失败';
+  }
   finally { loading.value = false; }
-});
+}
+onMounted(load);
 </script>
 
 <style scoped>
@@ -113,6 +129,10 @@ onMounted(async () => {
 .hero-main strong { display: block; font-family: var(--mono); font-size: clamp(52px, 7vw, 78px); line-height: 1; letter-spacing: -.08em; margin: 8px 0; color: var(--coral-text); }
 .hero-main strong small { font-size: 24px; margin-left: 2px; }
 .hero-main p { font-size: var(--fs-caption); color: var(--muted); margin: 0; }
+.hero-main.empty { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.hero-main.empty > span { letter-spacing: normal; font-size: var(--fs-helper); color: var(--muted); }
+.hero-main.empty strong { font-family: var(--sans); font-size: 24px; line-height: 1.3; letter-spacing: normal; color: var(--ink); margin: 0; }
+.hero-main.empty p { margin: 0 0 4px; }
 .hero-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 22px; align-content: center; flex: 1; max-width: 370px; }
 .hero-stats div { display: flex; flex-direction: column; gap: 3px; border-left: 1px solid var(--line); padding-left: 12px; }
 .hero-stats strong { font-family: var(--mono); font-size: 22px; }

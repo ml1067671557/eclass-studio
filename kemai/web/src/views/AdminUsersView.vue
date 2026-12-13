@@ -175,28 +175,32 @@
     </section>
 
     <el-dialog v-model="createOpen" title="新建账号" width="480px" destroy-on-close>
-      <el-form label-position="top" class="dialog-form">
-        <el-form-item label="账号角色">
-          <el-radio-group v-model="createForm.role">
+      <el-form ref="createFormRef" :model="createForm" :rules="createRules" label-position="top" class="dialog-form">
+        <el-form-item label="账号角色" prop="role">
+          <el-radio-group v-model="createForm.role" @change="onCreateRoleChange">
             <el-radio value="STUDENT">学生</el-radio>
             <el-radio value="PARENT">家长</el-radio>
           </el-radio-group>
         </el-form-item>
-        <el-form-item label="姓名">
+        <el-form-item label="姓名" prop="displayName">
           <el-input v-model="createForm.displayName" placeholder="例如：林见夏" />
         </el-form-item>
-        <el-form-item label="登录账号">
+        <el-form-item label="登录账号" prop="loginName">
           <el-input v-model="createForm.loginName" placeholder="手机号 / 用户名 / 姓名" />
           <small class="field-hint">登录账号全平台唯一；姓名登录会额外检查重名。</small>
         </el-form-item>
-        <el-form-item label="初始密码">
+        <el-form-item label="初始密码" prop="password">
           <el-input v-model="createForm.password" type="password" show-password placeholder="至少 8 位" />
         </el-form-item>
-        <el-form-item v-if="createForm.role === 'STUDENT'" label="班级">
+        <el-form-item label="确认密码" prop="confirmPassword">
+          <el-input v-model="createForm.confirmPassword" type="password" show-password placeholder="再输入一次初始密码" />
+        </el-form-item>
+        <el-form-item v-if="createForm.role === 'STUDENT'" label="班级" prop="classId">
           <el-select v-model="createForm.classId" placeholder="选择班级" style="width:100%">
             <el-option v-for="c in classes" :key="c.id" :label="c.name" :value="c.id" />
           </el-select>
         </el-form-item>
+        <p v-if="createError" class="form-error" role="alert">{{ createError }}</p>
       </el-form>
       <template #footer>
         <el-button @click="createOpen = false">取消</el-button>
@@ -269,8 +273,8 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, reactive, ref } from 'vue';
-import { ElMessage, ElMessageBox } from 'element-plus';
+import { computed, nextTick, onMounted, reactive, ref } from 'vue';
+import { ElMessage, ElMessageBox, type FormInstance, type FormRules } from 'element-plus';
 import { Plus, Search } from '@element-plus/icons-vue';
 import AsyncState from '@/components/AsyncState.vue';
 import {
@@ -339,8 +343,40 @@ const createForm = reactive({
   displayName: '',
   loginName: '',
   password: '',
+  confirmPassword: '',
   classId: undefined as number | undefined
 });
+const createFormRef = ref<FormInstance>();
+const createError = ref('');
+const createRules: FormRules = {
+  displayName: [{ required: true, message: '请填写姓名', trigger: 'blur' }],
+  loginName: [{ required: true, message: '请填写登录账号', trigger: 'blur' }],
+  password: [
+    { required: true, message: '请填写初始密码', trigger: 'blur' },
+    { min: 8, message: '密码至少 8 位', trigger: 'blur' }
+  ],
+  confirmPassword: [
+    { required: true, message: '请再次输入初始密码', trigger: 'blur' },
+    {
+      validator: (_rule: unknown, value: unknown, callback: (error?: string | Error) => void) => {
+        if (value !== createForm.password) callback(new Error('两次输入的密码不一致'));
+        else callback();
+      },
+      trigger: 'blur'
+    }
+  ],
+  classId: [{
+    validator: (_rule: unknown, value: unknown, callback: (error?: string | Error) => void) => {
+      if (createForm.role === 'STUDENT' && !value) callback(new Error('学生账号必须选择班级'));
+      else callback();
+    },
+    trigger: 'change'
+  }]
+};
+function onCreateRoleChange() {
+  createError.value = '';
+  void createFormRef.value?.clearValidate(['classId']);
+}
 const bindingForm = reactive({
   studentId: undefined as number | undefined,
   parentId: undefined as number | undefined,
@@ -419,20 +455,22 @@ function openCreate() {
   createForm.displayName = '';
   createForm.loginName = '';
   createForm.password = '';
+  createForm.confirmPassword = '';
   createForm.classId = undefined;
+  createError.value = '';
   createOpen.value = true;
+  void nextTick(() => createFormRef.value?.clearValidate());
 }
 
 async function submitCreate() {
-  if (!createForm.displayName.trim() || !createForm.loginName.trim() || !createForm.password) {
-    ElMessage.warning('请填写姓名、登录账号和密码');
-    return;
-  }
-  if (createForm.role === 'STUDENT' && !createForm.classId) {
-    ElMessage.warning('学生账号必须选择班级');
+  if (!createFormRef.value) return;
+  try {
+    await createFormRef.value.validate();
+  } catch {
     return;
   }
   saving.value = true;
+  createError.value = '';
   try {
     await createUser({
       role: createForm.role,
@@ -445,7 +483,7 @@ async function submitCreate() {
     createOpen.value = false;
     await loadUsers();
   } catch (e) {
-    ElMessage.error(e instanceof Error ? e.message : '创建账号失败');
+    createError.value = e instanceof Error ? e.message : '创建账号失败';
   } finally {
     saving.value = false;
   }
@@ -652,6 +690,7 @@ onMounted(async () => {
 .dialog-form :deep(.el-form-item__label) { font-size: var(--fs-helper); }
 .expiry { font-size: var(--fs-2xs); color: var(--muted); }
 .field-hint { font-size: var(--fs-2xs); color: var(--muted); margin-top: 4px; }
+.form-error { margin: 0; padding: 8px 10px; border: 1px solid #f0c6bd; border-radius: 10px; background: #fff7f4; color: #8b3f39; font-size: var(--fs-caption); }
 .binding-panel .toolbar { align-items: center; }
 @media (max-width: 760px) {
   .page-head { align-items: flex-start; flex-direction: column; }
