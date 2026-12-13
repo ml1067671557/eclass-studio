@@ -45,7 +45,7 @@ async function load() {
   loading.value = true;
   try {
     items.value = (await listAdminQuestions({ reviewStatus: 'PENDING', size: 50 })).items;
-    page.value = 1;
+    page.value = Math.min(page.value, Math.max(1, Math.ceil(items.value.length / pageSize)));
   }
   catch (e) { ElMessage.error(e instanceof Error ? e.message : '加载待审题目失败'); }
   finally { loading.value = false; }
